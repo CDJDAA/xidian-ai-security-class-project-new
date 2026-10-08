@@ -1,0 +1,3 @@
+-r requirements.txt
+bibtexparser>=1.4,<2
+pypdf>=5,<8
