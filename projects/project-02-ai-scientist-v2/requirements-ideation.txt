@@ -1,0 +1,7 @@
+anthropic
+backoff
+openai
+requests
+numpy
+python-dotenv
+tiktoken
