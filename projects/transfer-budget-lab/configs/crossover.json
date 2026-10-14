@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "stage": "exploratory_sweep",
+  "dataset": "CIFAR10",
+  "selection_source": "selections/cifar10_v1.json",
+  "selection_sha256": "91c819cb10029eec0587605c8e4160f21dee376bc01a96168caae513d924b37c",
+  "sample_count": 1000,
+  "source_model": "cifar10_resnet20",
+  "target_models": [
+    "cifar10_mobilenetv2_x1_0",
+    "cifar10_vgg11_bn"
+  ],
+  "epsilon": 0.03137254901960784,
+  "gradient_budgets": [
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    80
+  ],
+  "views": [
+    1,
+    2,
+    4
+  ],
+  "mi_step_rules": [
+    "fixed",
+    "epsilon_over_steps"
+  ],
+  "bsr_seeds": [
+    42,
+    142,
+    242
+  ],
+  "batch_size": 20,
+  "momentum_decay": 1.0,
+  "blocks": 2,
+  "rotation_degrees": 10.0,
+  "fixed_step_denominator": 10,
+  "bootstrap_seed": 20261117,
+  "bootstrap_replicates": 10000,
+  "clean_accuracy_floor": 0.85,
+  "notes": {
+    "purpose": "Standalone fixed-gradient-budget transfer attack experiment; no AI-Scientist or model-service dependency",
+    "m1_identity": "M=1 is untransformed MI-FGSM, not one-view BSR; M=2/4 are BSR view counts",
+    "primary_comparison": "BSR M=2 versus MI alpha=epsilon/10; BSR M=4 and MI alpha=epsilon/T are additional controls; report both MI baselines",
+    "vgg_reason": "VGG11-BN is a second target to examine target-model dependence; the source remains ResNet20",
+    "prior_access": "Inherited full1000, pilot200 and new800 have already had target attack effects observed; not an independent confirmation set",
+    "timing": "Record synchronized source attack generation time per full1000 per seed; target/subset rows reuse it; equal G does not imply equal time",
+    "multiplicity": "Original sweep has 56 BSR-vs-MI contrasts per subset. Saved image-bootstrap intervals are unadjusted and conditional on realized seeds; optional cluster-Holm is a separately labeled post-hoc analysis",
+    "adaptive_followup": "Notes do not trigger automatic jobs. For M2+M4 use budgets divisible by4; if G40/G80 means change sign, addG60 then other multiples of4. To refine M2 alone to G26, use a separate configuration with views=[1,2]. For lower-budget exploration with M4 start at G4. Use a new output for every changed setting",
+    "minimum_grid_resolution": 4,
+    "grid_resolution_meaning": "Minimum budget spacing for the common M2/M4 refinement grid; not a threshold confidence interval and not automatic execution",
+    "randomness": "BSR geometry shared within fixed batches; actual seed is base+batch_index; base streams may not overlap; CUDA rotation backward may be nondeterministic",
+    "api_calls": 0
+  }
+}
