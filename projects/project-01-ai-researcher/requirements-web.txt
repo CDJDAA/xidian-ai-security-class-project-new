@@ -1,0 +1,12 @@
+# Web UI only. Full research execution additionally needs pip install -e .
+python-dotenv>=1.0,<2
+numpy>=1.26,<3
+gradio>=4.44,<5
+huggingface-hub<1
+# Gradio 4 client cannot parse boolean JSON schemas emitted by Pydantic 2.11+.
+pydantic>=2.8,<2.11
+fastapi>=0.112,<0.116
+
+# Paper review via the same provider adapter as the research agent.
+litellm==1.55.0
+openai>=1.52,<2

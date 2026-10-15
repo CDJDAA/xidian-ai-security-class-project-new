@@ -17,10 +17,13 @@ import base64
 
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-# If you want to use proxy, please uncomment the following lines
-os.environ['https_proxy'] = 'http://100.68.161.73:3128'
-os.environ['http_proxy'] = 'http://100.68.161.73:3128'
-os.environ['no_proxy'] = 'localhost,127.0.0.1,0.0.0.0'
+# Keep proxy settings supplied by the user's shell; never force a private proxy.
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+# httpx does not consistently accept wildcard bypasses such as 127.*.
+for _key in ("no_proxy", "NO_PROXY"):
+    _entries = [item for item in os.environ.get(_key, "").split(",") if item]
+    os.environ[_key] = ",".join(dict.fromkeys(_entries + ["localhost", "127.0.0.1", "::1"]))
+
 
 def setup_path():
     # logs_dir = os.path.join("casestudy_results", f'agent_{container_name}', 'logs')
@@ -584,11 +587,13 @@ WEB_FRONTEND_ENV_VARS: dict[str, str] = {}
 
 def init_env_file():
     """初始化.env文件如果不存在"""
-    dotenv_path = find_dotenv()
-    if not dotenv_path:
-        with open(".env", "w") as f:
-            f.write(DEFAULT_ENV_TEMPLATE)
-        dotenv_path = find_dotenv()
+    dotenv_path = os.path.join(PROJECT_ROOT, ".env")
+    if not os.path.exists(dotenv_path):
+        template = os.path.join(PROJECT_ROOT, ".env.template")
+        with open(template, encoding="utf-8") as source:
+            content = source.read()
+        with open(dotenv_path, "x", encoding="utf-8") as target:
+            target.write(content)
     return dotenv_path
 
 
@@ -611,19 +616,7 @@ def load_env_vars():
                     key, value = line.split("=", 1)
                     env_file_vars[key.strip()] = value.strip().strip("\"'")
 
-    # 从系统环境变量中获取
-    system_env_vars = {
-        k: v
-        for k, v in os.environ.items()
-        if k not in env_file_vars and k not in WEB_FRONTEND_ENV_VARS
-    }
-
-    # 合并环境变量，并标记来源
     env_vars = {}
-
-    # 添加系统环境变量（最低优先级）
-    for key, value in system_env_vars.items():
-        env_vars[key] = (value, "System")
 
     # 添加.env文件环境变量（中等优先级）
     for key, value in env_file_vars.items():
@@ -669,6 +662,9 @@ def save_env_vars(env_vars):
         return False, f"Error saving environment variables: {str(e)}"
 
 
+MASKED_VALUE = "••••••••"
+
+
 def add_env_var(key, value, from_frontend=True):
     """添加或更新单个环境变量
 
@@ -683,6 +679,8 @@ def add_env_var(key, value, from_frontend=True):
 
         key = key.strip()
         value = value.strip()
+        if value == MASKED_VALUE:
+            return True, "Unchanged"
 
         # 如果来自前端，则添加到前端环境变量字典
         if from_frontend:
@@ -808,7 +806,7 @@ def update_env_table():
             if guide
             else ""
         )
-        result.append([k, v[0], guide_link])
+        result.append([k, MASKED_VALUE if v[0] else "", guide_link])
     return result
 
 
@@ -848,7 +846,7 @@ def save_env_table_changes(data):
 
                     # 检查是否为空行或已删除的变量
                     if key and str(key).strip():  # 如果键名不为空，则添加或更新
-                        logging.info(f"Processing environment variable: {key} = {value}")
+                        logging.info(f"Processing environment variable: {key}")
                         add_env_var(key, str(value))
                         processed_keys.add(key)
         # 处理其他格式
@@ -1656,7 +1654,7 @@ def main():
         allowed_paths = [os.path.dirname(LOG_FILE)]
         app.launch(
             share=False, 
-            server_port=7039,
+            server_port=int(os.getenv("GRADIO_SERVER_PORT", "7039")),
             server_name="127.0.0.1",
             allowed_paths=allowed_paths,
             show_error=True,
@@ -1678,4 +1676,5 @@ def main():
 
 
 if __name__ == "__main__":
+    os.chdir(PROJECT_ROOT)
     main()
