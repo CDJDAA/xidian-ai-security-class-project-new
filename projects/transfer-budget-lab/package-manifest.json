@@ -1,0 +1,266 @@
+{
+  "package": "transfer-budget-lab",
+  "version": "0.1.0",
+  "namespace": "transfer_budget_lab",
+  "purpose": "Independent experiment source, configuration, selection, reproducibility tests and retained results sample.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 131,
+      "sha256": "e38f9068263b53879e1d1a3149f641faca1ebb6ca7d1f12fc10a1e55ebbafb88"
+    },
+    {
+      "path": "configs/crossover.json",
+      "size": 2645,
+      "sha256": "4f367ba0fbc31cbe1b8e8aaa1a243e79c5507fff01fbe5d0dea74e866762de3d"
+    },
+    {
+      "path": "docs/experiment-guide.md",
+      "size": 7467,
+      "sha256": "a830f4a71e28fb1bd1fd8e0628d2412fd6c43e0b42f035e66e17eabd12b0bf54"
+    },
+    {
+      "path": "docs/reproducibility.md",
+      "size": 5834,
+      "sha256": "867ad563443f55d73b80429fbced4beb1918f63611a8bd248e7ee5ae1409e31c"
+    },
+    {
+      "path": "examples/completed_run/comparisons.csv",
+      "size": 39034,
+      "sha256": "463ff670a83743df6d02e14b5f43918a29bf83839cf9221c315b54b4b548867f"
+    },
+    {
+      "path": "examples/completed_run/completion.json",
+      "size": 598,
+      "sha256": "d4a9978812c997945e25adc8db9a50070ec49e147640ed5c41b84d4d0af4ff68"
+    },
+    {
+      "path": "examples/completed_run/config.frozen.json",
+      "size": 1815,
+      "sha256": "f69785bea1fbdaf4e9155ae70fe86eed77fc95859d4152d7dad3e4ccd8616a51"
+    },
+    {
+      "path": "examples/completed_run/per_seed.csv",
+      "size": 53581,
+      "sha256": "de19aa1146e9d453006e77163118710ba9bdcdccc9faee5cfa5da51720330838"
+    },
+    {
+      "path": "examples/completed_run/predictions.csv",
+      "size": 8953193,
+      "sha256": "ff4b03375c2f66e3082829d055aeb043c349ae1555226175087fecb83356a375"
+    },
+    {
+      "path": "examples/completed_run/progress.json",
+      "size": 128,
+      "sha256": "aa02007665b620f47bc0991a5ab4e4acd2e73c9f58b98700b0c5070466a61ad1"
+    },
+    {
+      "path": "examples/completed_run/provenance.json",
+      "size": 10844,
+      "sha256": "7b67e5c0d4c265f82eced3eb9063436a4d0b08d0ff82daa917b7de3be4e94559"
+    },
+    {
+      "path": "examples/completed_run/README.md",
+      "size": 1537,
+      "sha256": "f254ece50a372676ad0d80eda1c2b58ef8bc2f23a354c0daf1f2e88dd99a0045"
+    },
+    {
+      "path": "examples/completed_run/results.json",
+      "size": 536952,
+      "sha256": "e6b47d5fcaeb85eca42b41ce041af3c169cf72339c0beb3287fae91f122e724f"
+    },
+    {
+      "path": "examples/completed_run/sample_manifest.json",
+      "size": 1330,
+      "sha256": "274aba254ca5569036361dcad50346b51b57d39ea5929c70c0f5897a7a4dbb41"
+    },
+    {
+      "path": "examples/completed_run/selection.json",
+      "size": 43415,
+      "sha256": "e38fd1a2e01cb12a5f667bc14d607d205f8153c9c99cdc2f12bfe14f5a306fb3"
+    },
+    {
+      "path": "examples/completed_run/summary.csv",
+      "size": 56598,
+      "sha256": "0a45b0f90c18292314e61db10a374163dc249399baeaf5cbe1b6cd458633cf00"
+    },
+    {
+      "path": "examples/completed_run/target_evaluation_started.json",
+      "size": 79,
+      "sha256": "189f2c967ce75afe80a8a6977d451770f5ecf9e5600c599fdb0f2200ae81d5b3"
+    },
+    {
+      "path": "licenses/original-workspace-license.txt",
+      "size": 4309,
+      "sha256": "e5fc452d8cfcfb64205a5efc8534a754335917abb99bfbd97b8722c6e19d165c"
+    },
+    {
+      "path": "licenses/pytorch-cifar-models.BSD-3-Clause.txt",
+      "size": 1509,
+      "sha256": "0eab51837bca1227951f45df5d2c4e07c5fc9926862d758ab3fe629ff31b04bc"
+    },
+    {
+      "path": "NOTICE.md",
+      "size": 3055,
+      "sha256": "8a958c2ce01b8fec48a9c32ba1c8c0ed3f000c9f1f5d14bb6dbbae56493e9644"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 711,
+      "sha256": "6fcc0a6e65a377af1e6211d4c6af92b1a359f8c0506ac68e587c9b4655eef8e8"
+    },
+    {
+      "path": "README.md",
+      "size": 6626,
+      "sha256": "e3f477c5643ab5df04b4640cdbbda81680cc2694a80a0c02abbde44fa5be7c19"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "size": 14,
+      "sha256": "543a97dbbb696f6cc90304e2b2a3140e70ec7bb2b9545949c612578e789e0b39"
+    },
+    {
+      "path": "requirements-torch-cu126.txt",
+      "size": 85,
+      "sha256": "9c8cd43b10de34c5f0e447bffb0c4ed2a330ca9fba172fe49755a3fc5b8cde55"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 217,
+      "sha256": "8d8019cf850ac7c7222ee3bb781f6fabec6937cbef18d3b32418b26f16dee971"
+    },
+    {
+      "path": "scripts/check-package.py",
+      "size": 1683,
+      "sha256": "71a3543b962eb58009e5d1ff83c2f58a08487bfc4cd2f1fbd30a4e0a9682a8eb"
+    },
+    {
+      "path": "scripts/setup-ubuntu.sh",
+      "size": 1049,
+      "sha256": "c1672340382cd47d94fcea19f462e5b43a1bdddc4a5d3b738c2d85cf26daaea6"
+    },
+    {
+      "path": "selections/cifar10_v1.json",
+      "size": 12950,
+      "sha256": "91c819cb10029eec0587605c8e4160f21dee376bc01a96168caae513d924b37c"
+    },
+    {
+      "path": "tests/fixtures/base_config.json",
+      "size": 1430,
+      "sha256": "43a99292f04a4e76035df6cc936b238b28593e5dde14d9e715a2f33942830cf2"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "size": 8408,
+      "sha256": "fed28d2f329261e6f1f4f5fab6f7b6b2d1bd11a7be185077f1db79f43a3dcbf8"
+    },
+    {
+      "path": "tests/test_assets.py",
+      "size": 5772,
+      "sha256": "3c1f8ec20ef70bb2eeccd50c6e246ff8e1c1a62b5cf161303f8a9b1b4363953b"
+    },
+    {
+      "path": "tests/test_attacks.py",
+      "size": 8168,
+      "sha256": "0698526f4cc9b5d896eade318c8f65047e1d542569d8a25ec1c0052d5747766c"
+    },
+    {
+      "path": "tests/test_cache.py",
+      "size": 6024,
+      "sha256": "e45893163672a23fa0d4cb24a2072f847f63cb479336610e118de7d864face6f"
+    },
+    {
+      "path": "tests/test_dataset_archive.py",
+      "size": 6001,
+      "sha256": "5e5b1866d516827cfe8647609ddcb30cce88dbf9014bedb25be2214d31a409e4"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "size": 5978,
+      "sha256": "4631b82aabe9af0cc90ba46bf85a183143e1b46a69188f2ec47ab88d1122cd2e"
+    },
+    {
+      "path": "tests/test_multiplicity.py",
+      "size": 12753,
+      "sha256": "980857e431782f6ee8cc16bccd0a563afc81b689078f10a21be335fb04b56347"
+    },
+    {
+      "path": "tests/test_run.py",
+      "size": 11719,
+      "sha256": "0713b82abc22494c7f279f08f0804a85dd77eb2fa04f3fe8c4022f3ab9e66528"
+    },
+    {
+      "path": "transfer_budget_lab/__init__.py",
+      "size": 91,
+      "sha256": "941606b73b0b063d2326d7db5d52189d0e444b8dab819a58715021a9f4a0ead2"
+    },
+    {
+      "path": "transfer_budget_lab/analyze.py",
+      "size": 19823,
+      "sha256": "862f52ad828f096eab79fac3ab4bae7d786076978047067c3b8b748c55ec895e"
+    },
+    {
+      "path": "transfer_budget_lab/assets.py",
+      "size": 14088,
+      "sha256": "1ddddc4d250b84e540ea5f0efd2c146a8570ac9cfc8da76c45950dda6ebef2f8"
+    },
+    {
+      "path": "transfer_budget_lab/attacks.py",
+      "size": 9902,
+      "sha256": "ce15e3bb84946a48fe89b6dd32f8d02a5b0f2f6eecf0c797a8555493e63d8164"
+    },
+    {
+      "path": "transfer_budget_lab/metrics.py",
+      "size": 6674,
+      "sha256": "107b60d86628219cd719e906996ec4203daf74dafa8189e9c4f04da2fea37d9f"
+    },
+    {
+      "path": "transfer_budget_lab/multiplicity.py",
+      "size": 23908,
+      "sha256": "7a904070d2f8b9e1a6abf6293dca5d95c87195b301e49ee4ac14fd1e78fabfe5"
+    },
+    {
+      "path": "transfer_budget_lab/plot.py",
+      "size": 15387,
+      "sha256": "e28dfacaf95e5f74dd08396d84737d06505bfe8e7ff75a58a44a3f892868679d"
+    },
+    {
+      "path": "transfer_budget_lab/run.py",
+      "size": 23274,
+      "sha256": "9b2d9eb056c71825b84714cba2ac4c71e2f1760a3f6ae2e7767e9545475c646c"
+    },
+    {
+      "path": "transfer_budget_lab/runtime.py",
+      "size": 17648,
+      "sha256": "edefd06e49c89aab55ea59bdd19ad0017acad41b0deaac81bd944540d50adbdc"
+    },
+    {
+      "path": "validation/checked-assets.json",
+      "size": 7223,
+      "sha256": "cee7abd1bfe99ff3c2e47f912fe41fd3434db43f6faaa8fac198d154603bbe07"
+    },
+    {
+      "path": "validation/default-plan.json",
+      "size": 16849,
+      "sha256": "78ada4dbe809693d4a778f1067582818fa775c014f92d6f5bcace97bae246878"
+    },
+    {
+      "path": "validation/relocation.json",
+      "size": 342,
+      "sha256": "d4ce5703ff438c227fa69b69deb01b8992ed62f40fef2a2fb8bbdcc6798a5bc0"
+    },
+    {
+      "path": "validation/tests.xml",
+      "size": 10048,
+      "sha256": "17d6f8d851fc8cc1fddd9d22879ef52a929933386484eb04fb0e03a23ed1f6c1"
+    },
+    {
+      "path": "validation/verification.json",
+      "size": 1489,
+      "sha256": "22fee9394105bc871f071690d384ab524789b25c45bcb573bf2ef7eb8aa6c8b4"
+    }
+  ],
+  "optional_assets_package": "transfer-budget-lab-assets.zip",
+  "no_python_environment_included": true,
+  "no_api_key_required": true
+}
