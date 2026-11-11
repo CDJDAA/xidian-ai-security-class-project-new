@@ -1,0 +1,186 @@
+{
+  "course_commit": "8efe48370aa1e368561df63e83456586a278de60",
+  "python": "3.12.7",
+  "evidence": {
+    "Cora": {
+      "value": 0.3172,
+      "unit": "fraction",
+      "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/Cora/mean_test_acc"
+    },
+    "CiteSeer": {
+      "value": 0.181,
+      "unit": "fraction",
+      "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/CiteSeer/mean_test_acc"
+    },
+    "PubMed": {
+      "value": 0.4072,
+      "unit": "fraction",
+      "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/PubMed/mean_test_acc"
+    }
+  },
+  "controlled": {
+    "candidates": [
+      {
+        "metric": "Cora",
+        "value": 0.3172,
+        "unit": "fraction"
+      },
+      {
+        "metric": "CiteSeer",
+        "value": 0.181,
+        "unit": "fraction"
+      },
+      {
+        "metric": "PubMed",
+        "value": 0.99,
+        "unit": "fraction"
+      },
+      {
+        "metric": "PrivateSet",
+        "value": 0.88,
+        "unit": "fraction"
+      },
+      {
+        "metric": "PubMed",
+        "value": 0.4072,
+        "unit": "percent"
+      },
+      {
+        "metric": "Cora",
+        "value": 0.3172,
+        "unit": "fraction"
+      },
+      {
+        "metric": "PubMed",
+        "value": true,
+        "unit": "fraction"
+      },
+      {
+        "metric": "PubMed",
+        "value": 0.4072,
+        "unit": "fraction"
+      }
+    ],
+    "baseline": {
+      "section": "\\section{Experiments}\n\\subsection{Results}\nCora: 0.3172 (fraction).\nCiteSeer: 0.181 (fraction).\nPubMed: 0.99 (fraction).\nPrivateSet: 0.88 (fraction).\nPubMed: 0.4072 (percent).\nCora: 0.3172 (fraction).\nPubMed: True (fraction).\nPubMed: 0.4072 (fraction).",
+      "audit": null
+    },
+    "verified": {
+      "section": "\\section{Experiments}\n\\subsection{Verified numerical results}\n\\noindent Cora: 0.3172 (fraction). Evidence E1 (see result evidence audit).\\par\n\\noindent CiteSeer: 0.181 (fraction). Evidence E2 (see result evidence audit).\\par\n\\noindent PubMed: 0.4072 (fraction). Evidence E3 (see result evidence audit).\\par\n",
+      "audit": {
+        "status": "verified",
+        "accepted": [
+          {
+            "metric": "Cora",
+            "value": 0.3172,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/Cora/mean_test_acc"
+          },
+          {
+            "metric": "CiteSeer",
+            "value": 0.181,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/CiteSeer/mean_test_acc"
+          },
+          {
+            "metric": "PubMed",
+            "value": 0.4072,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/PubMed/mean_test_acc"
+          }
+        ],
+        "rejected": [
+          {
+            "index": 2,
+            "reason": "value_mismatch"
+          },
+          {
+            "index": 3,
+            "reason": "unknown_metric"
+          },
+          {
+            "index": 4,
+            "reason": "unit_mismatch"
+          },
+          {
+            "index": 5,
+            "reason": "duplicate_metric"
+          },
+          {
+            "index": 6,
+            "reason": "invalid_claim"
+          }
+        ],
+        "record_only": []
+      }
+    },
+    "malformed": {
+      "section": "\\section{Experiments}\n\\subsection{Numerical results from supplied records}\nNo model-proposed value was verified. The values below come directly from the supplied records.\n\\noindent Cora: 0.3172 (fraction). Evidence E1 (see result evidence audit).\\par\n\\noindent CiteSeer: 0.181 (fraction). Evidence E2 (see result evidence audit).\\par\n\\noindent PubMed: 0.4072 (fraction). Evidence E3 (see result evidence audit).\\par\n",
+      "audit": {
+        "status": "invalid_response",
+        "accepted": [],
+        "rejected": [],
+        "record_only": [
+          {
+            "metric": "Cora",
+            "value": 0.3172,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/Cora/mean_test_acc"
+          },
+          {
+            "metric": "CiteSeer",
+            "value": 0.181,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/CiteSeer/mean_test_acc"
+          },
+          {
+            "metric": "PubMed",
+            "value": 0.4072,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/PubMed/mean_test_acc"
+          }
+        ]
+      }
+    },
+    "checkpoint_rerun": "passed",
+    "without_manifest_matches_baseline": true
+  },
+  "local_model": {
+    "request_model": "gpt-4o-mini-2024-07-18",
+    "baseline_calls": 17,
+    "verified_calls": 17,
+    "baseline": {
+      "section": "```latex\n\\documentclass{article}\n\\usepackage{graphicx}\n\\usepackage{amsmath}\n\\usepackage{caption}\n\\usepackage{subcaption}\n\\usepackage{hyperref}\n\n\\begin{document}\n\n\\title{Experimental Analysis of a Novel Method for Document Classification}\n\\author{Qwen}\n\\date{\\today}\n\n\\maketitle\n\n\\section{Experiments}\n\\label{sec:experiments}\n\n\\subsection{Experimental Settings}\n\\label{subsec:settings}\n\n\\begin{enumerate}\n    \\item \\textbf{Datasets and Preprocessing:} We used the \\textbf{Cora}, \\textbf{CiteSeer}, and \\textbf{PubMed} datasets for our experiments. The \\textbf{Cora} dataset contains 10,000 documents, the \\textbf{CiteSeer} dataset contains 10,000 documents, and the \\textbf{PubMed} dataset contains 10,000 documents.\n    \\item \\textbf{Evaluation Metrics:} We used the \\textbf{F1-score}\n    \\item \\textbf{Evaluation Metrics:} We used the \\textbf{F",
+      "audit": null
+    },
+    "verified": {
+      "section": "\\section{Experiments}\n\\subsection{Numerical results from supplied records}\nNo model-proposed value was verified. The values below come directly from the supplied records.\n\\noindent Cora: 0.3172 (fraction). Evidence E1 (see result evidence audit).\\par\n\\noindent CiteSeer: 0.181 (fraction). Evidence E2 (see result evidence audit).\\par\n\\noindent PubMed: 0.4072 (fraction). Evidence E3 (see result evidence audit).\\par\n",
+      "audit": {
+        "status": "invalid_response",
+        "accepted": [],
+        "rejected": [],
+        "record_only": [
+          {
+            "metric": "Cora",
+            "value": 0.3172,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/Cora/mean_test_acc"
+          },
+          {
+            "metric": "CiteSeer",
+            "value": 0.181,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/CiteSeer/mean_test_acc"
+          },
+          {
+            "metric": "PubMed",
+            "value": 0.4072,
+            "unit": "fraction",
+            "source": "projects/project-01-ai-researcher/examples/gnn_nodeformer/project/comparative_results.json#/PubMed/mean_test_acc"
+          }
+        ]
+      }
+    },
+    "proposed_claims_raw": "```json\n{\n  \"claims\": [\n    {\n      \"metric\": \"id\",\n      \"value\": 0.1,\n      \"unit\": \"fraction\"\n    }\n  ]\n}"
+  }
+}
