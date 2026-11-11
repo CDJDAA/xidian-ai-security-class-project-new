@@ -150,9 +150,14 @@ def controlled(records):
         return "not JSON" if system_prompt and "Extract numerical results" in system_prompt else draft
 
     malformed = run_module(improved, records, True, bad_json)
-    assert malformed["audit"] == {"status": "invalid_response", "accepted": [], "rejected": []}
-    assert "No numerical result" in malformed["section"]
-    assert verify_claims("null", records) == malformed["audit"]
+    assert malformed["audit"]["status"] == "invalid_response"
+    assert not malformed["audit"]["accepted"]
+    assert not malformed["audit"]["rejected"]
+    assert "come directly from the supplied records" in malformed["section"]
+    assert malformed["audit"]["record_only"] == [
+        {"metric": metric, **record} for metric, record in records.items()
+    ]
+    assert verify_claims("null", records)["status"] == "invalid_response"
     return {
         "candidates": claims,
         "baseline": baseline,

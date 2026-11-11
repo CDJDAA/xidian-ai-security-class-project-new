@@ -36,7 +36,7 @@ def verify_claims(response: str | None, records: dict) -> dict:
         payload = fenced[1]
     try:
         result = json.loads(payload)
-    except (json.JSONDecodeError, ValueError):
+    except ValueError:
         result = None
     claims = result.get("claims") if isinstance(result, dict) else None
     if not isinstance(claims, list):
@@ -82,12 +82,30 @@ _TEX_ESCAPES = {
 
 
 def render_verified_section(audit: dict) -> str:
-    lines = [r"\section{Experiments}", r"\subsection{Verified numerical results}"]
-    if not audit["accepted"]:
-        lines.append("No numerical result could be verified against the supplied records.")
-    for index, row in enumerate(audit["accepted"], start=1):
+    lines = [r"\section{Experiments}"]
+    rows = audit["accepted"]
+    if rows:
+        lines.append(r"\subsection{Verified numerical results}")
+    else:
+        rows = audit["record_only"]
+        lines.extend([
+            r"\subsection{Numerical results from supplied records}",
+            "No model-proposed value was verified. The values below come directly from the supplied records.",
+        ])
+    for index, row in enumerate(rows, start=1):
         metric = "".join(_TEX_ESCAPES.get(char, char) for char in row["metric"])
         unit = "".join(_TEX_ESCAPES.get(char, char) for char in row["unit"])
         lines.append(r"\noindent " + f"{metric}: {row['value']} ({unit}). "
                      + f"Evidence E{index} (see result evidence audit)." + r"\par")
     return "\n".join(lines) + "\n"
+
+
+def finalize_audit(response: str | None, records: dict) -> dict:
+    audit = verify_claims(response, records)
+    audit["record_only"] = (
+        [] if audit["accepted"] else [
+            {"metric": metric, **{field: row[field] for field in ("value", "unit", "source")}}
+            for metric, row in records.items()
+        ]
+    )
+    return audit

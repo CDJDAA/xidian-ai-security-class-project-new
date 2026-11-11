@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from benchmark_collection.utils.openai_utils import GPTClient
-from paper_agent.result_evidence import load_records, render_verified_section, verify_claims
+from paper_agent.result_evidence import finalize_audit, load_records, render_verified_section
 from paper_agent.section_composer import SectionComposer, setup_logging
 
 class ExperimentsComposer(SectionComposer):
@@ -379,7 +379,7 @@ Output the revised experiments section incorporating all these improvements. Rep
                 ),
                 prompt=f"Metric IDs and units: {json.dumps(metric_units)}\nDraft:\n{fused_experiments}",
             )
-            audit = verify_claims(response, evidence)
+            audit = finalize_audit(response, evidence)
             final_experiments = render_verified_section(audit)
         self.write_temp_log(final_experiments, "post_checklist_experiments")
 
