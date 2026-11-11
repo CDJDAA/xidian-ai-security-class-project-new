@@ -1540,7 +1540,11 @@ class AgenticLoopPipeline:
         metadata = result.get("metadata") or {}
         if metadata.get("error_type") or metadata.get("needs_reindex"):
             return None
-        text = str(metadata.get("content") or metadata.get("answer") or "").strip()
+        from deeptutor.services.rag.prompt_safety import neutralize_chat_markers
+
+        text = neutralize_chat_markers(
+            str(metadata.get("content") or metadata.get("answer") or "").strip()
+        )
         if not text:
             return None
         if len(text) > KB_SEED_CHARS_PER_KB:
