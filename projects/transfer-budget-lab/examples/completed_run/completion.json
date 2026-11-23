@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-11-18T17:45:49+08:00",
+  "sha256": {
+    "results.json": "e6b47d5fcaeb85eca42b41ce041af3c169cf72339c0beb3287fae91f122e724f",
+    "summary.csv": "0a45b0f90c18292314e61db10a374163dc249399baeaf5cbe1b6cd458633cf00",
+    "per_seed.csv": "de19aa1146e9d453006e77163118710ba9bdcdccc9faee5cfa5da51720330838",
+    "predictions.csv": "ff4b03375c2f66e3082829d055aeb043c349ae1555226175087fecb83356a375",
+    "comparisons.csv": "463ff670a83743df6d02e14b5f43918a29bf83839cf9221c315b54b4b548867f",
+    "inputs.pt": "85727009871700632164f6c079273e2d68b7097ec85650b75f0e75a0a27bdaaa"
+  }
+}

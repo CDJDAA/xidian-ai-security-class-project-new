@@ -1,0 +1,18 @@
+{
+  "purpose": "Historical completed result for analysis and plotting only; no adversarial caches, inputs.pt or old executable snapshot included; not resumable from this sample.",
+  "original_run": "v1_crossover_manual_01",
+  "retained_files_sha256": {
+    "config.frozen.json": "f69785bea1fbdaf4e9155ae70fe86eed77fc95859d4152d7dad3e4ccd8616a51",
+    "selection.json": "e38fd1a2e01cb12a5f667bc14d607d205f8153c9c99cdc2f12bfe14f5a306fb3",
+    "provenance.json": "7b67e5c0d4c265f82eced3eb9063436a4d0b08d0ff82daa917b7de3be4e94559",
+    "results.json": "e6b47d5fcaeb85eca42b41ce041af3c169cf72339c0beb3287fae91f122e724f",
+    "summary.csv": "0a45b0f90c18292314e61db10a374163dc249399baeaf5cbe1b6cd458633cf00",
+    "per_seed.csv": "de19aa1146e9d453006e77163118710ba9bdcdccc9faee5cfa5da51720330838",
+    "comparisons.csv": "463ff670a83743df6d02e14b5f43918a29bf83839cf9221c315b54b4b548867f",
+    "predictions.csv": "ff4b03375c2f66e3082829d055aeb043c349ae1555226175087fecb83356a375",
+    "completion.json": "d4a9978812c997945e25adc8db9a50070ec49e147640ed5c41b84d4d0af4ff68",
+    "progress.json": "aa02007665b620f47bc0991a5ab4e4acd2e73c9f58b98700b0c5070466a61ad1",
+    "target_evaluation_started.json": "189f2c967ce75afe80a8a6977d451770f5ecf9e5600c599fdb0f2200ae81d5b3"
+  },
+  "source_original_completion_preserved": true
+}
