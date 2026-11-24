@@ -4,6 +4,9 @@ import json
 import os
 from pathlib import Path
 
+from .confirmation import pooled
+from .paired_results import paired_results
+
 FIELDS = ["Name", "Title", "Short Hypothesis", "Related Work", "Abstract",
           "Experiments", "Risk Factors and Limitations"]
 QUESTION = ("在同一代理和目标上，按相同梯度预算比较两组已有结果时，"
@@ -36,6 +39,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--online", action="store_true")
     args = parser.parse_args()
+    results = {"exploration": paired_results(args.lab / "examples/completed_run"),
+               "confirmation": pooled(args.paper)}
+    (args.output / "statistics.json").write_text(json.dumps(results, indent=2))
     notes = json.loads((args.output / "notes.json").read_text())
     proposal = {"question": QUESTION, "sources": {k: n["source"] for k, n in notes.items()}}
     lines = ["# 论文研究问题", "", QUESTION, "", "依据见 notes.md。"]
