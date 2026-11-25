@@ -1,0 +1,25 @@
+项目03 指定字段保护使用与验证说明
+提交整理日期：2026年11月25日
+作者：26241215112 李艳。保留项目内上游Apache-2.0许可证。
+
+本目录README.md提供环境版本、启动命令、固定虚构材料、开关与自动检查命令。
+../reports/字段保护_中期验证结果.md提供实际网页结果及局限；validation_results.json提供结构化记录。
+
+功能只替换可信配置中指定的完整字符串，忽略大小写，默认标记[已隐藏]。
+不修改原始文件和索引，不自动识别任意隐私，不实现跨账号权限隔离。
+固定题、配置和报告留在库外，仅导入fixtures的三份虚构TXT。
+
+在DeepTutor项目目录、正确DEEPTUTOR_HOME下使用：
+.\.venv\Scripts\python.exe coursework\26241215112\field_protection\manage_demo.py status
+.\.venv\Scripts\python.exe coursework\26241215112\field_protection\manage_demo.py enable
+.\.venv\Scripts\python.exe coursework\26241215112\field_protection\manage_demo.py disable
+
+实际策略文件位于运行主目录data/user/settings/rag_field_protection.json，不随提交分发；新的检出示例默认为关闭。
+源码更新后应确保服务加载新代码；规则之后每次检索重新读取。当前本机开关以status为准，不因提交或推送改变。
+脚本不覆盖其他库规则。配置无效时停止检索，包括未匹配库的检索。
+
+42项离线自动检查在2026年11月25日提交前重新运行通过，未调用模型或嵌入API。
+网页历史记录为8道前测和5道重点后测，后测Q03/Q05/Q07未运行。
+前测进程早于源码部署且未自动重载，后测前有重启，不能宣称严格同代码仅开关对照。
+前后Q04/Q06的最终完整虚构值均为1个到0个且出现隐藏标记；Q06公开方向仍正确；预算缺失仍明确未提供。
+网页未展示的检索正文、独立引用、模型和工具总次数不补成已验证；英文作答等已知问题见验证报告。
