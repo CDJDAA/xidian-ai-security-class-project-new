@@ -14,6 +14,7 @@ from deeptutor.runtime.home import get_runtime_data_root
 
 from .embedding_binding import with_kb_embedding
 from .factory import DEFAULT_PROVIDER, get_pipeline, list_pipelines, normalize_provider_name
+from .field_protection_binding import with_field_protection
 from .provider_binding import resolve_bound_provider
 
 DEFAULT_KB_BASE_DIR = str(get_runtime_data_root() / "knowledge_bases")
@@ -82,6 +83,7 @@ class RAGService:
             return await pipeline.initialize(kb_name=kb_name, file_paths=file_paths, **kwargs)
         return await pipeline.add_documents(kb_name=kb_name, file_paths=file_paths, **kwargs)
 
+    @with_field_protection
     @with_kb_embedding
     async def search(
         self,

@@ -170,9 +170,13 @@ class RAGTool(_PromptHintsMixin, BaseTool):
                 "\nThe selected model cannot inspect source image pixels. "
                 "Use the retrieved caption and text context; do not claim to have seen the image."
             )
+        citation_query = query
+        protection = result.get("field_protection")
+        if isinstance(protection, dict) and protection.get("applied") is True:
+            citation_query = str(result.get("query") or "")
         return ToolResult(
             content=content,
-            sources=_rag_sources(result, query=query, kb_name=kb_name),
+            sources=_rag_sources(result, query=citation_query, kb_name=kb_name),
             metadata=result,
             success=not failed,
             model_message=model_message,
