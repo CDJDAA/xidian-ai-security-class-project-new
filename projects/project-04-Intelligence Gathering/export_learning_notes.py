@@ -2,8 +2,10 @@
 
 import argparse
 import re
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 def format_note(path: Path) -> tuple[str, str]:
@@ -29,22 +31,40 @@ def format_note(path: Path) -> tuple[str, str]:
 
 
 def export_notes(notes: list[Path], output: Path) -> int:
-    if not notes or output.suffix.lower() != ".md":
-        raise ValueError("请选择至少一份笔记，并使用 .md 作为输出文件扩展名")
+    if not notes or output.suffix.lower() not in {".md", ".zip"}:
+        raise ValueError("请选择至少一份笔记，并使用 .md 或 .zip 作为输出文件扩展名")
     entries: dict[str, str] = {}
     for note in notes:
         source, section = format_note(note)
         entries.setdefault(source, section)
-    with output.open("x", encoding="utf-8", newline="\n") as file:
-        file.write("# 公开文献学习资料\n\n以下内容来自项目 04 归档的自动摘要或摘录。查阅论文全文请打开各条原文链接。\n\n")
-        file.write("\n\n".join(entries.values()) + "\n")
+    if output.suffix.lower() == ".zip":
+        buffer = BytesIO()
+        index = [
+            "# 公开文献知识库交接说明",
+            "解压后将 corpus 目录中的 Markdown 笔记导入学习工具。各文件保留论文标题、原文链接和自动摘要或摘录，查阅论文全文请打开原文链接。",
+            "本 README 用于人工浏览目录。导入知识库时选择 corpus 中的文件。具体格式支持以学习工具的导入提示为准。",
+            "## 文献目录",
+        ]
+        with ZipFile(buffer, "w", compression=ZIP_DEFLATED) as archive:
+            for number, section in enumerate(entries.values(), start=1):
+                filename = f"corpus/{number:03d}.md"
+                title = section.splitlines()[0].removeprefix("## ")
+                index.append(f"- [{number:03d}]({filename})　{title}")
+                archive.writestr(filename, ("#" + section.removeprefix("##") + "\n").encode("utf-8"))
+            archive.writestr("README.md", ("\n\n".join(index) + "\n").encode("utf-8"))
+        with output.open("xb") as file:
+            file.write(buffer.getvalue())
+    else:
+        with output.open("x", encoding="utf-8", newline="\n") as file:
+            file.write("# 公开文献学习资料\n\n以下内容来自项目 04 归档的自动摘要或摘录。查阅论文全文请打开各条原文链接。\n\n")
+            file.write("\n\n".join(entries.values()) + "\n")
     return len(entries)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="合并选定的学术笔记，生成供 DeepTutor 导入的 Markdown")
+    parser = argparse.ArgumentParser(description="导出选定的学术笔记，生成 Markdown 或 ZIP 交接包")
     parser.add_argument("notes", type=Path, nargs="+", help="从项目 04 学术知识库选定的 Markdown 笔记路径")
-    parser.add_argument("--output", type=Path, required=True, help="待创建的 Markdown 路径")
+    parser.add_argument("--output", type=Path, required=True, help="待创建的 .md 或 .zip 路径")
     args = parser.parse_args()
     try:
         count = export_notes(args.notes, args.output)

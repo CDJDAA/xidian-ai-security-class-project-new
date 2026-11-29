@@ -94,6 +94,20 @@ uv run export_learning_notes.py "第一篇笔记的实际路径.md" "第二篇�
 
 导出的 UTF-8 Markdown 包含标题、原文链接和自动摘要片段；原文链接相同的条目只保留一份。请先核对原文，再把导出文件交给组员导入。导出文件留在本地。
 
+要将每篇笔记独立保存并打包交接，把输出文件后缀改为 `.zip`：
+
+```powershell
+uv run export_learning_notes.py "第一篇笔记的实际路径.md" "第二篇笔记的实际路径.md" --output "data/deeptutor-materials.zip"
+```
+
+ZIP 内的 `corpus/001.md`、`corpus/002.md` 等文件分别保存文献标题、原始链接和自动摘要，`README.md` 提供文献目录及导入说明。接收者解压后，只需选择 `corpus` 内的笔记导入。选择的笔记有格式错误时，命令报告错误并停止生成。已有输出文件不会被覆盖。导出过程可离线运行。
+
+在项目 04 目录验证导出功能：
+
+```powershell
+uv run python -m unittest discover -s tests -p test_export_learning_notes.py -v
+```
+
 ## AI Scientist 可选接入
 
 本仓库提供实验管理适配层，不附带外部框架、模型权重或 GPU 环境。配置：
