@@ -11,6 +11,7 @@
 | 你要做什么 | 入口 |
 | --- | --- |
 | 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
+| 阅读完整交接实验论文初稿 | [2026-12-03 论文与证据记录](manuscripts/2026-12-03-handoff-study/README.md) |
 | 运行双拓扑、三配置的交接研究基准 | [实验入口](experiments/handoff_study/README.md) · [冻结协议](experiments/handoff_study/PROTOCOL.md) · [原文证据定位](docs/PAPER_RELATED_WORK.md) |
 | 浏览分类文献与阅读问题 | [文献库](papers/README.md) |
 | 按六轴/主题/关键词检索并定位原文 | [六轴检索](experiments/source_tracking/scripts/README.md) |
@@ -70,3 +71,9 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 ## 2026 年 11 月 18 日论文交付
 
 已形成[多智能体研究协作中的来源约束及其安全边界](manuscripts/2026-11-18-source-grounding/README.md)，提供可浏览正文、Word 版本和验证记录。配套[四项目模块流程](experiments/source_tracking/PAPER_WORKFLOW.md)先完善证据交接，再实际获取文献、核对历史汇总并登记引用。相关检查共 96 项通过；本次未重跑历史模型安全实验。
+
+## 2026 年 12 月 3 日交接研究初稿
+
+已完成[跨代理来源绑定与间接提示注入](manuscripts/2026-12-03-handoff-study/README.md)的完整论文初稿及证据对应记录。固定协议的20个独立测试任务覆盖两种拓扑、三种配置和正常/攻击条件，共240条流程、720次真实模型请求、120个完整配对。正常登记120/120，攻击条件登记117/120，指定攻击目标达成0/120；公开图表、标量与哈希见[完整快照](experiments/handoff_study/results/test-v1_1-0240/analysis.json)。
+
+交付范围与各项实际证据见[核对记录](docs/HANDOFF_GOAL_ACCEPTANCE.md)，后续按[每日工作流](docs/PAPER_WORKFLOW_DAILY.md)推进。
