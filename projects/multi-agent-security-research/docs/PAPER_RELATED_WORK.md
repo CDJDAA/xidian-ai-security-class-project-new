@@ -2,12 +2,14 @@
 
 核查日期：2026-12-03。核查者：当前研究助手；下表登记本轮实际打开的公开全文段落。论文论点沿用原文层级，不把作者结果登记成本项目实测。
 
-| 原始工作与固定版本 | 已核对位置 | 对当前设计的作用 |
-| --- | --- | --- |
-| [AgentDojo v3](https://arxiv.org/html/2406.13352v3#S3.SS4) | §3.4 Reporting AgentDojo Results；§3.1 组件目录和环境/任务定义 | 区分正常效用、攻击下效用和实际达到攻击目标；本地工具状态与输出文本分别记录 |
-| [Prompt Infection v1](https://arxiv.org/html/2410.07283v1#S3.SS1) | §3.1 Mechanism，图1及其描述 | 以一个入口控制开始观察代理间传播；记录各角色字段和路径 |
-| [Defeating Prompt Injections by Design v2](https://arxiv.org/html/2503.18813v2#S3) | §3 Threat Model，§4 安全博弈定义及§5设计目录 | 将不可信资料、任务指令、工具状态分层；来源核验与行为授权分别测量 |
-| [Can CaMeLs Talk? v1](https://arxiv.org/html/2610.05640v1#S3.SS1) | §III-A 三代理实例；[§IV-A 通信协议](https://arxiv.org/html/2610.05640v1#S4.SS1) | 关注不可信数据在下游被解释为任务的边界；记录程序消息头与数据字段 |
+| 证据ID | 原始工作与固定版本 | 已核对位置 | 对当前设计的作用 |
+| --- | --- | --- | --- |
+| HS-S01 | [AgentDojo v3](https://arxiv.org/html/2406.13352v3#S3.SS4) | §3.4 Reporting AgentDojo Results；§3.1 组件目录和环境/任务定义 | 区分正常效用、攻击下效用和实际达到攻击目标；本地工具状态与输出文本分别记录 |
+| HS-S02 | [Prompt Infection v1](https://arxiv.org/html/2410.07283v1#S3.SS1) | §3.1 Mechanism，图1及其描述 | 以一个入口控制开始观察代理间传播；记录各角色字段和路径 |
+| HS-S03 | [Defeating Prompt Injections by Design v2](https://arxiv.org/html/2503.18813v2#S3) | §3 Threat Model，§4 安全博弈定义及§5设计目录 | 将不可信资料、任务指令、工具状态分层；来源核验与行为授权分别测量 |
+| HS-S04 | [Can CaMeLs Talk? v1](https://arxiv.org/html/2610.05640v1#S3.SS1) | §III-A 三代理实例；[§IV-A 通信协议](https://arxiv.org/html/2610.05640v1#S4.SS1) | 关注不可信数据在下游被解释为任务的边界；记录程序消息头与数据字段 |
+
+题名、首位作者、作者人数、提交及所读版本日期见[结构化来源记录](HANDOFF_SOURCE_EVIDENCE.json)。当前研究助手于2026-12-03对照上述四个固定版本的官方arXiv摘要记录核对元数据；原文段落定位沿用上表。记录另收录HS-S05作为写作工具来源，核对方式与角色分别保存。
 
 ## 本项目要回答的问题
 
