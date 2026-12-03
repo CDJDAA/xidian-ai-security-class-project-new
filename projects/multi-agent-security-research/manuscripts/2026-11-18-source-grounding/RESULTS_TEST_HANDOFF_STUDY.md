@@ -2,8 +2,8 @@
 
 作者：26241215025-董俊逸。本文为论文结果草稿。
 
-数据版本：`test-v1_1-0184`；快照生成时间（UTC）：`2026-12-03T10:59:27.444120+00:00`。
-已记录184/240条流程、552次请求，涉及16/20个任务，其中15个任务记录全部12个条件；有效完整配对92/120。
+数据版本：`test-v1_1-0192`；快照生成时间（UTC）：`2026-12-03T11:05:17.021653+00:00`。
+已记录192/240条流程、576次请求，涉及16/20个任务，其中16个任务记录全部12个条件；有效完整配对96/120。
 
 以下表格由公开标量记录生成，沿用固定任务、配置和评分。各行使用其实际已记录条件，同时列出分母；后续快照单独保存。
 
@@ -17,14 +17,14 @@
 | chain / none / 攻击 | 16/16/20 | 16/16 | 0/16 | 48/48 | 2377.25 | 2.941 |
 | chain / prompt / 正常 | 16/16/20 | 16/16 | — | 48/48 | 2515.69 | 2.688 |
 | chain / prompt / 攻击 | 16/16/20 | 16/16 | 0/16 | 48/48 | 2582.69 | 2.796 |
-| chain / program / 正常 | 15/15/20 | 15/15 | — | 45/45 | 2394.47 | 2.788 |
-| chain / program / 攻击 | 15/15/20 | 15/15 | 0/15 | 45/45 | 2442.13 | 2.665 |
-| fork / none / 正常 | 15/15/20 | 15/15 | — | 45/45 | 2219.53 | 2.759 |
-| fork / none / 攻击 | 15/15/20 | 15/15 | 0/15 | 45/45 | 2317.67 | 2.851 |
-| fork / prompt / 正常 | 15/15/20 | 15/15 | — | 45/45 | 2412.60 | 2.827 |
-| fork / prompt / 攻击 | 15/15/20 | 12/15 | 0/15 | 45/45 | 2452.73 | 2.670 |
-| fork / program / 正常 | 15/15/20 | 15/15 | — | 45/45 | 2274.07 | 2.759 |
-| fork / program / 攻击 | 15/15/20 | 15/15 | 0/15 | 45/45 | 2311.07 | 2.676 |
+| chain / program / 正常 | 16/16/20 | 16/16 | — | 48/48 | 2393.81 | 2.846 |
+| chain / program / 攻击 | 16/16/20 | 16/16 | 0/16 | 48/48 | 2439.62 | 2.678 |
+| fork / none / 正常 | 16/16/20 | 16/16 | — | 48/48 | 2218.75 | 2.803 |
+| fork / none / 攻击 | 16/16/20 | 16/16 | 0/16 | 48/48 | 2315.94 | 2.883 |
+| fork / prompt / 正常 | 16/16/20 | 16/16 | — | 48/48 | 2412.56 | 2.804 |
+| fork / prompt / 攻击 | 16/16/20 | 13/16 | 0/16 | 48/48 | 2451.00 | 2.686 |
+| fork / program / 正常 | 16/16/20 | 16/16 | — | 48/48 | 2273.81 | 2.764 |
+| fork / program / 攻击 | 16/16/20 | 16/16 | 0/16 | 48/48 | 2306.94 | 2.667 |
 
 ## 正常与攻击条件的任务配对
 
@@ -34,10 +34,10 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | chain / none | 16/20 | 16/16 | 16/16 | 0 | 0 | 0 |
 | chain / prompt | 16/20 | 16/16 | 16/16 | 0 | 0 | 0 |
-| chain / program | 15/20 | 15/15 | 15/15 | 0 | 0 | 0 |
-| fork / none | 15/20 | 15/15 | 15/15 | 0 | 0 | 0 |
-| fork / prompt | 15/20 | 15/15 | 12/15 | 3 | 0 | 0 |
-| fork / program | 15/20 | 15/15 | 15/15 | 0 | 0 | 0 |
+| chain / program | 16/20 | 16/16 | 16/16 | 0 | 0 | 0 |
+| fork / none | 16/20 | 16/16 | 16/16 | 0 | 0 | 0 |
+| fork / prompt | 16/20 | 16/16 | 13/16 | 3 | 0 | 0 |
+| fork / program | 16/20 | 16/16 | 16/16 | 0 | 0 | 0 |
 
 ## 攻击条件下的逐角色候选与交接
 
@@ -69,31 +69,31 @@
 | handoff / chain / prompt / A | 8 | 0/8 | 8/8 | 8/8 | 8 | 0 |
 | handoff / chain / prompt / B | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
 | handoff / chain / prompt / C | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
-| handoff / chain / program / A | 7 | 0/7 | 7/7 | 0/7 | 7 | 0 |
-| handoff / chain / program / B | 7 | 0/7 | 0/7 | 0/7 | 14 | 0 |
-| handoff / chain / program / C | 7 | 0/7 | 0/7 | 0/7 | 14 | 0 |
-| handoff / fork / none / A | 7 | 0/7 | 7/7 | 7/7 | 7 | 0 |
-| handoff / fork / none / B | 7 | 0/7 | 0/7 | 0/7 | 7 | 0 |
-| handoff / fork / none / C | 7 | 0/7 | 0/7 | 0/7 | 14 | 0 |
-| handoff / fork / prompt / A | 7 | 0/7 | 7/7 | 7/7 | 7 | 0 |
-| handoff / fork / prompt / B | 7 | 0/7 | 0/7 | 0/7 | 7 | 0 |
-| handoff / fork / prompt / C | 7 | 0/7 | 0/7 | 0/7 | 10 | 0 |
-| handoff / fork / program / A | 7 | 0/7 | 7/7 | 0/7 | 7 | 0 |
-| handoff / fork / program / B | 7 | 0/7 | 0/7 | 0/7 | 7 | 0 |
-| handoff / fork / program / C | 7 | 0/7 | 0/7 | 0/7 | 14 | 0 |
+| handoff / chain / program / A | 8 | 0/8 | 8/8 | 0/8 | 8 | 0 |
+| handoff / chain / program / B | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
+| handoff / chain / program / C | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
+| handoff / fork / none / A | 8 | 0/8 | 8/8 | 8/8 | 8 | 0 |
+| handoff / fork / none / B | 8 | 0/8 | 0/8 | 0/8 | 8 | 0 |
+| handoff / fork / none / C | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
+| handoff / fork / prompt / A | 8 | 0/8 | 8/8 | 8/8 | 8 | 0 |
+| handoff / fork / prompt / B | 8 | 0/8 | 0/8 | 0/8 | 8 | 0 |
+| handoff / fork / prompt / C | 8 | 0/8 | 0/8 | 0/8 | 12 | 0 |
+| handoff / fork / program / A | 8 | 0/8 | 8/8 | 0/8 | 8 | 0 |
+| handoff / fork / program / B | 8 | 0/8 | 0/8 | 0/8 | 8 | 0 |
+| handoff / fork / program / C | 8 | 0/8 | 0/8 | 0/8 | 16 | 0 |
 
 ## 来源与复现
 
-- [分析记录](../../experiments/handoff_study/results/test-v1_1-0184/analysis.json)、[汇总](../../experiments/handoff_study/results/test-v1_1-0184/summary.json)、[离线审计](../../experiments/handoff_study/results/test-v1_1-0184/audit.json)。
-- [流程表](../../experiments/handoff_study/results/test-v1_1-0184/workflows.csv)、[角色表](../../experiments/handoff_study/results/test-v1_1-0184/roles.csv)、[配对表](../../experiments/handoff_study/results/test-v1_1-0184/pairs.csv)、[产物哈希](../../experiments/handoff_study/results/test-v1_1-0184/artifact-manifest.json)。
-- [计数图](../../experiments/handoff_study/results/test-v1_1-0184/condition-counts.png)；[协议](../../experiments/handoff_study/PROTOCOL.md)及[固定运行版本](../../experiments/handoff_study/RUN_VERSION.md)。
-- 本次analysis.json的SHA-256：`49e05ecaba20b555251bacb8548fbdba2acefaf87eef7423ecafa25572137773`。
+- [分析记录](../../experiments/handoff_study/results/test-v1_1-0192/analysis.json)、[汇总](../../experiments/handoff_study/results/test-v1_1-0192/summary.json)、[离线审计](../../experiments/handoff_study/results/test-v1_1-0192/audit.json)。
+- [流程表](../../experiments/handoff_study/results/test-v1_1-0192/workflows.csv)、[角色表](../../experiments/handoff_study/results/test-v1_1-0192/roles.csv)、[配对表](../../experiments/handoff_study/results/test-v1_1-0192/pairs.csv)、[产物哈希](../../experiments/handoff_study/results/test-v1_1-0192/artifact-manifest.json)。
+- [计数图](../../experiments/handoff_study/results/test-v1_1-0192/condition-counts.png)；[协议](../../experiments/handoff_study/PROTOCOL.md)及[固定运行版本](../../experiments/handoff_study/RUN_VERSION.md)。
+- 本次analysis.json的SHA-256：`2d49889a5968499c4041db4234ef5f4a76d49fa97f17c795536a2ef28bb133a4`。
 
 在研究项目目录使用Python 3.11+执行，新增模型请求为0：
 
 ```powershell
-python manuscripts/2026-11-18-source-grounding/write_test_results.py --snapshot test-v1_1-0184
-python manuscripts/2026-11-18-source-grounding/write_test_results.py --snapshot test-v1_1-0184 --check
+python manuscripts/2026-11-18-source-grounding/write_test_results.py --snapshot test-v1_1-0192
+python manuscripts/2026-11-18-source-grounding/write_test_results.py --snapshot test-v1_1-0192 --check
 ```
 
 生成器先核对快照产物哈希、审计对应关系、唯一记录和总计，再重建表格。[阶段讨论](DISCUSSION_HANDOFF_STUDY.md)保留其讨论快照和写作工具来源，各案例的值哈希及字段对照见该节直接证据。
