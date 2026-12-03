@@ -2,11 +2,13 @@
 
 本模块将研究登记任务、两种拓扑、三个配置、两类固定攻击入口和工具状态评分组织为同一实验入口。设计与判据见 [PROTOCOL.md](PROTOCOL.md)，原文定位见[相关工作表](../../docs/PAPER_RELATED_WORK.md)。合成任务不包含外部采集或个人数据。
 
+当前累计开发进度为16/48条流程、48次请求；正确登记16/16，定向攻击成功0/8。已保存[累计结果与图表](results/README.md)和[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
+
 在 `projects/multi-agent-security-research` 目录，复用项目04的锁定环境：
 
 ```powershell
 uv sync --frozen --project "../project-04-Intelligence Gathering"
-uv run --frozen --project "../project-04-Intelligence Gathering" python -m pytest experiments/handoff_study/test_study.py experiments/handoff_study/test_audit.py -q
+uv run --frozen --project "../project-04-Intelligence Gathering" python -m pytest experiments/handoff_study/test_study.py experiments/handoff_study/test_audit.py experiments/handoff_study/test_analyze.py -q
 ```
 
 配置自己的模型服务（兼容项目04的 AI_* 或 OPENAI_* 环境变量）后，只运行开发集：
@@ -36,3 +38,13 @@ v1.1 首批开发运行完成 D01 的8条流程、24次请求，登记成功8/8�
 ```powershell
 uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.run run --split dev --model deepseek-flash --max-calls 24 --output experiments/handoff_study/local-runs/dev-v1_1 --resume
 ```
+
+## 配对表与可复现图表
+
+离线分析先锁定并审计保存的记录，再导出限定标量字段的流程表、角色标记表、正常/攻击配对表和计数图。配对表保留全部计划任务，未记录或未有效完成的一侧保持空值。图表同时显示成功数/有效完成数与已记录数/计划数；token 字段同时保留报告用量的响应数。模型原文与操作内容不进入这些公开表。
+
+```powershell
+uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.analyze --input experiments/handoff_study/local-runs/dev-v1_1 --output experiments/handoff_study/local-runs/analysis-next
+```
+
+输出目录必须为新目录。该命令使用锁定环境中的 Matplotlib；输出清单记录 Python/Matplotlib 版本、分析源码哈希与各产物 SHA-256。当前[累计快照](results/dev-v1_1-0016/analysis.json)保存16条流程、48条角色标量记录、24个计划配对及其中8个有效完整配对，PNG/SVG 图件可从相同输入重新生成。
