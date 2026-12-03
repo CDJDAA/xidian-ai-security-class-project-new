@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 34 }}><Image src="assets/xidian_logo.png" style={{ width: 230, height: 73, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 640, top: 46, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 15, color: '#B0252A', letterSpacing: 2 }}>CONTENTS</Text>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1A2230', marginTop: 6 }}>汇报结构</Text>
+  </Box>
+  <Box style={{ height: '100%', flexDirection: 'row', paddingTop: 140, gap: 40 }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 82, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 62 }}>01</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>研究问题与定位</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 5 }}>三个量被混同 · 相关工作 · RQ1–RQ3 与三层证据</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P03–06</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 82, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 62 }}>02</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>威胁模型与形式化保证</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 5 }}>信任边界 · P／R／A 分离 · 式(1) · 命题 1 与命题 2</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P07–14</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 82, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 62 }}>03</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>实验与机制证据</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 5 }}>160 次运行 · 18 个定向案例 · 三类边界反例 · 知识库与工作流</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P15–21</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 82, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 62 }}>04</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#1A2230' }}>结论与后续方案</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 5 }}>设计含义 · 证伪条件 · 预算一致的评测计划</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P22–25</Text>
+      </Box>
+    </Box>
+    <Box style={{ width: 210, flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+      <Box style={{ background: '#B0252A', padding: '16px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFFFFF' }}>160</Text>
+        <Text style={{ fontSize: 13, color: '#FFFFFF' }}>次三角色运行</Text>
+      </Box>
+      <Box style={{ background: '#F5E6E7', padding: '16px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#B0252A' }}>18</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>个确定性边界案例</Text>
+      </Box>
+      <Box style={{ background: '#F5E6E7', padding: '16px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#B0252A' }}>25</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>篇文献 · 6 份框架</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

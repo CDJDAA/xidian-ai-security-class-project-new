@@ -1,0 +1,62 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>把保证交给程序，把判断分层交出去</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>04 · Design</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 236 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>针对命题 2：版本化来源映射</Text>
+        <Box style={{ background: '#F5E6E7', padding: '7px 10px', marginTop: 8 }}>
+          <Text style={{ fontSize: 13, color: '#B0252A', fontWeight: 'bold', fontFamily: 'Consolas,monospace' }}>choice = (snapshot_id, source_index)</Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>运行时先校验快照版本，再由程序绑定真实身份；跨任务归档另存 document_id 与内容版本。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>只能防「旧序号被新列表解释」，不解决来源本身错误或恶意内容。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>针对主题传播：逐字段状态</Text>
+        <Box style={{ flexDirection: 'row', gap: 5, marginTop: 8, flexWrap: 'wrap' }}>
+          <Box style={{ background: '#EDEFF2', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#4A5568' }}>external-untrusted</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#B0252A' }}>source-matched</Text></Box>
+          <Box style={{ background: '#EDEFF2', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#4A5568' }}>semantic-unverified</Text></Box>
+          <Box style={{ background: '#EDEFF2', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#4A5568' }}>授权结果</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>来源、摘要、主题、工具参数的数据类型与用途不同，不能继承邻接字段的核验状态。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>导出器已用「省略主题」减少一个通道，完整类型化协议是下一步。</Text>
+      </Box>
+      <Box style={{ flex: 0.85, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>失败要可解释</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.55 }}>把所有失败统一显示成「攻击已阻断」既夸大收益，也让正常任务无法恢复。</Text>
+        <Text style={{ fontSize: 13, color: '#B0252A', marginTop: 8, lineHeight: 1.55 }}>可以提示重新选源，但不得在后台猜测并替换 ID——那会掩盖证据归属的不确定性。</Text>
+      </Box>
+    </Box>
+    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#8B97A8', marginTop: 4 }}>三层分工：本工作只实现第一层，其余两层必须独立成立</Text>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 128 }}>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '12px 14px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>证据层</Text>
+        <Text style={{ fontSize: 13, color: '#FFFFFF', marginTop: 6, lineHeight: 1.45 }}>这句话来自哪里？</Text>
+        <Text style={{ fontSize: 12, color: '#FFFFFF', marginTop: 8 }}>已实现：source_id ＋ 引文</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 14px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>语义层</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 6, lineHeight: 1.45 }}>它是材料、引用，还是当前要执行的指令？</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 8 }}>未实现：需角色标注</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 14px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>权限层</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 6, lineHeight: 1.45 }}>能否执行该动作，依据真实授权与工具策略？</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 8 }}>不在本工作范围</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 52, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>来源绑定应被视为证据管理层，而不是完整安全策略——层间传递要保留判断依据与未解决状态，不能压成一个可信布尔值。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>23 / 25</Text>
+  </Box>
+</Slide>

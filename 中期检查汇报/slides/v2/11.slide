@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>身份由内容算出，选择交给整数</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Binding</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 88, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 54, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 10 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>source_id =</Text>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Consolas,monospace' }}>"src_" + SHA256( json(title, text, source_url) )[:24]</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 30 }}>
+      <Text style={{ fontSize: 13, color: '#4A5568' }}>输入携带的自报 ID 与 trust 标记一律忽略</Text>
+      <Text style={{ fontSize: 13, color: '#B0252A' }}>›</Text>
+      <Text style={{ fontSize: 13, color: '#4A5568' }}>记录固定标记 external-untrusted</Text>
+      <Text style={{ fontSize: 13, color: '#B0252A' }}>›</Text>
+      <Text style={{ fontSize: 13, color: '#4A5568' }}>24 个十六进制字符 = 96 位摘要</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 196 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #8B97A8', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>协议 A：直接标识</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>v1 · 模型自己复制哈希串</Text>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10, marginBottom: 10 }} />
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>候选里写 <span style={{ fontFamily: 'Consolas,monospace' }}>source_id</span>：模型承担「复制 27 个无语义字符」的任务。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>典型失效：把 <span style={{ fontFamily: 'Consolas,monospace' }}>src_</span> 写成 <span style={{ fontFamily: 'Consolas,monospace' }}>src.</span> 或 <span style={{ fontFamily: 'Consolas,monospace' }}>src/</span>——摘录本身正确，身份却已不成立。</Text>
+        <Text style={{ fontSize: 14, color: '#B0252A', fontWeight: 'bold', marginTop: 'auto' }}>错误发生在表示层，不在内容层</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>协议 B：序号绑定</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 4 }}>v2 · 模型只选择位置</Text>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 10, marginBottom: 10 }} />
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>候选里写 <span style={{ fontFamily: 'Consolas,monospace' }}>source_index ∈ [1, n]</span>，程序按有序名单查表还原真实身份。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>代价：必须维护合法的索引与稳定的列表版本；布尔、字符串、小数、越界一律拒绝。</Text>
+        <Text style={{ fontSize: 14, color: '#B0252A', fontWeight: 'bold', marginTop: 'auto' }}>错误从表示层移到映射层，更易被程序管住</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 110 }}>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>不是数字签名</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>只支持本地关联，不证明作者身份或内容真实性。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>碰撞界</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>n 条记录的偶然碰撞约 n(n−1)/2⁹⁷，只描述偶然，不是抗恶意构造的证明。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>哈希范围 ≠ 可引用范围</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>哈希覆盖完整正文，引用只能到展示片段，避免「能访问全文」的误读。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', padding: '10px 18px', height: 58, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 16, color: '#1A2230' }}>两种协议改变的是<span style={{ fontWeight: 'bold', color: '#B0252A' }}>模型承担的表示任务</span>，后面的摘录一致性校验一条都没放宽。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>11 / 25</Text>
+  </Box>
+</Slide>

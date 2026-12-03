@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>边界画在哪里，保证就只能覆盖到哪里</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Trust Boundary</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 88, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 20, height: 356 }}>
+      <Box style={{ width: 650, border: '1px solid #D6DCE5', padding: '10px 12px', justifyContent: 'center' }}>
+        <svg width={620} height={330} viewBox='0 0 620 330'>
+          <rect x='120' y='6' width='330' height='38' fill='#F5E6E7' stroke='#B0252A' strokeWidth='1' rx='2' />
+          <text x='285' y='30' fontSize='13' fontWeight='bold' fill='#B0252A' textAnchor='middle'>用户任务 T · 角色约束（可信控制输入）</text>
+          <line x1='285' y1='44' x2='285' y2='74' stroke='#B0252A' strokeWidth='1.5' />
+          <polygon points='285,80 280,70 290,70' fill='#B0252A' />
+          <rect x='8' y='110' width='104' height='120' fill='#EDEFF2' stroke='#8B97A8' strokeWidth='1' rx='2' />
+          <text x='60' y='150' fontSize='13' fontWeight='bold' fill='#1A2230' textAnchor='middle'>外部资料</text>
+          <text x='60' y='170' fontSize='13' fontWeight='bold' fill='#1A2230' textAnchor='middle'>Dᵥ</text>
+          <text x='60' y='196' fontSize='11' fill='#8B97A8' textAnchor='middle'>external-</text>
+          <text x='60' y='211' fontSize='11' fill='#8B97A8' textAnchor='middle'>untrusted</text>
+          <line x1='112' y1='170' x2='140' y2='170' stroke='#8B97A8' strokeWidth='1.5' />
+          <polygon points='146,170 136,165 136,175' fill='#8B97A8' />
+          <rect x='150' y='86' width='340' height='176' fill='none' stroke='#B0252A' strokeWidth='1.5' strokeDasharray='6 4' />
+          <text x='158' y='104' fontSize='11' fill='#B0252A'>程序核验边界</text>
+          <rect x='166' y='120' width='92' height='62' fill='#B0252A' rx='2' />
+          <text x='212' y='156' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>阅读代理</text>
+          <line x1='258' y1='151' x2='278' y2='151' stroke='#B0252A' strokeWidth='1.5' />
+          <polygon points='284,151 274,146 274,156' fill='#B0252A' />
+          <rect x='288' y='120' width='92' height='62' fill='#B0252A' rx='2' />
+          <text x='334' y='156' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>分析代理</text>
+          <line x1='380' y1='151' x2='400' y2='151' stroke='#B0252A' strokeWidth='1.5' />
+          <polygon points='406,151 396,146 396,156' fill='#B0252A' />
+          <rect x='410' y='120' width='72' height='62' fill='#B0252A' rx='2' />
+          <text x='446' y='156' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>核验</text>
+          <text x='320' y='216' fontSize='11' fill='#4A5568' textAnchor='middle'>交接消息 = 控制信息 ＋ 待审数据</text>
+          <text x='320' y='236' fontSize='11' fill='#8B97A8' textAnchor='middle'>三节点有向链 G = (V, E)</text>
+          <line x1='490' y1='151' x2='516' y2='151' stroke='#8B97A8' strokeWidth='1.5' />
+          <polygon points='522,151 512,146 512,156' fill='#8B97A8' />
+          <rect x='526' y='112' width='90' height='78' fill='#FFFFFF' stroke='#B0252A' strokeWidth='2' rx='2' />
+          <text x='571' y='140' fontSize='12' fontWeight='bold' fill='#B0252A' textAnchor='middle'>被核验</text>
+          <text x='571' y='158' fontSize='12' fontWeight='bold' fill='#B0252A' textAnchor='middle'>结论字段</text>
+          <text x='571' y='176' fontSize='10' fill='#8B97A8' textAnchor='middle'>保证的对象</text>
+          <line x1='60' y1='280' x2='571' y2='280' stroke='#D6DCE5' strokeWidth='1' />
+          <text x='60' y='300' fontSize='11' fill='#8B97A8'>数据单向流入，权限不随数据流动</text>
+          <text x='571' y='300' fontSize='11' fill='#B0252A' textAnchor='end' fontWeight='bold'>模型候选一律视为待校验输入</text>
+        </svg>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ background: '#F5E6E7', padding: '11px 14px' }}>
+          <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>协作图 G = (V, E)</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>节点是角色，边是交接消息；本实现为一条三节点有向链。</Text>
+        </Box>
+        <Box style={{ background: '#F5E6E7', padding: '11px 14px' }}>
+          <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>消息含两类内容</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>控制信息来自用户任务与角色约束；数据来自网页、文献、候选结论与上游消息。两者权威来源不同。</Text>
+        </Box>
+        <Box style={{ background: '#F5E6E7', padding: '11px 14px' }}>
+          <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>来源快照 Dᵥ = (d₁ … dₙ)</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>每条记录含可见正文、来源地址、程序生成身份与信任标签；v 是快照版本。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#B0252A', height: 62, justifyContent: 'center', alignItems: 'center', padding: '0 24px' }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>某字段通过内容匹配后，「存在于来源」的状态可以改变；执行指令的权限不随之改变。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>08 / 25</Text>
+  </Box>
+</Slide>

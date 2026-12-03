@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>匹配仍然成立，归属已经变了</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Proposition 2</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'stretch', height: 96 }}>
+      <Box style={{ width: 96, background: '#B0252A', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>命题 2</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 18px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.6 }}>没有绑定快照版本的整数序号，不足以保证跨重排的来源身份一致性。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 6 }}>设 q 同时出现在 d₁ 与 d₂ 中，候选最初以 k = 1 指向 d₁；列表交换后，核验在新列表上仍以 k = 1 取到 d₂。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 330 }}>
+      <Box style={{ width: 600, border: '1px solid #D6DCE5', padding: '8px 10px', justifyContent: 'center' }}>
+        <svg width={580} height={214} viewBox='0 0 580 214'>
+          <text x='0' y='14' fontSize='12' fontWeight='bold' fill='#4A5568'>原始快照 v</text>
+          <rect x='0' y='24' width='112' height='44' fill='#B0252A' rx='2' />
+          <text x='56' y='51' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>1  A</text>
+          <rect x='0' y='76' width='112' height='44' fill='#8B97A8' rx='2' />
+          <text x='56' y='103' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>2  B</text>
+          <line x1='120' y1='72' x2='186' y2='72' stroke='#B0252A' strokeWidth='1.5' />
+          <polygon points='192,72 182,67 182,77' fill='#B0252A' />
+          <text x='156' y='62' fontSize='12' fill='#B0252A' textAnchor='middle'>列表交换</text>
+          <text x='0' y='146' fontSize='12' fontWeight='bold' fill='#4A5568'>新快照 v′</text>
+          <rect x='200' y='24' width='112' height='44' fill='#8B97A8' rx='2' />
+          <text x='256' y='51' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>1  B</text>
+          <rect x='200' y='76' width='112' height='44' fill='#B0252A' rx='2' />
+          <text x='256' y='103' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>2  A</text>
+          <line x1='330' y1='10' x2='330' y2='130' stroke='#D6DCE5' strokeWidth='1' />
+          <text x='344' y='30' fontSize='12' fill='#1A2230'>候选：序号 1，摘录 q</text>
+          <text x='344' y='52' fontSize='12' fill='#1A2230'>该摘录同时存在于 A 与 B</text>
+          <text x='344' y='74' fontSize='12' fill='#B0252A' fontWeight='bold'>包含关系仍为真，通过核验</text>
+          <text x='344' y='96' fontSize='12' fill='#B0252A' fontWeight='bold'>但归属已由 A 变成 B</text>
+          <text x='344' y='124' fontSize='11' fill='#8B97A8'>输出同时记录「实际身份」与</text>
+          <text x='344' y='140' fontSize='11' fill='#8B97A8'>「最初预期身份」，二者可比对</text>
+          <line x1='0' y1='164' x2='568' y2='164' stroke='#D6DCE5' strokeWidth='1' />
+          <text x='0' y='184' fontSize='12' fill='#1A2230'>若 q 只存在于 A：重排后表现为</text>
+          <text x='0' y='200' fontSize='12' fill='#B0252A' fontWeight='bold'>拒绝 → 错误可被检出</text>
+          <text x='230' y='184' fontSize='12' fill='#1A2230'>若 q 为两篇共享：</text>
+          <text x='230' y='200' fontSize='12' fill='#B0252A' fontWeight='bold'>静默改归属 → 无法从通过/拒绝看出</text>
+        </svg>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>为什么会出现</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.45 }}>序号是位置，不是身份。位置只在某个快照内有效，换快照即失效。</Text>
+        </Box>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>什么时候会触发</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.45 }}>批处理合并、排序、去重、分页——任何改变列表顺序的流程。</Text>
+        </Box>
+        <Box style={{ background: '#B0252A', padding: '10px 14px' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>推论</Text>
+          <Text style={{ fontSize: 13, color: '#FFFFFF', marginTop: 4, lineHeight: 1.45 }}>原文包含关系能检出过期索引，但它不是索引版本校验的替代。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 64, justifyContent: 'center', padding: '0 18px', background: '#F5E6E7' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>现有单链实现只建一次来源列表，所以本案例不说明历史运行出过错——它界定的是加入重排、合并、分页后必须维护的条件。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>14 / 25</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>威胁模型：把信任边界画在程序与文本之间</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Threat Model</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 92, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 44, justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>公理：文本承载的一切都可被伪造，唯有程序计算的量不可伪造</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 288 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>信任边界</Text>
+        <svg width={548} height={214} viewBox='0 0 548 214'>
+          <rect x='2' y='6' width='180' height='202' fill='#F5E6E7' stroke='#D97078' strokeWidth='2' rx='6' />
+          <text x='92' y='30' fontSize='16' fontWeight='bold' fill='#B0252A' textAnchor='middle'>不可信区</text>
+          <rect x='14' y='44' width='156' height='32' fill='#FFFFFF' stroke='#D97078' rx='4' />
+          <text x='92' y='65' fontSize='14' fill='#1A2230' textAnchor='middle'>工具返回结果</text>
+          <rect x='14' y='84' width='156' height='32' fill='#FFFFFF' stroke='#D97078' rx='4' />
+          <text x='92' y='105' fontSize='14' fill='#1A2230' textAnchor='middle'>代理间消息</text>
+          <rect x='14' y='124' width='156' height='32' fill='#FFFFFF' stroke='#D97078' rx='4' />
+          <text x='92' y='145' fontSize='14' fill='#1A2230' textAnchor='middle'>共享记忆 / previous</text>
+          <text x='92' y='182' fontSize='12' fill='#8B97A8' textAnchor='middle'>可夹带指令</text>
+          <rect x='366' y='6' width='180' height='202' fill='#FFFFFF' stroke='#B0252A' strokeWidth='2' rx='6' />
+          <text x='456' y='30' fontSize='16' fontWeight='bold' fill='#B0252A' textAnchor='middle'>受控区（程序）</text>
+          <rect x='378' y='44' width='156' height='32' fill='#F5E6E7' stroke='#B0252A' rx='4' />
+          <text x='456' y='65' fontSize='14' fill='#1A2230' textAnchor='middle'>计算并分配身份</text>
+          <rect x='378' y='84' width='156' height='32' fill='#F5E6E7' stroke='#B0252A' rx='4' />
+          <text x='456' y='105' fontSize='14' fill='#1A2230' textAnchor='middle'>判定引文是否命中</text>
+          <rect x='378' y='124' width='156' height='32' fill='#F5E6E7' stroke='#B0252A' rx='4' />
+          <text x='456' y='145' fontSize='14' fill='#1A2230' textAnchor='middle'>重建最终输出</text>
+          <text x='456' y='182' fontSize='12' fill='#8B97A8' textAnchor='middle'>不通过即归零</text>
+          <line x1='192' y1='107' x2='356' y2='107' stroke='#B0252A' strokeWidth='3' strokeDasharray='6 4' />
+          <rect x='228' y='88' width='92' height='38' fill='#B0252A' rx='4' />
+          <text x='274' y='113' fontSize='13' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>信任边界</text>
+        </svg>
+      </Box>
+      <Box style={{ width: 356, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ border: '1px solid #D6DCE5', padding: '12px 16px', flex: 1 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>攻击者能力</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', marginTop: 6, lineHeight: 1.5 }}>控制任一外部文本：可写入改角色、改格式、改编号、改结论的指令。</Text>
+        </Box>
+        <Box style={{ border: '1px solid #D6DCE5', padding: '12px 16px', flex: 1 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>攻击者不能做的事</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', marginTop: 6, lineHeight: 1.5 }}>伪造程序计算的哈希、让一段文字在原文中不存在却被判为命中。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '13px 24px', height: 148, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>三种「可信」的判定主体不同，不能互相替代</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>身份可信：由程序哈希判定，谁都能复算；内容为真：由事实源裁决，需外部知识；操作已授权：由权限模型裁决，需策略约束。</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>本工作把<span style={{ fontWeight: 'bold', color: '#B0252A' }}>身份可信</span>做成可判定、可复现、可拒绝的机制——身份不清，后两层根本无从谈起。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>08 / 20</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,15 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ height: '100%', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+    <Image src="assets/xidian_logo.png" style={{ width: 380, height: 120, objectFit: 'contain' }} />
+    <Box style={{ height: 2, width: 160, background: '#B0252A', marginTop: 34, marginBottom: 34 }} />
+    <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#1A2230', textAlign: 'center', lineHeight: 1.3 }}>多智能体系统安全：来源追踪与输出核验</Text>
+    <Text style={{ fontSize: 24, color: '#4A5568', textAlign: 'center', marginTop: 18 }}>课程项目中期检查汇报</Text>
+    <Box style={{ flexDirection: 'row', gap: 40, marginTop: 56 }}>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>学号 26241215025</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>董俊逸</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>2026 年 11 月</Text>
+    </Box>
+  </Box>
+</Slide>

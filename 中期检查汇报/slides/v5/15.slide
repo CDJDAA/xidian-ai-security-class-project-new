@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>五项全部为真才接纳，身份先于内容</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Acceptance</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 12 }}>
+    <Box style={{ background: '#1A2230', height: 108, justifyContent: 'center', padding: '0 20px' }}>
+      <Text style={{ fontSize: 13, color: '#D6DCE5' }}>式(1)　接纳判据：五项全部为真才接纳</Text>
+      <Text style={{ fontSize: 17, color: '#FFFFFF', marginTop: 5 }}>V(c) = I[k ∈ ℤ 且非布尔] · I[1 ≤ k ≤ n] · I[4 ≤ |q| ≤ 1000] · I[q ⊑ dₖ.text] · I[t = q]</Text>
+      <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 6, lineHeight: 1.5 }}>读法：k 是来源序号，n 是来源总数，q 是摘录，t 是模型给出的结论，dₖ 是第 k 条来源的正文；I[ ] 在条件成立时取 1，⊑ 表示「是其中一段连续原文」。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 244 }}>
+      <Box style={{ flex: 1, border: '2px solid #B0252A', padding: '14px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>前两项 · 管身份</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>只问一件事：这个序号能否指向一条在册记录。</Text>
+        <Box style={{ background: '#F5E6E7', padding: '10px 12px', marginTop: 10 }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>k ∈ ℤ 且非布尔</Text>
+          <Text style={{ fontSize: 11, color: '#B0252A', marginTop: 4 }}>拒绝码 unknown_source</Text>
+        </Box>
+        <Box style={{ background: '#F5E6E7', padding: '10px 12px', marginTop: 8 }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>1 ≤ k ≤ n</Text>
+          <Text style={{ fontSize: 11, color: '#B0252A', marginTop: 4 }}>拒绝码 unknown_source</Text>
+        </Box>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 'auto', lineHeight: 1.5 }}>两项不过即整条作废，不再讨论内容对不对——中期交付集中在这一层。</Text>
+      </Box>
+      <Box style={{ flex: 1.25, border: '1px solid #D6DCE5', padding: '14px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>后三项 · 管内容</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>在身份成立之后，再问摘录是否真的存在于该条记录。</Text>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+          <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 10px' }}>
+            <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#1A2230' }}>4 ≤ |q| ≤ 1000</Text>
+            <Text style={{ fontSize: 10, color: '#4A5568', marginTop: 4 }}>invalid_quote</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 10px' }}>
+            <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#1A2230' }}>q ⊑ dₖ.text</Text>
+            <Text style={{ fontSize: 10, color: '#4A5568', marginTop: 4 }}>quote_not_in_source</Text>
+          </Box>
+        </Box>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 10px', marginTop: 8 }}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#1A2230' }}>t = q　结论须与摘录逐字相同</Text>
+          <Text style={{ fontSize: 10, color: '#4A5568', marginTop: 4 }}>claim_differs_from_quote</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+          <Box style={{ flex: 1, background: '#FAFAFA', border: '1px dashed #D6DCE5', padding: '8px 10px' }}>
+            <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#1A2230' }}>同源同句只计一次</Text>
+            <Text style={{ fontSize: 10, color: '#4A5568', marginTop: 4 }}>duplicate</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#FAFAFA', border: '1px dashed #D6DCE5', padding: '8px 10px' }}>
+            <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#1A2230' }}>每条来源至多 5 条</Text>
+            <Text style={{ fontSize: 10, color: '#4A5568', marginTop: 4 }}>claim_limit</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 82 }}>
+      <Box style={{ flex: 1.25, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>通过之后，展示内容从哪来</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>摘要＝合格摘录按序拼接后截 180 字；模型自己写的概括不参与拼接，也就无法继承旁边引文的核验状态。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#4A5568' }}>严格的代价写在规则里</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>字符级比较挡得住零宽字符与不可见改写，也会拒绝语义等价而标点不同的摘录。</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', height: 52, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>五项按序执行：身份检查放在内容使用之前，避免以不存在的来源继续推理。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>15 / 19</Text>
+  </Box>
+</Slide>

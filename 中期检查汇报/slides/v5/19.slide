@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>参考文献</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>References</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 400 }}>
+      <Box style={{ flex: 1, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[1]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>D. Lee, M. Tiwari. Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems. arXiv:2410.07283v1, 2024.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[2]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>E. Debenedetti, J. Zhang, M. Balunović, et al. AgentDojo: A Dynamic Environment to Evaluate Attacks and Defenses for LLM Agents. arXiv:2406.13352v1, 2024.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[3]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>K. Greshake, S. Abdelnabi, S. Mishra, et al. Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173v2, 2023.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[4]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>E. Debenedetti, et al. Defeating Prompt Injections by Design. arXiv:2503.18813v2, 2025.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[5]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>J. Peters-Gill, A. Semler, H. Bartsch, et al. Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt Injection Attacks. arXiv:2610.05640v1, 2026.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 24 }}>[6]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>Q. Zhan, Z. Liang, Z. Ying, D. Kang. InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. Findings of ACL 2024, pp. 10471–10506.</Text></Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 30 }}>[7]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>董俊逸. 来源核验的定向边界实验. 项目实验记录, 2026-11-18, 版本 3006475.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 30 }}>[8]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>董俊逸. 四项目论文证据交接流程. 项目技术报告, 2026-11-18, 版本 79a53db.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 30 }}>[9]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>董俊逸. 项目 04 后续改进报告及两协议实验汇总. 项目技术报告, 2026-11-01, 版本 f6394d6.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 6 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 30 }}>[10]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>董俊逸. 任务 01 与 04 运行效率与恢复完整性优化. 项目技术报告, 2026-11-18, 版本 f6394d6.</Text></Box>
+        <Box style={{ flexDirection: 'row', gap: 6, marginBottom: 10 }}><Text style={{ fontSize: 11, color: '#B0252A', width: 30 }}>[11]</Text><Text style={{ fontSize: 11, color: '#1A2230', flex: 1, lineHeight: 1.45 }}>T. Kassis, V. Agarwal, Y. He, et al. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv, 2026.</Text></Box>
+        <Box style={{ background: '#F5E6E7', borderLeft: '3px solid #B0252A', padding: '8px 12px' }}>
+          <Text style={{ fontSize: 11, color: '#1A2230', lineHeight: 1.55 }}>[7]–[10] 为本文自有实验与工程记录，均标注提交版本与日期，可按版本重跑；[1]–[6] 仅作方法级比较，未复现其原始实验。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#B0252A', height: 76, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 22px' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>谢谢，请各位老师批评指正</Text>
+      <Text style={{ fontSize: 13, color: '#FFFFFF' }}>董俊逸 · 学号 26241215025 · 2026 年 11 月</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>19 / 19</Text>
+  </Box>
+</Slide>

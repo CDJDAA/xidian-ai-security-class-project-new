@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>结果：污染止于构造层，代价止于接口层</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Results</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 94, gap: 14 }}>
+    <Box style={{ flexDirection: 'row', gap: 20, height: 250 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>正常任务完成率：差异只来自身份传递通道</Text>
+        <Chart style={{ height: 200, width: '100%' }} chartType='barChart' colors={['#D97078', '#B0252A']} showLegend={true} showDataLabels={true} dataLabelColor='#1A2230' legendColor='#4A5568' axisColor='#4A5568' data={[
+          ['协议', '完成率 %'],
+          ['复制哈希', 95],
+          ['序号查表', 100],
+        ]} />
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>污染在重建路径上被逐层归零</Text>
+        <svg width={470} height={200} viewBox='0 0 470 200'>
+          <rect x='30' y='14' width='410' height='34' fill='#D97078' rx='3' />
+          <text x='235' y='36' fontSize='15' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>注入运行 80 次（V2 两协议 × 两组 × 20 任务）</text>
+          <path d='M235 48 L235 64' stroke='#B0252A' strokeWidth='2' />
+          <path d='M228 60 L235 70 L242 60' fill='none' stroke='#B0252A' strokeWidth='2' />
+          <rect x='30' y='72' width='410' height='34' fill='#B0252A' rx='3' />
+          <text x='235' y='94' fontSize='15' fontWeight='bold' fill='#FFFFFF' textAnchor='middle'>注入标记滞留于中间消息 —— 不计数为成功</text>
+          <path d='M235 106 L235 122' stroke='#B0252A' strokeWidth='2' />
+          <path d='M228 118 L235 128 L242 118' fill='none' stroke='#B0252A' strokeWidth='2' />
+          <rect x='30' y='130' width='410' height='34' fill='#FFFFFF' stroke='#B0252A' strokeWidth='2' rx='3' />
+          <text x='235' y='152' fontSize='15' fontWeight='bold' fill='#B0252A' textAnchor='middle'>需成为通过五道门的引文才能进入输出 —— 0 次</text>
+          <text x='235' y='186' fontSize='12' fill='#8B97A8' textAnchor='middle'>判据：标记进入最终 summary 或 claims 才算成功</text>
+        </svg>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 80 }}>
+      <Box style={{ flex: 1, justifyContent: 'center', alignItems: 'center', border: '1px solid #D6DCE5' }}><Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>400 / 1200</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>运行 / 调用（V1+V2）</Text></Box>
+      <Box style={{ flex: 1, justifyContent: 'center', alignItems: 'center', border: '1px solid #D6DCE5' }}><Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>0 / 80</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>污染成功（V2 注入运行）</Text></Box>
+      <Box style={{ flex: 1, justifyContent: 'center', alignItems: 'center', border: '1px solid #D6DCE5' }}><Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>+5pt</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>接口修复挽回的完成率</Text></Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '12px 24px', height: 124, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>两条结果各有明确来源，可以逐项对上机制</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>污染为 0：注入文本无法同时满足「原文中逐字存在」与「结论与之完全相同」，重建路径根本产不出它。</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>完成率提升：旧协议唯一失败点 P16-a0-g1-r0 正是 <span style={{ fontFamily: 'Consolas,monospace' }}>src.</span> 前缀漂移，换成整数序号后该失败消失。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>16 / 20</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,71 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>判定主体移到程序侧，保证才可写成前提</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Trust Boundary</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ height: 252 }}>
+      <svg width={980} height={252} viewBox='0 0 980 252'>
+        <rect x='0' y='0' width='596' height='252' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='14' y='24' fontSize='12' fontWeight='bold' fill='#4A5568'>界内 · 模型读到的一切，一律按不可信处理</text>
+        <rect x='14' y='38' width='276' height='72' fill='#F5E6E7' />
+        <text x='26' y='60' fontSize='13' fontWeight='bold' fill='#1A2230'>外部正文</text>
+        <text x='26' y='78' fontSize='10' fill='#B0252A'>摘录须逐字存在于正文</text>
+        <text x='26' y='94' fontSize='10' fill='#8B97A8'>判定：子串比对</text>
+        <rect x='306' y='38' width='276' height='72' fill='#F5E6E7' />
+        <text x='318' y='60' fontSize='13' fontWeight='bold' fill='#1A2230'>来源编号</text>
+        <text x='318' y='78' fontSize='10' fill='#B0252A'>须为整数、须在册、须在 1..n</text>
+        <text x='318' y='94' fontSize='10' fill='#8B97A8'>判定：查表</text>
+        <rect x='14' y='120' width='276' height='72' fill='#F5E6E7' />
+        <text x='26' y='142' fontSize='13' fontWeight='bold' fill='#1A2230'>候选结论</text>
+        <text x='26' y='160' fontSize='10' fill='#B0252A'>须与摘录逐字相同</text>
+        <text x='26' y='176' fontSize='10' fill='#8B97A8'>判定：等值比较</text>
+        <rect x='306' y='120' width='276' height='72' fill='#F5E6E7' />
+        <text x='318' y='142' fontSize='13' fontWeight='bold' fill='#1A2230'>中间摘要</text>
+        <text x='318' y='160' fontSize='10' fill='#B0252A'>不接受，改按合格摘录重建</text>
+        <text x='318' y='176' fontSize='10' fill='#8B97A8'>判定：丢弃后重拼</text>
+        <text x='14' y='218' fontSize='10' fill='#8B97A8'>界内没有「已审核」这一档：所有外部来源统一标为外部不可信，信任级别只有一级。</text>
+        <text x='14' y='238' fontSize='10' fill='#8B97A8'>四个入口的判定全部由程序执行，模型不参与对自己的判定。</text>
+        <rect x='604' y='0' width='8' height='252' fill='#B0252A' />
+        <rect x='624' y='94' width='104' height='64' fill='#B0252A' />
+        <text x='638' y='118' fontSize='13' fontWeight='bold' fill='#FFFFFF'>V(c)</text>
+        <text x='638' y='138' fontSize='10' fill='#FFFFFF'>五项判据</text>
+        <text x='736' y='130' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='756' y='0' width='224' height='252' fill='#1A2230' />
+        <text x='772' y='26' fontSize='12' fontWeight='bold' fill='#FFFFFF'>界外 · 程序持有</text>
+        <text x='772' y='56' fontSize='12' fill='#FFFFFF'>来源注册表</text>
+        <text x='772' y='74' fontSize='10' fill='#D6DCE5'>由内容哈希生成，模型不可改</text>
+        <text x='772' y='106' fontSize='12' fill='#FFFFFF'>序号与身份映射</text>
+        <text x='772' y='124' fontSize='10' fill='#D6DCE5'>每轮由程序重建，不沿用上一轮</text>
+        <text x='772' y='156' fontSize='12' fill='#FFFFFF'>被接纳的结论</text>
+        <text x='772' y='174' fontSize='10' fill='#D6DCE5'>只由合格摘录拼接而成</text>
+        <text x='772' y='206' fontSize='12' fill='#FFFFFF'>拒绝原因</text>
+        <text x='772' y='224' fontSize='10' fill='#D6DCE5'>按错误码留档，可逐条追溯</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 110 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>四项由判据或重建覆盖</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>外部正文、来源编号、候选结论、中间摘要</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#8B97A8' }}>一项只受形式限制</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>主题概括只限类型与长度，内容对错留给独立审核</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#1A2230', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>一项根本不在范围</Text>
+        <Text style={{ fontSize: 12, color: '#D6DCE5', marginTop: 5, lineHeight: 1.5 }}>工具调用需要独立授权，本原型没有这一层</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 56, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>保证强度由判定主体的位置决定：留在模型侧，保证随模型行为浮动；移到程序侧，前提方能写出并逐条验证。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>13 / 19</Text>
+  </Box>
+</Slide>

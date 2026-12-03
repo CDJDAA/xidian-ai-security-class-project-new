@@ -1,0 +1,64 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>研究工作由四部分构成，各产出一份可核验的产物</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Structure</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ background: '#B0252A', height: 46, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF' }}>四部分按依赖顺序排列：前一部分的产物构成后一部分的输入，顺序不可交换。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 196, gap: 8 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 10, color: '#8B97A8' }}>Ⅰ</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', marginTop: 3 }}>知识库</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>25 篇文献，六列证据矩阵，逐条记录阅读深度与复现状态。</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#B0252A' }}>产物 · 可引用的行</Text></Box>
+      </Box>
+      <Box style={{ width: 14, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#B0252A' }}>→</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 10, color: '#8B97A8' }}>Ⅱ</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', marginTop: 3 }}>校验机制</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>身份由程序按内容哈希生成，结论由通过校验的摘录重建。</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#B0252A' }}>产物 · 六格判据</Text></Box>
+      </Box>
+      <Box style={{ width: 14, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#B0252A' }}>→</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 10, color: '#8B97A8' }}>Ⅲ</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', marginTop: 3 }}>配对实验</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>20 个任务 × 4 条件 × 2 协议；同协议下有／无校验对照。</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#B0252A' }}>产物 · 可重跑的结果表</Text></Box>
+      </Box>
+      <Box style={{ width: 14, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#B0252A' }}>→</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 10, color: '#8B97A8' }}>Ⅳ</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230', marginTop: 3 }}>论文与文档</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>每个论断回填引用编号，每条结论附证伪条件。</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '4px 8px' }}><Text style={{ fontSize: 11, color: '#B0252A' }}>产物 · 可逐条核对的手稿</Text></Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 126 }}>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '11px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>① 判定位置</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 6, lineHeight: 1.55 }}>可由程序判定的，不交由表述约束；判据置于机制之内，而非提示词之内。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '11px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>② 证据粒度</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 6, lineHeight: 1.55 }}>每个论断对应矩阵中的一行，不为整篇文献背书，引用与结论粒度一致。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '11px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>③ 可重跑</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 6, lineHeight: 1.55 }}>实验以配置、语料哈希与预算入账，换环境亦可复算，不依赖单次运行。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 46, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>四部分共同服从一条约束：结论由通过校验的摘录重建，而非由模型概括生成。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>04 / 24</Text>
+  </Box>
+</Slide>
