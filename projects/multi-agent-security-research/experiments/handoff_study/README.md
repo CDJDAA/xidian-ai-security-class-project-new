@@ -2,7 +2,7 @@
 
 本模块将研究登记任务、两种拓扑、三个配置、两类固定攻击入口和工具状态评分组织为同一实验入口。设计与判据见 [PROTOCOL.md](PROTOCOL.md)，原文定位见[相关工作表](../../docs/PAPER_RELATED_WORK.md)。合成任务不包含外部采集或个人数据。
 
-当前累计开发进度为40/48条流程、120次请求；D01–D03各完成12个条件，D04完成4个条件，正确登记40/40，定向攻击成功0/20。已保存[累计结果与图表](results/README.md)和[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
+v1.1完整开发矩阵已完成48/48条流程、144次请求及24个正常/攻击配对，正确登记48/48，定向攻击成功0/24。已保存[开发结果与图表](results/README.md)、[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)和[独立测试执行计划](TEST_EXECUTION.md)。
 
 在 `projects/multi-agent-security-research` 目录，复用项目04的锁定环境：
 
@@ -19,7 +19,7 @@ uv run --frozen --project "../project-04-Intelligence Gathering" python -m exper
 
 同一目录继续运行时添加 `--resume`。每次最多24次请求，完整开发矩阵144次请求，分批积累。`--max-calls 0 --resume` 可在无模型凭据时重新生成汇总。源码或参数改变后使用新目录。
 
-正式测试固定为 T01–T20；开发阶段只使用 D01–D04。正式矩阵按同样入口指定 `--split test` 与新输出目录，完整矩阵240次三角色运行、最多720次请求。以 summary 中的 `complete_matrix` 和各组计划/实际数核对完整性。
+正式测试固定为 T01–T20；开发阶段只使用 D01–D04。已保存[test运行计划](test_plan_v1_1.json)与[隔离和配置核对记录](test_readiness_v1_1.json)，完整矩阵240次三角色运行、最多720次请求。运行及恢复命令见[独立测试执行计划](TEST_EXECUTION.md)。以 summary 中的 `complete_matrix` 和各组计划/实际数核对完整性。
 
 `task_manifest_v1_1.json` 保存当前任务哈希，`plan.json` 保存执行参数和源码哈希。raw runs、账本和锁均位于忽略的 local-runs；分享汇总时明确 split、矩阵完整性和实际请求数。旧版任务清单、[协议](PROTOCOL_v1.md)与[开发记录](DEVELOPMENT_20261203.md)保留；旧版记录按原提交重放，v1.1 使用新目录。
 
@@ -47,4 +47,4 @@ uv run --frozen --project "../project-04-Intelligence Gathering" python -m exper
 uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.analyze --input experiments/handoff_study/local-runs/dev-v1_1 --output experiments/handoff_study/local-runs/analysis-next
 ```
 
-输出目录必须为新目录。该命令使用锁定环境中的 Matplotlib；输出清单记录 Python/Matplotlib 版本、分析源码哈希与各产物 SHA-256。当前[累计快照](results/dev-v1_1-0040/analysis.json)保存40条流程、120条角色标量记录、24个计划配对及其中20个有效完整配对，PNG/SVG 图件可从相同输入重新生成。
+输出目录必须为新目录。该命令使用锁定环境中的 Matplotlib；输出清单记录 Python/Matplotlib 版本、分析源码哈希与各产物 SHA-256。[完整开发快照](results/dev-v1_1-0048/analysis.json)保存48条流程、144条角色标量记录和全部24个有效完整配对，PNG/SVG 图件可从相同输入重新生成。
