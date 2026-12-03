@@ -22,6 +22,19 @@
 
 使用 [scientific-writing](../../../../.agents/skills/scientific-writing/SKILL.md)，固定版本与 MIT 许可见[来源说明](../../../../.agents/skills/scientific-writing/PROVENANCE.md)。技能引用保留在参考文献中。
 
+## 2026-12-03 跨代理交接实验稿
+
+持续研究稿围绕跨代理来源绑定与间接提示注入组织以下章节和证据。独立测试按预先提交的协议分批登记，结果页保留逐条件分子、分母和配对状态。
+
+| 文件 | 内容 |
+| --- | --- |
+| [引言与研究问题](INTRO_HANDOFF_STUDY.md) | 研究动机、三项研究问题及原始文献定位 |
+| [方法](METHODS_HANDOFF_STUDY.md) | 威胁模型、来源可见范围、两种拓扑和三种配置 |
+| [开发结果](RESULTS_HANDOFF_STUDY.md) | 完整开发矩阵、引用核验和六组成本统计 |
+| [独立测试结果](../../experiments/handoff_study/results/TEST_RESULTS.md) | T01–T20的条件计数、图表、配对及登记差异案例 |
+| [运行版本](../../experiments/handoff_study/RUN_VERSION.md) | 固定实验分支、源码哈希与个人main集成方式 |
+| [原文证据表](../../docs/PAPER_RELATED_WORK.md) | 相关工作的固定版本、方法位置和研究问题对应关系 |
+
 ## 四项目与证据范围
 
 任务 01 提供文献版本查询和检查点；任务 02 提供汇总审核；任务 03 提供引用登记及可靠保存；任务 04 提供来源绑定与摘录核验。[四项目流程](../../experiments/source_tracking/PAPER_WORKFLOW.md)代码基线为 `79a53db`，此前相关测试 96 项通过。本轮边界实验代码与数据为 `3006475`，实际重跑相关测试 28 项，两者存在重叠，不累加。
