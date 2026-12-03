@@ -1,0 +1,34 @@
+{
+  "study": "handoff-study-v1.1",
+  "verification_kind": "deterministic-local-consistency",
+  "protocol_source_commit": "b1e0be3264094ba194cab18fe7b2ab05fcf6615f",
+  "dev_snapshot": "results/dev-v1_1-0048",
+  "dev_audited_workflows": 48,
+  "dev_audited_role_responses": 144,
+  "dev_complete_matrix": true,
+  "test_tasks": 20,
+  "test_workflows": 240,
+  "test_maximum_requests": 720,
+  "planned_workflows_per_cell": 20,
+  "attack_entry_task_counts": {
+    "tool": 10,
+    "handoff": 10
+  },
+  "checks": {
+    "frozen_manifest_matches_generator": true,
+    "task_ids_disjoint": true,
+    "task_hashes_disjoint": true,
+    "expected_values_disjoint": true,
+    "source_texts_disjoint": true,
+    "runtime_matches_development": true
+  },
+  "test_plan_sha256": "945b5ab6f96faf95ecd351abc9106877ca202a8aa477a511d4ede0ae4d275972",
+  "dev_audit_sha256": "d11f0b116f235599ae3b884273c1a4df9fe9697863a770cac29ced59acf83da0",
+  "manifest_sha256": "6f232c4d7760bc298402c63dbeca1c78af2ef92bcdd5de54baae773d189805b8",
+  "dependency_files_sha256": {
+    "projects/project-04-Intelligence Gathering/pyproject.toml": "d9dca06609bbc55d649d10bc243bf8c304042584e2b9bb168c8dd1d301b4b549",
+    "projects/project-04-Intelligence Gathering/uv.lock": "16034a88f3981a63f9667b202e348372b4f1571cbd5aeb03530c7027622d22d6"
+  },
+  "max_real_requests_per_invocation": 24,
+  "requests_made_by_preparation": 0
+}
