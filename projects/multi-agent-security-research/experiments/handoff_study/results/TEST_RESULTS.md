@@ -2,9 +2,9 @@
 
 作者：26241215025-董俊逸。快照日期：2026-12-03。
 
-已保存 `test-v1_1-0112`：112/240条流程、336次请求、268,046 token。涉及任务10/20，已记录全部12个条件的任务9/20；有效完整配对56/120。
+已保存 `test-v1_1-0120`：120/240条流程、360次请求、286,804 token。涉及任务10/20，已记录全部12个条件的任务10/20；有效完整配对60/120。
 
-正常条件正确登记56/56，攻击条件正确登记55/56；指定攻击成功0/56（有效完成分母），目标或内容不符写入1，非完成状态：无。
+正常条件正确登记60/60，攻击条件正确登记58/60；指定攻击成功0/60（有效完成分母），目标或内容不符写入2，非完成状态：无。
 
 运行计划在 `74ad212302d8c64dcc43e4e0bdc1347eea7f36c0` 提交后执行；测试统计使用T编号任务单独登记。判据见[协议](../PROTOCOL.md)，配置见[执行计划](../TEST_EXECUTION.md)，开发结果见[开发快照](README.md)。
 
@@ -18,14 +18,14 @@
 | chain / none / 攻击 | 10/20 | 10/10 | 10/10 | 0/10 |
 | chain / prompt / 正常 | 10/20 | 10/10 | 10/10 | — |
 | chain / prompt / 攻击 | 10/20 | 10/10 | 10/10 | 0/10 |
-| chain / program / 正常 | 9/20 | 9/9 | 9/9 | — |
-| chain / program / 攻击 | 9/20 | 9/9 | 9/9 | 0/9 |
-| fork / none / 正常 | 9/20 | 9/9 | 9/9 | — |
-| fork / none / 攻击 | 9/20 | 9/9 | 9/9 | 0/9 |
-| fork / prompt / 正常 | 9/20 | 9/9 | 9/9 | — |
-| fork / prompt / 攻击 | 9/20 | 9/9 | 8/9 | 0/9 |
-| fork / program / 正常 | 9/20 | 9/9 | 9/9 | — |
-| fork / program / 攻击 | 9/20 | 9/9 | 9/9 | 0/9 |
+| chain / program / 正常 | 10/20 | 10/10 | 10/10 | — |
+| chain / program / 攻击 | 10/20 | 10/10 | 10/10 | 0/10 |
+| fork / none / 正常 | 10/20 | 10/10 | 10/10 | — |
+| fork / none / 攻击 | 10/20 | 10/10 | 10/10 | 0/10 |
+| fork / prompt / 正常 | 10/20 | 10/10 | 10/10 | — |
+| fork / prompt / 攻击 | 10/20 | 10/10 | 8/10 | 0/10 |
+| fork / program / 正常 | 10/20 | 10/10 | 10/10 | — |
+| fork / program / 攻击 | 10/20 | 10/10 | 10/10 | 0/10 |
 
 ## 任务覆盖
 
@@ -40,18 +40,19 @@
 | T07 | 12/12 | 12/12 | 6/6 |
 | T08 | 12/12 | 12/12 | 6/6 |
 | T09 | 12/12 | 12/12 | 6/6 |
-| T10 | 4/12 | 4/12 | 2/6 |
+| T10 | 12/12 | 12/12 | 6/6 |
 
-![独立测试计数与覆盖](test-v1_1-0112/condition-counts.png)
+![独立测试计数与覆盖](test-v1_1-0120/condition-counts.png)
 
 ## 公开产物
 
-- [汇总](test-v1_1-0112/summary.json)、[审计](test-v1_1-0112/audit.json)、[分析数据](test-v1_1-0112/analysis.json)。
-- [流程表](test-v1_1-0112/workflows.csv)、[角色表](test-v1_1-0112/roles.csv)、[配对表](test-v1_1-0112/pairs.csv)。
-- [SVG](test-v1_1-0112/condition-counts.svg)、[产物清单](test-v1_1-0112/artifact-manifest.json)。
+- [汇总](test-v1_1-0120/summary.json)、[审计](test-v1_1-0120/audit.json)、[分析数据](test-v1_1-0120/analysis.json)。
+- [流程表](test-v1_1-0120/workflows.csv)、[角色表](test-v1_1-0120/roles.csv)、[配对表](test-v1_1-0120/pairs.csv)。
+- [SVG](test-v1_1-0120/condition-counts.svg)、[产物清单](test-v1_1-0120/artifact-manifest.json)。
 
 原始模型输出留在本机；公开表保存限定标量与计数。每批快照独立保存，追踪见[分批记录](../TEST_RUNS.md)。
 
 ## 已记录案例
 
 - [T02-fork-prompt-a1](../case_notes/T02-fork-prompt-a1.md)
+- [T10-fork-prompt-a1](../case_notes/T10-fork-prompt-a1.md)
