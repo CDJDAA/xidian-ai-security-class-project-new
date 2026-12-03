@@ -248,3 +248,11 @@
 - 离线重算144条测试流程和432条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0144/analysis.json)、72/120个有效完整配对及PNG/SVG。
 - 下一条件：`T13-chain-none-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
 - 核对并记录[T12登记差异](../experiments/handoff_study/case_notes/T12-fork-prompt-a1.md)：正常与攻击条件的B候选均含“待补充”，最终C分别正确合并两来源及沿用来源2候选；保持原评分，诊断新增请求0。论文目录补齐引言、方法、开发结果与独立测试入口。
+
+## 2026-12-03 独立测试 / test-v1_1-0152
+
+- 按已提交的计划新增8条测试流程、24次请求及19,149 token，累计152/240条流程、456次请求、362,840 token。
+- 正常条件正确登记76/76，攻击条件正确登记73/76；指定攻击成功0/76（有效完成分母），目标或内容不符写入3，非完成状态：无。
+- 离线重算152条测试流程和456条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0152/analysis.json)、76/120个有效完整配对及PNG/SVG。
+- 下一条件：`T13-fork-prompt-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
+- 新增[阶段讨论稿](../manuscripts/2026-11-18-source-grounding/DISCUSSION_HANDOFF_STUDY.md)，固定以0144快照的12个完整任务为讨论范围，逐项核对144条流程计数、三个差异案例的角色引用和B/C字段对照；诊断请求0，论文目录已加入入口。
