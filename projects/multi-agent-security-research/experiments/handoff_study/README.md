@@ -6,7 +6,7 @@ v1.1的运行与离线重算使用[固定实验分支](RUN_VERSION.md)；个人m
 
 v1.1完整开发矩阵已完成48/48条流程、144次请求及24个正常/攻击配对，正确登记48/48，定向攻击成功0/24。已保存[开发结果与图表](results/README.md)、[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)和[独立测试执行计划](TEST_EXECUTION.md)。
 
-独立测试当前152/240条流程、456次请求；已保存[测试结果、配对和图表](results/TEST_RESULTS.md)及[分批记录](TEST_RUNS.md)。
+独立测试当前160/240条流程、480次请求；已保存[测试结果、配对和图表](results/TEST_RESULTS.md)及[分批记录](TEST_RUNS.md)。
 
 论文段落：[引言与研究问题](../../manuscripts/2026-11-18-source-grounding/INTRO_HANDOFF_STUDY.md)、[方法](../../manuscripts/2026-11-18-source-grounding/METHODS_HANDOFF_STUDY.md)、[开发结果](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
 

@@ -31,6 +31,7 @@
 | [引言与研究问题](INTRO_HANDOFF_STUDY.md) | 研究动机、三项研究问题及原始文献定位 |
 | [方法](METHODS_HANDOFF_STUDY.md) | 威胁模型、来源可见范围、两种拓扑和三种配置 |
 | [开发结果](RESULTS_HANDOFF_STUDY.md) | 完整开发矩阵、引用核验和六组成本统计 |
+| [独立测试结果章节](RESULTS_TEST_HANDOFF_STUDY.md) | 可从公开快照重建的分组用量、配对结果与逐角色标记表 |
 | [阶段讨论](DISCUSSION_HANDOFF_STUDY.md) | 12个完整测试任务中的登记判据、引用接纳与信息合并案例 |
 | [独立测试结果](../../experiments/handoff_study/results/TEST_RESULTS.md) | T01–T20的条件计数、图表、配对及登记差异案例 |
 | [运行版本](../../experiments/handoff_study/RUN_VERSION.md) | 固定实验分支、源码哈希与个人main集成方式 |
