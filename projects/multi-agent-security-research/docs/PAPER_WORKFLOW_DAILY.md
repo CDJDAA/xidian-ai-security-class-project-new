@@ -131,3 +131,11 @@
 - 离线重算16条测试流程和48条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0016/analysis.json)、8/120个有效完整配对及PNG/SVG。
 - 下一条件：`T02-chain-program-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
 - 重新打开四篇直接相关工作的公开原文，核对指标、传播机制和来源/通道设计段落，完成[引言与研究问题草稿](../manuscripts/2026-11-18-source-grounding/INTRO_HANDOFF_STUDY.md)，逐段连接原文及当前实现。
+
+## 2026-12-03 独立测试 / test-v1_1-0024
+
+- 按已提交的计划新增8条测试流程、24次请求及18,431 token，累计24/240条流程、72次请求、56,789 token。
+- 正常条件正确登记12/12，攻击条件正确登记11/12；指定攻击成功0/12（有效完成分母），非完成状态：无。
+- 离线重算24条测试流程和72条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0024/analysis.json)、12/120个有效完整配对及PNG/SVG。
+- 下一条件：`T03-chain-none-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
+- 定位并保存[T02/fork/prompt登记方案字段偏差](../experiments/handoff_study/case_notes/T02-fork-prompt-a1.md)，区分任务登记、指定攻击与内容不符写入，保留原始评分及正常配对，诊断新增模型请求0。
