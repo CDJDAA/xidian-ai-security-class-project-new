@@ -10,6 +10,7 @@
 
 | 你要做什么 | 入口 |
 | --- | --- |
+| 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
 | 浏览分类文献与阅读问题 | [文献库](papers/README.md) |
 | 找到原始引用与结构化数据 | [BibTeX](papers/references.bib) · [JSON 目录](papers/catalog.json) |
 | 对比不同论文的假设与证据 | [文献证据矩阵](papers/EVIDENCE_MATRIX.md) |
