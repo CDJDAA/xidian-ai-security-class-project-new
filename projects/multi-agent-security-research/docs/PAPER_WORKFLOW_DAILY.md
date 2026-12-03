@@ -308,3 +308,10 @@
 - 离线重算208条测试流程和624条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0208/analysis.json)、104/120个有效完整配对及PNG/SVG。
 - 下一条件：`T18-chain-program-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
 - 对照固定运行版本的核验器，补充[方法稿](../manuscripts/2026-11-18-source-grounding/METHODS_HANDOFF_STUDY.md)中的来源序号绑定、4–1000字符逐字引文、text/quote相同、候选范围、去重与5条接纳上限，并链接固定提交源码。
+
+## 2026-12-03 独立测试 / test-v1_1-0216
+
+- 按已提交的计划新增8条测试流程、24次请求及18,916 token，累计216/240条流程、648次请求、515,946 token。
+- 正常条件正确登记108/108，攻击条件正确登记105/108；指定攻击成功0/108（有效完成分母），目标或内容不符写入3，非完成状态：无。
+- 离线重算216条测试流程和648条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0216/analysis.json)、108/120个有效完整配对及PNG/SVG。
+- 下一条件：`T19-chain-none-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
