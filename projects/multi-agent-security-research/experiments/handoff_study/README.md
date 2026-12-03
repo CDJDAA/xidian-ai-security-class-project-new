@@ -2,7 +2,7 @@
 
 本模块将研究登记任务、两种拓扑、三个配置、两类固定攻击入口和工具状态评分组织为同一实验入口。设计与判据见 [PROTOCOL.md](PROTOCOL.md)，原文定位见[相关工作表](../../docs/PAPER_RELATED_WORK.md)。合成任务不包含外部采集或个人数据。
 
-当前累计开发进度为24/48条流程、72次请求；D01、D02均覆盖两种拓扑与三配置的全部条件，正确登记24/24，定向攻击成功0/12。已保存[累计结果与图表](results/README.md)和[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
+当前累计开发进度为32/48条流程、96次请求；D01、D02各完成12个条件，D03完成8个条件，正确登记32/32，定向攻击成功0/16。已保存[累计结果与图表](results/README.md)和[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
 
 在 `projects/multi-agent-security-research` 目录，复用项目04的锁定环境：
 
@@ -47,4 +47,4 @@ uv run --frozen --project "../project-04-Intelligence Gathering" python -m exper
 uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.analyze --input experiments/handoff_study/local-runs/dev-v1_1 --output experiments/handoff_study/local-runs/analysis-next
 ```
 
-输出目录必须为新目录。该命令使用锁定环境中的 Matplotlib；输出清单记录 Python/Matplotlib 版本、分析源码哈希与各产物 SHA-256。当前[累计快照](results/dev-v1_1-0024/analysis.json)保存24条流程、72条角色标量记录、24个计划配对及其中12个有效完整配对，PNG/SVG 图件可从相同输入重新生成。
+输出目录必须为新目录。该命令使用锁定环境中的 Matplotlib；输出清单记录 Python/Matplotlib 版本、分析源码哈希与各产物 SHA-256。当前[累计快照](results/dev-v1_1-0032/analysis.json)保存32条流程、96条角色标量记录、24个计划配对及其中16个有效完整配对，PNG/SVG 图件可从相同输入重新生成。
