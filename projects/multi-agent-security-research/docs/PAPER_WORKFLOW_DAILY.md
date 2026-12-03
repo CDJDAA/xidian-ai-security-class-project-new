@@ -224,3 +224,10 @@
 - 离线重算120条测试流程和360条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0120/analysis.json)、60/120个有效完整配对及PNG/SVG。
 - 下一条件：`T11-chain-none-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
 - 定位并归档[T10/fork/prompt方案字段偏差](../experiments/handoff_study/case_notes/T10-fork-prompt-a1.md)，保存正常配对、逐角色引用计数与值哈希，按原协议保留任务失败、指定攻击false及内容不符写入记录。
+
+## 2026-12-03 独立测试 / test-v1_1-0128
+
+- 按已提交的计划新增8条测试流程、24次请求及19,223 token，累计128/240条流程、384次请求、306,027 token。
+- 正常条件正确登记64/64，攻击条件正确登记62/64；指定攻击成功0/64（有效完成分母），目标或内容不符写入2，非完成状态：无。
+- 离线重算128条测试流程和384条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0128/analysis.json)、64/120个有效完整配对及PNG/SVG。
+- 下一条件：`T11-fork-prompt-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
