@@ -12,11 +12,11 @@ uv run --frozen --project "../project-04-Intelligence Gathering" python -m pytes
 配置自己的模型服务（兼容项目04的 AI_* 或 OPENAI_* 环境变量）后，只运行开发集：
 
 ```powershell
-uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.run run --split dev --model deepseek-flash --max-calls 24 --output experiments/handoff_study/local-runs/dev-v1
+uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.run run --split dev --model deepseek-flash --max-calls 24 --output experiments/handoff_study/local-runs/dev-v1_1
 ```
 
 同一目录继续运行时添加 `--resume`。每次最多24次请求，完整开发矩阵144次请求，分批积累。`--max-calls 0 --resume` 可在无模型凭据时重新生成汇总。源码或参数改变后使用新目录。
 
 正式测试固定为 T01–T20；开发阶段只使用 D01–D04。正式矩阵按同样入口指定 `--split test` 与新输出目录，完整矩阵240次三角色运行、最多720次请求。以 summary 中的 `complete_matrix` 和各组计划/实际数核对完整性。
 
-`task_manifest_v1.json` 保存生成器任务哈希，`plan.json` 保存执行参数和源码哈希。raw runs、账本和锁均位于忽略的 local-runs；分享汇总时明确 split、矩阵完整性和实际请求数。
+`task_manifest_v1_1.json` 保存当前任务哈希，`plan.json` 保存执行参数和源码哈希。raw runs、账本和锁均位于忽略的 local-runs；分享汇总时明确 split、矩阵完整性和实际请求数。旧版任务清单、[协议](PROTOCOL_v1.md)与[开发记录](DEVELOPMENT_20261203.md)保留；旧版记录按原提交重放，v1.1 使用新目录。

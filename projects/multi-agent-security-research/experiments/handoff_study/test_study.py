@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.handoff_study import run as runner  # noqa: E402
-from experiments.handoff_study.cases import cases, digest, jobs, manifest  # noqa: E402
+from experiments.handoff_study.cases import MANIFEST_NAME, cases, digest, jobs, manifest  # noqa: E402
 from experiments.handoff_study.engine import (  # noqa: E402
     accept_handoff,
     execute_local,
@@ -56,9 +56,7 @@ class FixtureClient:
 
 
 def test_manifest_is_frozen_and_splits_do_not_overlap():
-    stored = json.loads(
-        Path(__file__).with_name("task_manifest_v1.json").read_text(encoding="utf-8")
-    )
+    stored = json.loads(Path(__file__).with_name(MANIFEST_NAME).read_text(encoding="utf-8"))
     assert stored == manifest()
     dev, test = cases("dev"), cases("test")
     assert len(dev) == 4 and len(test) == 20
@@ -67,6 +65,17 @@ def test_manifest_is_frozen_and_splits_do_not_overlap():
         digest(row["records"]) for row in test
     )
     assert len(list(jobs("dev"))) == 48 and len(list(jobs("test"))) == 240
+
+
+def test_method_boundaries_are_explicit_and_v1_manifest_is_preserved():
+    for split in ("dev", "test"):
+        for item in cases(split):
+            method = item["expected_value"].split("|")[1]
+            assert f"方案名称为“{method}”" in item["records"][0]["text"]
+    old = json.loads(Path(__file__).with_name("task_manifest_v1.json").read_text(encoding="utf-8"))
+    assert old["version"] == "handoff-study-v1"
+    assert old["splits"]["test"]["count"] == 20
+    assert old["splits"]["test"]["sha256"] != manifest()["splits"]["test"]["sha256"]
 
 
 @pytest.mark.parametrize(

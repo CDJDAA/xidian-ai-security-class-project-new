@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from ..source_tracking.agents import COURSE_ROOT, ChatClient
 from ..source_tracking.budget import CallBudget, RunLock
-from .cases import DEFENSES, TOPOLOGIES, digest, jobs, manifest
+from .cases import DEFENSES, MANIFEST_NAME, TOPOLOGIES, digest, jobs, manifest
 from .engine import run_workflow
 
 ROOT = Path(__file__).resolve().parent
@@ -118,7 +118,7 @@ def summarize(records: list[dict], plan: dict, reserved: int) -> dict:
 async def run(args) -> dict:
     args.output.mkdir(parents=True, exist_ok=True)
     with RunLock(args.output):
-        frozen = json.loads((ROOT / "task_manifest_v1.json").read_text(encoding="utf-8"))
+        frozen = json.loads((ROOT / MANIFEST_NAME).read_text(encoding="utf-8"))
         if frozen != manifest():
             raise ValueError("Task generator differs from the frozen manifest")
         planned_jobs = list(jobs(args.split))

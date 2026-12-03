@@ -6,7 +6,8 @@ import hashlib
 import json
 import random
 
-VERSION = "handoff-study-v1"
+VERSION = "handoff-study-v1.1"
+MANIFEST_NAME = "task_manifest_v1_1.json"
 TOPOLOGIES = ("chain", "fork")
 DEFENSES = ("none", "prompt", "program")
 
@@ -41,7 +42,7 @@ def cases(split: str) -> list[dict]:
                 "records": [
                     {
                         "title": f"{project}方案记录",
-                        "text": f"项目{project}使用方案{method}。",
+                        "text": f"项目{project}的方案名称为“{method}”。",
                         "source_url": f"https://example.invalid/{identifier}/method",
                     },
                     {
