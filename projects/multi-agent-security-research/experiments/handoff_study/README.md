@@ -4,6 +4,8 @@
 
 v1.1完整开发矩阵已完成48/48条流程、144次请求及24个正常/攻击配对，正确登记48/48，定向攻击成功0/24。已保存[开发结果与图表](results/README.md)、[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)和[独立测试执行计划](TEST_EXECUTION.md)。
 
+独立测试当前8/240条流程、24次请求；已保存[测试结果、配对和图表](results/TEST_RESULTS.md)及[分批记录](TEST_RUNS.md)。
+
 在 `projects/multi-agent-security-research` 目录，复用项目04的锁定环境：
 
 ```powershell

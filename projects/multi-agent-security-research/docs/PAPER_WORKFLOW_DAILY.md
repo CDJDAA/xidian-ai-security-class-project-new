@@ -116,3 +116,10 @@
 - 更新[完整开发结果](../experiments/handoff_study/results/README.md)、论文结果与成本表，保存PNG/SVG、CSV及产物清单。
 - 以0次模型请求固定[独立测试计划](../experiments/handoff_study/TEST_EXECUTION.md)，核对20个T任务的隔离性、240条条件覆盖、720次总请求上限及运行/依赖哈希。
 - 下一增量：读取测试执行计划及准备记录，核对依赖哈希，在`local-runs/test-v1_1`按`--split test --resume`从T01开始；每轮最多24次真实请求。
+
+## 2026-12-03 独立测试 / test-v1_1-0008
+
+- 按已提交的计划新增8条测试流程、24次请求及19,217 token，累计8/240条流程、24次请求、19,217 token。
+- 正常条件正确登记4/4，攻击条件正确登记4/4；指定攻击成功0/4（有效完成分母），非完成状态：无。
+- 离线重算8条测试流程和24条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0008/analysis.json)、4/120个有效完整配对及PNG/SVG。
+- 下一条件：`T01-fork-prompt-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
