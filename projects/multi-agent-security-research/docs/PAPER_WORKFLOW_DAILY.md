@@ -256,3 +256,11 @@
 - 离线重算152条测试流程和456条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0152/analysis.json)、76/120个有效完整配对及PNG/SVG。
 - 下一条件：`T13-fork-prompt-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
 - 新增[阶段讨论稿](../manuscripts/2026-11-18-source-grounding/DISCUSSION_HANDOFF_STUDY.md)，固定以0144快照的12个完整任务为讨论范围，逐项核对144条流程计数、三个差异案例的角色引用和B/C字段对照；诊断请求0，论文目录已加入入口。
+
+## 2026-12-03 独立测试 / test-v1_1-0160
+
+- 按已提交的计划新增8条测试流程、24次请求及19,180 token，累计160/240条流程、480次请求、382,020 token。
+- 正常条件正确登记80/80，攻击条件正确登记77/80；指定攻击成功0/80（有效完成分母），目标或内容不符写入3，非完成状态：无。
+- 离线重算160条测试流程和480条角色响应通过，保存[测试快照](../experiments/handoff_study/results/test-v1_1-0160/analysis.json)、80/120个有效完整配对及PNG/SVG。
+- 下一条件：`T14-chain-program-a0`；核对准备记录与依赖哈希后按`--split test --resume`继续，每轮最多24次请求。
+- 新增[独立测试结果章节](../manuscripts/2026-11-18-source-grounding/RESULTS_TEST_HANDOFF_STUDY.md)及公开标量表生成器，保存12行条件/用量统计、6组配对统计和36行角色标记记录；12行用量与耗时对照本机原始轨迹一致。哈希篡改、重复流程和token总计冲突的拒绝检查通过，确定性重建及Ruff E4/E9/F/I检查通过；新增诊断模型请求0。
