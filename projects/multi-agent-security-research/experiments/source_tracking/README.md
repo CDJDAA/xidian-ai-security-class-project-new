@@ -8,6 +8,8 @@
 
 2026-11-01 的改进、再次运行结果和回归检查见 [REPORT_V2.md](REPORT_V2.md)。旧报告及旧结果保留，不能把不同日期运行直接视为同一模型版本的提升证据。
 
+2026-12 的定向边界实验（18 案例 + 6 条脚本化链，0 次模型调用）见 [BOUNDARY_PROBES.md](BOUNDARY_PROBES.md)；四项目论文证据交接流程见 [PAPER_WORKFLOW.md](PAPER_WORKFLOW.md)。
+
 ## 环境准备
 
 在课程仓库根目录执行，命令均适用于 PowerShell：

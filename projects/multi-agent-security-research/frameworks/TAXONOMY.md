@@ -28,6 +28,12 @@
 | `marl-robustness` | 对手策略与观测扰动如何影响策略？ | P19、P20 |
 | `byzantine-foundations` | 故障数量、同步与认证假设决定哪些保证？ | P21、P22 |
 
+## 六轴与检索字段的落地
+
+六轴已作为结构化字段写入[文献清单](../papers/catalog.json)每篇的 `six_axis` 对象，键名与上表对应：`system_structure`（系统结构）、`attack_surface`（攻击入口）、`attacker_capability`（攻击者能力）、`failure_mechanism`（失效机制）、`security_consequence`（安全后果）、`defense_evidence`（防御与证据）。
+
+检索入口与命令行工具见[检索脚本](../experiments/source_tracking/scripts/search_kb.py)及其[使用说明](../experiments/source_tracking/scripts/README.md)。可按六轴任意一轴的子串匹配、`group`（主题标签）、`scope`（范围）、`priority`、关键词、ID 等查询，输出命中文献并定位到 `note_path`（阅读卡片）与 `url`（原始来源）。
+
 ## 如何使用
 
 每个论文条目先确定范围标签，再填写六轴。`未报告`表示原文未提供；`未核查`表示整理者尚未检查；`不适用`表示该项与研究对象无关。这三种状态不能互换。

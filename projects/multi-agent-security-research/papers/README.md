@@ -4,7 +4,7 @@
 
 **证据状态：全部条目至少完成元数据与摘要核查，均未在本组织复现。** P25 另核对方法、指标、局限及官方项目说明。明确核验发表的条目标明会议/期刊；官方项目/作者的录用声明与正式出版核验分开标记，其余 arXiv 条目不推断发表状态。作者结果与整理者的延伸问题分开理解。
 
-[证据矩阵](EVIDENCE_MATRIX.md) · [BibTeX](references.bib) · [JSON](catalog.json) · [起步笔记](notes/README.md) · [检索记录](../docs/SEARCH_LOG.md)
+[证据矩阵](EVIDENCE_MATRIX.md) · [BibTeX](references.bib) · [JSON](catalog.json) · [起步笔记](notes/README.md) · [六轴检索](../experiments/source_tracking/scripts/README.md) · [检索记录](../docs/SEARCH_LOG.md)
 
 ## 索引
 

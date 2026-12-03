@@ -11,6 +11,7 @@
 | 你要做什么 | 入口 |
 | --- | --- |
 | 浏览分类文献与阅读问题 | [文献库](papers/README.md) |
+| 按六轴/主题/关键词检索并定位原文 | [六轴检索](experiments/source_tracking/scripts/README.md) |
 | 找到原始引用与结构化数据 | [BibTeX](papers/references.bib) · [JSON 目录](papers/catalog.json) |
 | 对比不同论文的假设与证据 | [文献证据矩阵](papers/EVIDENCE_MATRIX.md) |
 | 看几篇关键论文的初步阅读卡片 | [起步笔记](papers/notes/README.md) |
@@ -21,6 +22,10 @@
 | 设计可比较的安全实验 | [评测框架](frameworks/EVALUATION.md) |
 | 运行项目 04 的三角色来源追踪原型 | [实验与复现命令](experiments/source_tracking/README.md) · [真实运行报告](experiments/source_tracking/REPORT.md) |
 | 查看项目 04 后续完善与项目 01 尝试 | [2026-11-01 改进报告](experiments/source_tracking/REPORT_V2.md) · [项目 01 文献模块](../project-01-ai-researcher/coursework/README.md) |
+| 查看来源核验的定向边界实验与四项目交接 | [18 案例边界实验](experiments/source_tracking/BOUNDARY_PROBES.md) · [四项目交接流程](experiments/source_tracking/PAPER_WORKFLOW.md) |
+| 查看指令权限（A 环节）的设计框架与探针 | [授权框架](experiments/source_tracking/AUTHORIZATION_FRAMEWORK.md) · [授权探针](experiments/source_tracking/AUTHORIZATION_PROBES.md) |
+| 查看第 7 章后续评测方案 | [评测方案](experiments/source_tracking/EVALUATION_PLAN_V3.md) |
+| 查看单角色 vs 三角色对照实验设计与真实结果 | [拓扑对照设计](experiments/source_tracking/EXPERIMENT_DESIGN_TOPOLOGY.md) · [基线验证](experiments/source_tracking/BASELINE_CHECK.md) · [拓扑实验](experiments/source_tracking/TOPOLOGY_EXPERIMENT.md) |
 | 形成研究问题与近期计划 | [研究路线图](docs/ROADMAP.md) · [阅读路线](docs/READING_PATH.md) |
 | 找安全指南、协议与开源基准 | [资料与工具](resources/README.md) |
 | 新增论文或实验记录 | [贡献说明](CONTRIBUTING.md) · [模板目录](templates/README.md) |
