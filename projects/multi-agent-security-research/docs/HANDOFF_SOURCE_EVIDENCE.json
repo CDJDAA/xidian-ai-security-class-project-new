@@ -10,6 +10,13 @@
     "human_verified": false
   },
   "locator_record": "PAPER_RELATED_WORK.md",
+  "paragraph_check": {
+    "actor": "research_assistant",
+    "date": "2026-12-03",
+    "method": "Opened the fixed-version full texts and located the cited method sections",
+    "evidence_ids": ["HS-S01", "HS-S02", "HS-S03", "HS-S04"],
+    "human_verified": false
+  },
   "sources": [
     {
       "evidence_id": "HS-S01",
@@ -62,7 +69,7 @@
       "abstract_url": "https://arxiv.org/abs/2503.18813v2",
       "fulltext_url": "https://arxiv.org/html/2503.18813v2",
       "doi_url": "https://doi.org/10.48550/arXiv.2503.18813",
-      "locators": ["Section 3", "Section 4", "Section 5.2"],
+      "locators": ["Section 3", "Section 4", "Section 5.2", "Section 5.4"],
       "workflow_use": "Define source evidence handling and final operation scoring separately"
     },
     {

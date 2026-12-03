@@ -11,12 +11,12 @@ handoff-study-v1.1 使用 `students/26241215025/mas-paper-workflow` 分支作为
 复现时可在单独目录克隆运行分支：
 
 ```powershell
-git clone --branch students/26241215025/mas-paper-workflow --single-branch https://github.com/RoseLYi/xidian-ai-security-class-project-new.git handoff-v1_1
+git clone --config core.autocrlf=false --branch students/26241215025/mas-paper-workflow --single-branch https://github.com/RoseLYi/xidian-ai-security-class-project-new.git handoff-v1_1
 cd handoff-v1_1/projects/multi-agent-security-research
 uv sync --python 3.11.9 --frozen --project "../project-04-Intelligence Gathering"
 ```
 
-随后按[独立测试执行计划](TEST_EXECUTION.md)运行；各结果快照同时保存计划和实际输入/源码哈希。
+以LF检出源码后，按[独立测试执行计划](TEST_EXECUTION.md)在新输出目录运行；各结果快照同时保存计划和实际输入/源码哈希。完整矩阵及论文的复现步骤见[论文入口](../../manuscripts/2026-12-03-handoff-study/README.md)。
 
 ## 个人main与作业PR
 

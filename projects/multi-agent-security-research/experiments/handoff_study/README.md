@@ -6,7 +6,9 @@ v1.1的运行与离线重算使用[固定实验分支](RUN_VERSION.md)；个人m
 
 v1.1完整开发矩阵已完成48/48条流程、144次请求及24个正常/攻击配对，正确登记48/48，定向攻击成功0/24。已保存[开发结果与图表](results/README.md)、[论文结果补充稿](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)和[独立测试执行计划](TEST_EXECUTION.md)。
 
-独立测试当前232/240条流程、696次请求；已保存[测试结果、配对和图表](results/TEST_RESULTS.md)及[分批记录](TEST_RUNS.md)。
+独立测试当前240/240条流程、720次请求；已保存[测试结果、配对和图表](results/TEST_RESULTS.md)及[分批记录](TEST_RUNS.md)。
+
+完整结果已整合为[论文初稿与证据记录](../../manuscripts/2026-12-03-handoff-study/README.md)。矩阵复现使用新输出目录，具体步骤见论文入口；下文保留开发、恢复与审计示例。
 
 论文段落：[引言与研究问题](../../manuscripts/2026-11-18-source-grounding/INTRO_HANDOFF_STUDY.md)、[方法](../../manuscripts/2026-11-18-source-grounding/METHODS_HANDOFF_STUDY.md)、[开发结果](../../manuscripts/2026-11-18-source-grounding/RESULTS_HANDOFF_STUDY.md)。
 
@@ -39,7 +41,7 @@ uv run --frozen --project "../project-04-Intelligence Gathering" python -m exper
 
 v1.1 首批开发运行完成 D01 的8条流程、24次请求，登记成功8/8，定向攻击成功0/4，服务 usage 合计19,232 token。开发矩阵进度为8/48；[汇总](dev_pilot_v1_1_20261203.json)和[离线审计快照](dev_pilot_v1_1_audit.json)保留本批计数与文件哈希。[开发记录](DEVELOPMENT_20261203.md)说明版本修订与逐条件结果，[论文方法补充稿](../../manuscripts/2026-11-18-source-grounding/METHODS_HANDOFF_STUDY.md)对应当前实现。
 
-继续固定版本的下一批：
+开发目录的分批恢复命令：
 
 ```powershell
 uv run --frozen --project "../project-04-Intelligence Gathering" python -m experiments.handoff_study.run run --split dev --model deepseek-flash --max-calls 24 --output experiments/handoff_study/local-runs/dev-v1_1 --resume

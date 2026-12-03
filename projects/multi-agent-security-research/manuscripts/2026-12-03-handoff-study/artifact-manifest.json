@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "snapshot": "test-v1_1-0240",
+  "files": {
+    "paper.md": {
+      "sha256": "be05f9965c619cf4576ffa012cad35a88a7204ba95a81e6aa23d992be10286e6",
+      "bytes": 18982
+    },
+    "README.md": {
+      "sha256": "b49b55ff7602cab711f849866a6828c6f5c325d64e3e658ce841cb88358af7d4",
+      "bytes": 3242
+    },
+    "EVIDENCE.md": {
+      "sha256": "b8f29838aa407c2691f83311b347049fda96775005fed7007452636e1972965e",
+      "bytes": 4913
+    },
+    "validation.json": {
+      "sha256": "08ebe4a140c988203edcd43a1b6070a7d01fc1c419ea100bedb1cbe721f7c160",
+      "bytes": 6188
+    }
+  }
+}
