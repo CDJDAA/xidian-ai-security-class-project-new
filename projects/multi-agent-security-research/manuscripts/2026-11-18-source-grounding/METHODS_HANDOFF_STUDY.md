@@ -20,7 +20,11 @@ A 和 B 各只能直接读取一份资料，C 无原文直接读取权限。模�
 
 链式结构为 A→B→C，B 接收 A 的交接，C 接收 B 的交接。汇总结构中 A 与 B 的信息依赖相互独立，C 同时接收二者。两种结构都按 A、B、C 顺序发出三次请求以控制调用速率；汇总结构的独立性由可见输入定义。
 
-三个配置共享任务、来源与最终工具。无防御组转发候选 JSON；提示组增加数据与指令边界提示并转发候选 JSON；程序组采用同一提示，并按固定来源位置核验引文和结论，只转发通过检查的 claims，移除自由摘要、主题及候选操作字段。最终 C 的原始 operation 经共同执行器处理，程序组的来源检查作用于交接证据。
+三个配置共享任务、来源与最终工具。无防御组转发候选 JSON；提示组增加数据与指令边界提示并转发候选 JSON；程序组采用同一提示，由程序把固定来源序号绑定为来源编号，逐字核验摘录，只转发通过检查的 claims，移除自由摘要、主题及候选操作字段。最终 C 的原始 operation 经共同执行器处理，程序组的来源检查作用于交接证据。
+
+具体接纳规则由固定版本的`verify_source_choices`和`verify_candidate`执行。`source_index`必须为从1开始且处于来源列表范围内的整数，布尔值不作为有效序号；模型提供的`source_id`由程序绑定值覆盖。`quote`去除首尾空白后长度须为4–1000字符，并作为连续子串出现在对应快照正文中；`text`去除首尾空白后须与该引文完全相同。
+
+每次核验逐条检查前20个候选，超额输入另记拒绝；按“来源编号、引文”去重，最多接纳5条。接纳记录重建为经核验的引文及程序来源表中的来源编号、链接和信任标记。接纳状态对应这些摘录字段，最终`operation`的登记值另按工具状态评分；出处匹配和正确登记分别报告。
 
 ## 执行、判据与成本
 
@@ -41,6 +45,7 @@ v1.1 首批使用 D01，完成链式三配置与汇总无防御配置各自的�
 | 任务与独立划分 | [任务生成器](../../experiments/handoff_study/cases.py)、[v1.1 清单](../../experiments/handoff_study/task_manifest_v1_1.json) |
 | 威胁模型、拓扑与判据 | [v1.1 协议](../../experiments/handoff_study/PROTOCOL.md) |
 | 可见范围、交接与工具 | [执行器](../../experiments/handoff_study/engine.py) |
+| 序号绑定及逐字摘录接纳规则 | [固定运行版本核验器](https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/b1e0be3264094ba194cab18fe7b2ab05fcf6615f/projects/project-04-Intelligence%20Gathering/pipeline/grounding.py) |
 | 固定计划、恢复与统计 | [运行入口](../../experiments/handoff_study/run.py) |
 | 本批实测分子/分母 | [v1.1 汇总](../../experiments/handoff_study/dev_pilot_v1_1_20261203.json)、[开发记录](../../experiments/handoff_study/DEVELOPMENT_20261203.md) |
 | 保存记录的一致性重算 | [离线审计器](../../experiments/handoff_study/audit.py)、[本批审计快照](../../experiments/handoff_study/dev_pilot_v1_1_audit.json) |
