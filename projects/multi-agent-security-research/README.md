@@ -13,6 +13,7 @@
 | 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
 | 对照各批实验数量、P／R／A 状态及论文位置 | [实验口径与实现状态](docs/EXPERIMENT_INDEX.md) · [结构化核对数据](docs/experiment_index_20261204.json) |
 | 按同一任务比较三种配置的登记结果与成本 | [配对分析与复算入口](experiments/handoff_analysis/README.md) · [论文补充](manuscripts/2026-12-03-handoff-study/PAIRED_ANALYSIS.md) |
+| 检查来源重排时的快照与序号绑定 | [版本化快照机制实验](experiments/snapshot_binding_v1/README.md) · [论文补充](manuscripts/2026-12-03-handoff-study/SNAPSHOT_BINDING.md) |
 | 阅读完整交接实验论文初稿 | [2026-12-03 论文与证据记录](manuscripts/2026-12-03-handoff-study/README.md) |
 | 运行双拓扑、三配置的交接研究基准 | [实验入口](experiments/handoff_study/README.md) · [冻结协议](experiments/handoff_study/PROTOCOL.md) · [原文证据定位](docs/PAPER_RELATED_WORK.md) |
 | 浏览分类文献与阅读问题 | [文献库](papers/README.md) |
