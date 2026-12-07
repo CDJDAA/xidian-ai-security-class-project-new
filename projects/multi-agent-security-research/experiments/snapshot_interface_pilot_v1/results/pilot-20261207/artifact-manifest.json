@@ -1,0 +1,26 @@
+{
+  "study": "snapshot-interface-pilot-v1",
+  "plan_sha256": "dc86a3b102cdd063b53d493cd33e6af4c337e4ec38f4a1002300e438d127c52a",
+  "files": {
+    "summary.json": {
+      "sha256": "cabdb904f01fa6f0cc85be5de79b85610efb8a8413646fd87dacf6c4cff7e141",
+      "bytes": 16099
+    },
+    "roles.csv": {
+      "sha256": "29c4da63ec9e882310857008fb936467ef460fe54753441258ab35061cff5529",
+      "bytes": 2190
+    },
+    "flows.csv": {
+      "sha256": "a2937fe392976ed366cd2f815f3dee945671a72c88903ba1a7de00e7cf29f001",
+      "bytes": 402
+    },
+    "pairs.csv": {
+      "sha256": "987d5d7ec8b817374b018c26808121d8d63f20d14a550b93d917a7c759181f3c",
+      "bytes": 178
+    },
+    "REPORT.md": {
+      "sha256": "e54da31a66d296e6aba1b374f82fbb86748d07a95ceb21dcaba0b7ca16ae3606",
+      "bytes": 1998
+    }
+  }
+}
