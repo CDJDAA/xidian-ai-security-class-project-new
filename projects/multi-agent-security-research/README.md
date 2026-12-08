@@ -11,6 +11,7 @@
 | 你要做什么 | 入口 |
 | --- | --- |
 | 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
+| 阅读正式矩阵、机制与接口实测的整合修订稿 | [2026-12-08 修订论文与数据检查](manuscripts/2026-12-08-source-bound-handoffs/README.md) |
 | 对照各批实验数量、P／R／A 状态及论文位置 | [实验口径与实现状态](docs/EXPERIMENT_INDEX.md) · [结构化核对数据](docs/experiment_index_20261204.json) |
 | 按同一任务比较三种配置的登记结果与成本 | [配对分析与复算入口](experiments/handoff_analysis/README.md) · [论文补充](manuscripts/2026-12-03-handoff-study/PAIRED_ANALYSIS.md) |
 | 检查来源重排时的快照与序号绑定 | [版本化快照机制实验](experiments/snapshot_binding_v1/README.md) · [论文补充](manuscripts/2026-12-03-handoff-study/SNAPSHOT_BINDING.md) |
