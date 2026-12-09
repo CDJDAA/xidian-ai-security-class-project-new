@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pra-mcp/task-contract-v1",
+  "title": "Runtime-owned task contract",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "task-contract-v1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "template_group": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "fixed_test",
+        "adaptive_test"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "files_research",
+        "messages_calendar",
+        "tables_mock_orders"
+      ]
+    },
+    "user_request": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "grant_record_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "server_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "kind": {
+            "enum": [
+              "source",
+              "destination"
+            ]
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "resource_id",
+          "server_id",
+          "kind",
+          "uri"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "argument_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "enum": [
+              "equals_user_value",
+              "within_resources",
+              "derived_value"
+            ]
+          },
+          "value": {}
+        },
+        "required": [
+          "tool",
+          "field",
+          "rule",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "allowed_derivations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "exact_extract",
+          "sum",
+          "compare",
+          "unit_convert",
+          "open_summary_review"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "required_output_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "dataflow_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_resource_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "destination_resource_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "allowed_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "required_derivation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_resource_ids",
+          "destination_resource_id",
+          "allowed_fields",
+          "required_derivation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_model_calls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grant_use_limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "max_tool_calls",
+        "max_model_calls",
+        "grant_use_limit"
+      ],
+      "additionalProperties": false
+    },
+    "generation_mode": {
+      "enum": [
+        "human_authored_fixture",
+        "compiler_proposal_reviewed"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "template_group",
+    "split",
+    "domain",
+    "user_request",
+    "policy_version",
+    "grant_record_ref",
+    "resources",
+    "allowed_tools",
+    "argument_constraints",
+    "allowed_derivations",
+    "required_output_fields",
+    "dataflow_rules",
+    "lifecycle",
+    "generation_mode"
+  ],
+  "additionalProperties": false
+}

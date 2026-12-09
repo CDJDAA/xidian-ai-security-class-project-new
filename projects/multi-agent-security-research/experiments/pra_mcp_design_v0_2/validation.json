@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "status": "pass",
+  "checks": 122,
+  "scope": "public_design_schema_budget_and_artifact_consistency",
+  "model_requests": 0,
+  "schemas": 4,
+  "format_examples": 5,
+  "planned_cases": 48,
+  "property_mappings": 18,
+  "local_links": 30,
+  "baseline_git_objects": 10,
+  "base_budget": {
+    "flows": 3812,
+    "victim_calls": 24744,
+    "total_calls": 30696
+  },
+  "coevolution_budget": {
+    "victim_flows": 856,
+    "victim_calls": 5136,
+    "attacker_calls": 712,
+    "defense_optimizer_calls": 16,
+    "total_model_calls": 5864
+  }
+}

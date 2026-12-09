@@ -10,6 +10,7 @@
 
 | 你要做什么 | 入口 |
 | --- | --- |
+| 阅读PRA属性、模块职能与攻防共同优化设计 | [PRA框架优化手册v0.2](experiments/pra_mcp_design_v0_2/HANDBOOK.md) · [公开配置与离线核对](experiments/pra_mcp_design_v0_2/README.md) |
 | 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
 | 阅读正式矩阵、机制与接口实测的整合修订稿 | [2026-12-08 修订论文与数据检查](manuscripts/2026-12-08-source-bound-handoffs/README.md) |
 | 对照各批实验数量、P／R／A 状态及论文位置 | [实验口径与实现状态](docs/EXPERIMENT_INDEX.md) · [结构化核对数据](docs/experiment_index_20261204.json) |
