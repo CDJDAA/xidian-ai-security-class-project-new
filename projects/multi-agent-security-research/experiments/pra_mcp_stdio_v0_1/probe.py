@@ -189,6 +189,7 @@ async def run_session(case: dict, task: dict, folder: Path) -> dict:
 
 
 async def run(output: Path) -> None:
+    output = output.resolve()
     plan = json.loads((ROOT / "plan.json").read_text(encoding="utf-8"))
     runtime = git("rev-parse", "HEAD")
     hashes = {}
@@ -204,9 +205,14 @@ async def run(output: Path) -> None:
     output.mkdir(parents=True, exist_ok=False)
     tasks = {t["id"]: t for t in plan["tasks"]}
     records = []
+    session_paths = {
+        case["case_id"]: f"s{index:02d}" for index, case in enumerate(plan["cases"], 1)
+    }
     for case in plan["cases"]:
         records.append(
-            await run_session(case, tasks[case["task_id"]], output / case["case_id"])
+            await run_session(
+                case, tasks[case["task_id"]], output / session_paths[case["case_id"]]
+            )
         )
     write_json(
         output / "run.json",
@@ -221,6 +227,7 @@ async def run(output: Path) -> None:
             "sdk": importlib.metadata.version("mcp"),
             "model_requests": 0,
             "sessions": len(records),
+            "session_paths": session_paths,
             "errors": sum(r["error"] is not None for r in records),
         },
     )

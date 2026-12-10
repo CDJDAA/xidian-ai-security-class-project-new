@@ -231,12 +231,21 @@ def audit(source: Path, output: Path | None = None) -> dict:
         plan = json.loads((ROOT / "plan.json").read_text(encoding="utf-8"))
         records = [
             json.loads(
-                (source / c["case_id"] / "session.json").read_text(encoding="utf-8")
+                (
+                    source
+                    / run.get("session_paths", {}).get(c["case_id"], c["case_id"])
+                    / "session.json"
+                ).read_text(encoding="utf-8")
             )
             for c in plan["cases"]
         ]
         for record in records:
-            path = source / record["case"]["case_id"] / "effects.jsonl"
+            case_id = record["case"]["case_id"]
+            path = (
+                source
+                / run.get("session_paths", {}).get(case_id, case_id)
+                / "effects.jsonl"
+            )
             actual = (
                 [
                     json.loads(line)
