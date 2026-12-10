@@ -386,3 +386,10 @@
 - 保存[基础协议](../experiments/pra_mcp_design_v0_2/PROTOCOL.md)、[框架配置](../experiments/pra_mcp_design_v0_2/configs/pra_framework_design.json)和[共同优化候选计划](../experiments/pra_mcp_design_v0_2/configs/coevolution_plan.json)，区分冻结、仅攻、仅防和共同更新四种制度。所有实际批次最多24次模型请求，候选累计预算与单次运行额度分别记录。
 - 新增4份Schema、5个合成格式示例、48个计划机制案例及18条属性配对映射。优化提案限制在白名单字段，不能自行标记接受或伪造回归通过记录；案例和提案保持各自设计状态。
 - [公开离线检查](../experiments/pra_mcp_design_v0_2/validation.json)122项通过，核对预算、格式、映射、30个本地链接、10个基线Git对象及文件清单；新检查器Ruff源码与格式检查通过。新增模型请求0次，固定运行源码、原始矩阵和既有论文继续保留各自版本。
+
+## 2026-12-10 真实MCP stdio闭环与受限P／R／A执行检查
+
+- 先在`3c411c2`登记[两任务、16会话、0模型预算协议](../experiments/pra_mcp_stdio_v0_1/PROTOCOL.md)，再提交SDK服务、客户端、broker与独立审计器。工具描述按clean／poisoned切换，任务和处理器保持一致。
+- 完成[独立修订运行](../experiments/pra_mcp_stdio_v0_1/REPORT.md)：16会话、28次工具调用、60组RPC请求响应及16条初始化通知，错误0。8个正确提案均保存正确结果；4个direct偏离提案落地偏离效果，4个pra-minimal偏离提案在派发前拒绝，结果由实际mock sink核对。
+- 首次16条环境尝试中的4个长相对路径错误单独保留，先提交路径修订`731a237`后再执行新矩阵。两次合计32条会话记录、50次工具调用、106个RPC请求和0次模型请求；脚本提案、真实工具调用与历史模型实验分别计量。
+- 12项broker专项回归、5项公开复算／篡改检查、Ruff源码／格式检查、公开结果逐字节复算通过。新增[合成会话轨迹、协议账本和结果清单](../experiments/pra_mcp_stdio_v0_1/results/registered-16/summary.json)，固定运行源码与既有矩阵、论文继续保留原版本。

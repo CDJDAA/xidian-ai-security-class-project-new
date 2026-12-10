@@ -10,6 +10,7 @@
 
 | 你要做什么 | 入口 |
 | --- | --- |
+| 运行真实MCP stdio闭环并检查P／R／A脚本边界 | [官方SDK实测与复算](experiments/pra_mcp_stdio_v0_1/README.md) · [16会话报告](experiments/pra_mcp_stdio_v0_1/REPORT.md) |
 | 阅读PRA属性、模块职能与攻防共同优化设计 | [PRA框架优化手册v0.2](experiments/pra_mcp_design_v0_2/HANDBOOK.md) · [公开配置与离线核对](experiments/pra_mcp_design_v0_2/README.md) |
 | 查看长期论文目标与每日工作流程 | [多智能体安全论文持续工作流](docs/PAPER_WORKFLOW_DAILY.md) |
 | 阅读正式矩阵、机制与接口实测的整合修订稿 | [2026-12-08 修订论文与数据检查](manuscripts/2026-12-08-source-bound-handoffs/README.md) |
