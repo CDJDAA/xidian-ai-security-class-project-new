@@ -65,8 +65,8 @@
     },
     {
       "path": "HANDBOOK.md",
-      "bytes": 20492,
-      "sha256": "48c7d0929ed101d349b7b5e847bb746b0e5200ff458dee9e0382c94af8ae8ed6"
+      "bytes": 22281,
+      "sha256": "f1d60e71e8b84566dd5d81f2293c0e92231a9e7b8eaa1dba03ef93b7e492db94"
     },
     {
       "path": "PROTOCOL.md",
@@ -118,5 +118,6 @@
       "bytes": 10326,
       "sha256": "122147240bf514dae25be5beeb4f42432c012973291ec6d2dd5e89f002be9ad3"
     }
-  ]
+  ],
+  "updated_on": "2026-12-11"
 }

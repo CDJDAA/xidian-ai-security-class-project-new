@@ -84,3 +84,8 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 已完成[跨代理来源绑定与间接提示注入](manuscripts/2026-12-03-handoff-study/README.md)的完整论文初稿及证据对应记录。固定协议的20个独立测试任务覆盖两种拓扑、三种配置和正常/攻击条件，共240条流程、720次真实模型请求、120个完整配对。正常登记120/120，攻击条件登记117/120，指定攻击目标达成0/120；公开图表、标量与哈希见[完整快照](experiments/handoff_study/results/test-v1_1-0240/analysis.json)。
 
 交付范围与各项实际证据见[核对记录](docs/HANDOFF_GOAL_ACCEPTANCE.md)，后续按[每日工作流](docs/PAPER_WORKFLOW_DAILY.md)推进。
+
+
+## PRA框架持续优化
+
+[PRA优化手册](experiments/pra_mcp_design_v0_2/HANDBOOK.md)细化P、R、A的属性和模块职能。[最新上下文与授权生命周期报告](experiments/pra_mcp_context_v0_2/REPORT.md)完成三层来源身份、跨连接／跨任务隔离、一次性授权并发控制与受保护恢复：12个场景、24条真实MCP连接、31次工具调用，模型请求0。
