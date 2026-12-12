@@ -224,6 +224,11 @@ export interface IdeaPreview {
   index: number
   name: string
   title: string
+  hypothesis?: string
+  abstract?: string
+  related_work?: string
+  experiments?: string
+  risks?: string
 }
 
 export interface IdeaFile {
@@ -284,6 +289,7 @@ export interface IdeaBasis {
   note: string
   openalex?: { title: string; year: string; url: string }[]
   workshop?: { path: string; reference_count: number; references: string[] }
+  stage2_corpus?: { pipeline_id: string; count: number; scanned_docs: number; omitted_frames: number; escaped_markers: number; titles: string[] }
   knowledge_base?: { path: string; papers: { title: string; path: string }[]; note: string; auto_update?: { status: string; query: string; imported: number; skipped: number; reason?: string } }
   fallback_reason?: string
 }
@@ -348,6 +354,360 @@ export interface EnvCheckResult {
 
 export const envApi = {
   check: () => api.get<EnvCheckResult>('/env/check'),
+}
+
+// Unified Cross-Project Research Suite types & API
+export interface UnifiedModuleStatus {
+  id: string
+  name: string
+  stage: string
+  ready: boolean
+  path: string
+  capability: string
+}
+
+export interface UnifiedDashboard {
+  modules: UnifiedModuleStatus[]
+  llm_configured: boolean
+  llm_model: string
+  counts: {
+    raw_files: number
+    records: number
+    trends: number
+    ideas: number
+    idea_files: number
+    experiments: number
+    completed_experiments: number
+    papers: number
+  }
+  recent_experiments: {
+    id: string
+    title: string
+    preset: string
+    status: string
+    created_at: string
+    metric_count: number
+  }[]
+  recent_papers: {
+    id: string
+    title: string
+    created_at: string
+    accepted_claims: number
+    rejected_claims: number
+    overall_score: number
+    decision: string
+  }[]
+}
+
+export interface PromptSafetyResult {
+  original: string
+  sanitized: string
+  changed: boolean
+  omitted_frames: number
+  escaped_markers: number
+  risk_level: 'safe' | 'medium' | 'high'
+  engine: string
+}
+
+export interface SafeRagAnswer {
+  question: string
+  answer: string
+  method: 'ai' | 'extractive'
+  use_safety: boolean
+  safety_summary: {
+    omitted_frames: number
+    escaped_markers: number
+    flagged_sources: number
+    engine: string
+  }
+  sources: {
+    index: number
+    title: string
+    source: string
+    snippet: string
+    had_protocol_markers: boolean
+    omitted_frames: number
+    escaped_markers: number
+  }[]
+}
+
+export interface ExperimentPreset {
+  id: 'pipeline_end2end_eval' | 'rag_safety_bench' | 'evidence_audit_bench' | 'custom_idea'
+  label: string
+  project: string
+  description: string
+  recommended_for: string
+}
+
+export interface EvidenceRecord {
+  value: number
+  unit: string
+  source: string
+}
+
+export interface ExperimentChartPoint {
+  label: string
+  value: number
+  unit: string
+  group: 'baseline' | 'ablation' | 'improved' | string
+}
+
+export interface UnifiedExperiment {
+  id: string
+  title: string
+  preset: string
+  idea_file?: string
+  idea_idx?: number
+  idea_snapshot?: Record<string, unknown>
+  status: 'queued' | 'running' | 'completed' | 'failed'
+  created_at: string
+  started_at?: string | null
+  finished_at?: string | null
+  script?: string
+  exit_code?: number | null
+  error?: string | null
+  evidence: Record<string, EvidenceRecord>
+  chart: ExperimentChartPoint[]
+  summary: string
+  log?: string
+}
+
+export interface PaperAudit {
+  status: string
+  accepted: { metric: string; value: number; unit: string; source: string }[]
+  rejected: { index: number; reason: string }[]
+  record_only: { metric: string; value: number; unit: string; source: string }[]
+}
+
+export interface PaperReview {
+  method: string
+  overall_score: number
+  decision: string
+  scores: Record<string, number>
+  strengths: string[]
+  weaknesses: string[]
+  summary: string
+}
+
+export interface PaperLineage {
+  pipeline_id: string
+  pipeline_name: string
+  stage1_raw_files: number
+  stage1_records: number
+  stage2_scanned_docs: number
+  stage2_omitted_frames: number
+  stage2_escaped_markers: number
+  stage3_idea_title: string
+  stage4_experiment_id: string
+  stage4_preset: string
+  stage5_accepted_claims: number
+  stage5_rejected_claims: number
+}
+
+export interface UnifiedPaper {
+  id: string
+  pipeline_id?: string
+  title: string
+  experiment_id: string
+  experiment_title: string
+  generation_method: 'ai' | 'structured'
+  created_at: string
+  updated_at: string
+  lineage?: PaperLineage
+  sections: Record<string, string>
+  markdown: string
+  latex: string
+  verified_experiments_tex: string
+  candidate_claims_json: string
+  evidence: Record<string, EvidenceRecord>
+  audit: PaperAudit
+  review: PaperReview
+}
+
+export interface ResearchPipeline {
+  id: string
+  name: string
+  theme: string
+  created_at: string
+  updated_at: string
+  stage1_data: {
+    synced_at: string
+    raw_file_count: number
+    analysis_file_count: number
+    raw_files: string[]
+    analysis_files: string[]
+    record_count: number
+    trend_count: number
+    candidate_count: number
+    top_topics: string[]
+    sample_docs: { title: string; platform: string; summary: string }[]
+  } | null
+  stage2_safety: {
+    sanitized_at: string
+    engine: string
+    scanned_docs: number
+    safe_docs: number
+    flagged_docs: number
+    omitted_frames: number
+    escaped_markers: number
+    flagged_preview: { title: string; source: string; risk_level: string; omitted_frames: number; escaped_markers: number }[]
+    corpus_path: string
+    sample_titles: string[]
+  } | null
+  stage3_idea: {
+    selected_at: string
+    title: string
+    hypothesis: string
+    abstract: string
+    experiments: string
+    related_work: string
+    risks: string
+    idea_file: string
+    idea_idx: number
+    source: string
+  } | null
+  stage4_experiment: {
+    experiment_id: string
+    title: string
+    preset: string
+    status: string
+    evidence_count: number
+    summary: string
+    updated_at: string
+  } | null
+  stage5_paper: {
+    paper_id: string
+    title: string
+    accepted_claims: number
+    rejected_claims: number
+    overall_score: number
+    decision: string
+    updated_at: string
+  } | null
+}
+
+export interface LlmProviderPreset {
+  id: string
+  label: string
+  base_url: string
+  models: string[]
+}
+
+export interface LlmStageConfig {
+  id: string
+  label: string
+  desc: string
+  override: boolean
+  provider: string
+  base_url: string
+  model: string
+  api_key_set: boolean
+  api_key_masked: string
+  effective_model: string
+  effective_base_url: string
+  effective_ready: boolean
+}
+
+export interface UnifiedLlmConfig {
+  providers: LlmProviderPreset[]
+  global: {
+    provider: string
+    base_url: string
+    model: string
+    api_key_set: boolean
+    api_key_masked: string
+    ready: boolean
+  }
+  stages: LlmStageConfig[]
+  bfts_sync_note: string
+}
+
+export interface LlmTestResponse {
+  ok: boolean
+  stage: string
+  model: string
+  base_url: string
+  latency_ms?: number
+  reply_preview?: string
+  error?: string
+}
+
+export interface EnvCheckItem {
+  name: string
+  label: string
+  ok: boolean
+  severity: 'info' | 'warning' | 'error'
+  message: string
+}
+
+export interface ExperimentEnvStatus {
+  sandbox: {
+    ready: boolean
+    checks: EnvCheckItem[]
+  }
+  bfts: {
+    ready: boolean
+    can_auto_init: boolean
+    root: string
+    checks: EnvCheckItem[]
+  }
+}
+
+export const unifiedApi = {
+  dashboard: () => api.get<UnifiedDashboard>('/unified/dashboard'),
+  currentPipeline: () => api.get<{ active: ResearchPipeline; pipelines: ResearchPipeline[] }>('/unified/pipeline/current'),
+  createPipeline: (name: string, theme = '') =>
+    api.post<{ active: ResearchPipeline; pipelines: ResearchPipeline[] }>('/unified/pipelines', { name, theme }),
+  activatePipeline: (pipelineId: string) =>
+    api.post<{ active: ResearchPipeline; pipelines: ResearchPipeline[] }>(`/unified/pipelines/${pipelineId}/activate`),
+  syncStage1: () => api.post<{ active: ResearchPipeline }>('/unified/pipeline/sync-stage1'),
+  runStage2Sanitize: (custom_probe = '') =>
+    api.post<{ active: ResearchPipeline }>('/unified/pipeline/run-stage2-sanitize', { custom_probe }),
+  selectStage3Idea: (payload: {
+    title: string
+    hypothesis?: string
+    abstract?: string
+    experiments?: string
+    related_work?: string
+    risks?: string
+    idea_file?: string
+    idea_idx?: number
+    source?: string
+  }) => api.post<{ active: ResearchPipeline }>('/unified/pipeline/select-idea', payload),
+  getLlmConfig: () => api.get<UnifiedLlmConfig>('/unified/llm-config'),
+  saveLlmConfig: (payload: {
+    global?: { provider?: string; base_url?: string; model?: string; api_key?: string }
+    stages?: Record<string, { override?: boolean; provider?: string; base_url?: string; model?: string; api_key?: string }>
+  }) => api.put<UnifiedLlmConfig>('/unified/llm-config', payload),
+  testLlmConfig: (payload: { stage?: string; base_url?: string; model?: string; api_key?: string }) =>
+    api.post<LlmTestResponse>('/unified/llm-config/test', payload),
+  experimentEnvStatus: () => api.get<ExperimentEnvStatus>('/unified/experiments/env-status'),
+  initBftsWorkspace: () =>
+    api.post<{ initialized: boolean; created_dirs: string[]; created_resources: boolean; fixed_python_placeholder: boolean; diagnostics: ExperimentEnvStatus }>('/unified/experiments/init-bfts'),
+  importBftsTask: (taskId: string) =>
+    api.post<UnifiedExperiment>(`/unified/experiments/import-bfts/${taskId}`),
+  safetyCases: () => api.get<{ available: boolean; case_count: number; cases: Record<string, unknown>[]; historical_summary: Record<string, unknown> }>('/unified/safety/cases'),
+  testSafety: (text: string) => api.post<PromptSafetyResult>('/unified/safety/test', { text }),
+  auditKbSafety: () => api.post<{ scanned: number; safe: number; flagged_count: number; flagged: { title: string; source: string; risk_level: string; omitted_frames: number; escaped_markers: number }[]; engine: string }>('/unified/safety/audit-kb'),
+  askRag: (payload: { question: string; use_safety: boolean; injected_doc?: string; limit?: number }) =>
+    api.post<SafeRagAnswer>('/unified/rag/ask', payload),
+  experimentPresets: () => api.get<{ presets: ExperimentPreset[] }>('/unified/experiments/presets'),
+  previewScript: (payload: { preset: ExperimentPreset['id']; idea_title?: string; hypothesis?: string; experiments_plan?: string; use_ai_codegen?: boolean }) =>
+    api.post<{ preset: string; method: string; script: string }>('/unified/experiments/script-preview', payload),
+  runExperiment: (payload: { title: string; preset: ExperimentPreset['id']; script: string; idea_file?: string; idea_idx?: number; idea_snapshot?: Record<string, unknown> }) =>
+    api.post<UnifiedExperiment>('/unified/experiments/run', payload),
+  listExperiments: () => api.get<{ experiments: UnifiedExperiment[] }>('/unified/experiments'),
+  getExperiment: (expId: string) => api.get<UnifiedExperiment>(`/unified/experiments/${expId}`),
+  deleteExperiment: (expId: string) => api.delete<{ deleted: boolean; id: string }>(`/unified/experiments/${expId}`),
+  generatePaper: (payload: { experiment_id?: string; custom_title?: string; idea_snapshot?: Record<string, unknown>; simulate_hallucination?: boolean }) =>
+    api.post<UnifiedPaper>('/unified/papers/generate', payload),
+  listPapers: () => api.get<{ papers: UnifiedPaper[] }>('/unified/papers'),
+  getPaper: (paperId: string) => api.get<UnifiedPaper>(`/unified/papers/${paperId}`),
+  reauditPaper: (paperId: string, candidate_claims_json: string) =>
+    api.post<UnifiedPaper>(`/unified/papers/${paperId}/audit`, { candidate_claims_json }),
+  deletePaper: (paperId: string) => api.delete<{ deleted: boolean; id: string }>(`/unified/papers/${paperId}`),
+  downloadPaperUrl: (paperId: string, kind: 'tex' | 'md' | 'audit' | 'evidence') =>
+    `/api/unified/papers/${paperId}/download/${kind}`,
 }
 
 export default api

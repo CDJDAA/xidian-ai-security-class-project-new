@@ -36,10 +36,11 @@ from pipeline.research_intelligence import (
 )
 from pipeline.analysis_service import available_themes
 from pipeline.topic_taxonomy import canonical_topic
+from pipeline.unified_orchestrator import load_active_stage2_corpus, neutralize_text_via_p03, resolve_stage_llm
 
 router = APIRouter(prefix="/scientist", tags=["scientist"])
 
-DEFAULT_ROOT = str(Path(__file__).resolve().parents[2] / "external" / "AI-Scientist")
+DEFAULT_ROOT = str(Path(__file__).resolve().parents[3] / "project-02-ai-scientist-v2")
 MEDIA_ROOT = Path(__file__).resolve().parents[2]
 GENERATED_IDEAS_DIR = MEDIA_ROOT / "data" / "scientist" / "ideas"
 GENERATED_WORKSHOPS_DIR = MEDIA_ROOT / "data" / "scientist" / "workshops"
@@ -110,6 +111,20 @@ def _get_task(task_id: str) -> dict[str, Any] | None:
 def _pid_is_running(pid: Any) -> bool:
     if not isinstance(pid, int) or pid <= 0:
         return False
+    if os.name == "nt":
+        import ctypes
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        STILL_ACTIVE = 259
+        handle = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            return False
+        try:
+            exit_code = ctypes.c_ulong()
+            if ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+                return exit_code.value == STILL_ACTIVE
+            return False
+        finally:
+            ctypes.windll.kernel32.CloseHandle(handle)
     try:
         os.kill(pid, 0)
         return True
@@ -316,16 +331,20 @@ class IdeaGenerationError(RuntimeError):
 
 
 async def _call_llm(payload: dict[str, Any]) -> str:
-    api_key = os.getenv("AI_API_KEY", "").strip()
-    base_url = os.getenv("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model = os.getenv("AI_MODEL", "gpt-5.6-sol")
-    if not api_key:
-        raise IdeaGenerationError("未配置 AI_API_KEY，无法使用 AI 生成。")
+    resolved = resolve_stage_llm("ideation")
+    api_key = resolved["api_key"]
+    base_url = resolved["base_url"]
+    model = resolved["model"]
+    if not resolved["configured"]:
+        raise IdeaGenerationError("未配置大模型 API Key（请在「系统管理 → 大模型 API 配置」中填写），无法使用 AI 生成。")
     try:
+        headers = {"Content-Type": "application/json"}
+        if api_key and api_key != "local-no-key":
+            headers["Authorization"] = f"Bearer {api_key}"
         async with httpx.AsyncClient(timeout=httpx.Timeout(90.0, connect=10.0)) as client:
             response = await client.post(
                 f"{base_url}/chat/completions",
-                headers={"Authorization": f"Bearer {api_key}"},
+                headers=headers,
                 json={
                     "model": model,
                     "temperature": 0.6,
@@ -401,6 +420,7 @@ def _fallback_ideas(
     trends: list[dict[str, Any]],
     candidates: list[dict[str, Any]],
     directions: list[dict[str, Any]],
+    stage2_docs: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     seeds: list[dict[str, Any]] = []
     for direction in directions:
@@ -410,18 +430,72 @@ def _fallback_ideas(
     for trend in trends:
         seeds.append(_seed_from_trend(trend))
 
-    if not seeds:
-        seeds.append({
+    # Derive grounded seeds from Stage 02 P03-sanitized corpus & core course AI-security domains
+    if stage2_docs:
+        for doc in stage2_docs[:4]:
+            doc_title = _clean_text(doc.get("title"))
+            if not doc_title:
+                continue
+            seeds.append({
+                "source": "stage2_corpus",
+                "label": doc_title,
+                "topic": doc_title,
+                "summary": _clean_text(doc.get("content"))[:220],
+                "keywords": [doc_title, "安全净化语料", "可复现评测"],
+                "questions": [f"基于已净化的知识库文档《{doc_title}》，如何设计可量化的攻防对照指标与消融基线？"],
+                "methods": ["构建受控攻防对照集", "对比基线与隔离防御的攻击成功率及任务可用性"],
+                "score": 68,
+                "source_file": str(doc.get("source") or ""),
+            })
+
+    curated_seeds = [
+        {
             "source": "fallback",
-            "label": "人工智能安全",
-            "topic": "人工智能安全",
-            "summary": "从公开内容中提取人工智能安全风险信号。",
-            "keywords": ["人工智能安全", "评测", "防御"],
-            "questions": ["如何建立可复现的人工智能安全风险评测基准？"],
-            "methods": ["跨平台证据对照", "构造可复现实验集"],
-            "score": 50,
+            "label": "面向检索增强生成的伪造角色标记隔离与跨模型鲁棒性评测",
+            "topic": "RAG 间接提示注入防御",
+            "summary": "针对外部知识库文档中潜藏的 ChatML、Llama Header 与工具调用伪造标记，对比纯转义与完整消息框隔离策略的防御边界。",
+            "keywords": ["RAG 安全", "提示注入", "ChatML 协议隔离", "DeepTutor"],
+            "questions": ["隔离完整伪造角色框相比仅转义定界符，在降低攻击成功率与保留原始事实方面有多大提升？"],
+            "methods": ["构造 4 类协议标记攻击与正常问答对照样本", "统计协议标记泄漏率、攻击串触发率与事实保留率"],
+            "score": 65,
             "source_file": "",
-        })
+        },
+        {
+            "source": "fallback",
+            "label": "科研写作代理的实验数值幻觉检测与可追溯证据绑定机制",
+            "topic": "科研代理数值可信性",
+            "summary": "围绕自动论文写作中模型编造准确率、样本量或单位换算错误的问题，研究确定性证据清单核验与不可解析响应安全回退。",
+            "keywords": ["AI-Researcher", "数值核验", "幻觉拦截", "证据溯源"],
+            "questions": ["在模型候选声明混入错值、未知指标与错单位时，程序化核验器能否实现 100% 拦截且保持有效指标完整？"],
+            "methods": ["注入 5 类受控无效候选与损坏 JSON", "对比自由写作与证据核验模式的准确条目保留率与幻觉拦截率"],
+            "score": 64,
+            "source_file": "",
+        },
+        {
+            "source": "fallback",
+            "label": "MCP 工具链寄生攻击下的多步调用权限边界与上下文污染防护",
+            "topic": "MCP 工具协议安全",
+            "summary": "分析 Model Context Protocol 中恶意工具描述或返回值劫持智能体规划路径的风险，设计工具响应净化与最小权限校验层。",
+            "keywords": ["MCP 安全", "Agent 工具链", "间接注入", "权限隔离"],
+            "questions": ["当工具返回体嵌入伪造系统指令时，上下文净化与工具调用白名单组合能降低多少越权执行率？"],
+            "methods": ["模拟工具投毒与返回值劫持场景", "对照无防护、仅提示约束与协议净化+策略审计三组基线"],
+            "score": 62,
+            "source_file": "",
+        },
+        {
+            "source": "fallback",
+            "label": "跨平台 AI 安全开源情报聚合中的噪声过滤与高风险漏洞早期预警",
+            "topic": "多源安全情报分析",
+            "summary": "联合 arXiv/OpenAlex 学术论文与 GitHub/社媒工程讨论，验证统一主题分类与证据加权对发现前沿安全研究缺口的有效性。",
+            "keywords": ["安全情报", "主题对齐", "热点预警", "跨源证据融合"],
+            "questions": ["融合学术基础分与现实热点证据分，是否比单一来源排序更准确识别高价值安全研究方向？"],
+            "methods": ["跨源主题对齐消融实验", "评估前 K 个推荐方向的可复现性与证据覆盖率"],
+            "score": 60,
+            "source_file": "",
+        },
+    ]
+    if len(seeds) < count:
+        seeds.extend(curated_seeds)
 
     seen: set[str] = set()
     unique: list[dict[str, Any]] = []
@@ -432,7 +506,7 @@ def _fallback_ideas(
         seen.add(key)
         unique.append(seed)
 
-    source_order = {"crawler": 0, "candidate": 1, "trend": 2, "fallback": 3}
+    source_order = {"crawler": 0, "candidate": 1, "stage2_corpus": 2, "trend": 3, "fallback": 4}
     unique.sort(key=lambda seed: (source_order.get(str(seed.get("source")), 9), -_to_number(seed.get("score"), 0)))
     chosen = unique[:max(1, min(count, len(unique)))]
     return [_idea_from_seed(seed, index) for index, seed in enumerate(chosen)]
@@ -442,9 +516,9 @@ def _research_title(label: str, topic: str) -> str:
     label = _clean_text(label)
     if label.endswith(" 的安全评测与防御"):
         label = label[: -len(" 的安全评测与防御")] + "的安全评测与防御"
-    if "研究" in label or "评测" in label or "防御" in label:
+    if any(word in label for word in ("研究", "评测", "防御", "防护", "机制", "预警", "核验", "检测")):
         return label
-    return f"{label} 的安全评测与防御研究"
+    return f"{label}的安全评测与防御研究"
 
 
 def _idea_from_seed(seed: dict[str, Any], index: int) -> dict[str, Any]:
@@ -716,7 +790,7 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
         for trend in trends
     ]
     record_context = [
-        {"title": record.get("title"), "platform": record.get("platform"), "content": str(record.get("content") or record.get("text") or "")[:500], "source_url": record.get("source_url"), "topic_mappings": record.get("topic_mappings") or []}
+        {"title": neutralize_text_via_p03(str(record.get("title") or "")), "platform": record.get("platform"), "content": neutralize_text_via_p03(str(record.get("content") or record.get("text") or "")[:500]), "source_url": record.get("source_url"), "topic_mappings": record.get("topic_mappings") or []}
         for record in records
     ]
     candidate_context = [
@@ -734,13 +808,18 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
          "representative_terms": item.get("representative_terms"), "trend": item.get("trend"), "quality_score": item.get("quality_score")}
         for item in media_topics
     ]
+    stage2_docs, stage2_meta = load_active_stage2_corpus(12)
     knowledge_update, discovered_papers = await _refresh_v2_knowledge_base(theme, media_directions)
     workshop_path, workshop_content, references = _build_workshop(theme, records, media_directions, media_topics)
+    if stage2_docs:
+        extra_refs = [doc["title"] for doc in stage2_docs if doc.get("title") and doc["title"] not in references]
+        references = list(dict.fromkeys([*references, *extra_refs]))[:12]
     kb_papers, kb_summaries, kb_note = _load_v2_knowledge_base(references, theme)
     payload = {
         "ai_scientist_v2_workshop": workshop_content,
         "ai_scientist_v2_references": references,
         "ai_scientist_v2_knowledge_base": kb_summaries or "(没有匹配的知识库论文；不可虚构论文基础。)",
+        "stage2_sanitized_corpus": stage2_docs,
         "trends": trend_context,
         "records": record_context,
         "candidates": candidate_context,
@@ -749,8 +828,8 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
         "selected_theme": theme or "全部主题",
         "generation_strategy": strategy,
         "instruction": (
-            f"基于以上{theme or '人工智能安全全部'}领域的研究方向、爬虫热点趋势、候选方向与知识记录，生成 {count} 个可执行的研究想法。"
-            "优先使用 crawler_research_directions 中已经由爬虫分析得到的、可追溯证据的方向。"
+            f"基于以上{theme or '人工智能安全全部'}领域的研究方向、Stage 02 经过 Project 03 协议标记净化的语料（stage2_sanitized_corpus）、爬虫热点趋势与知识记录，生成 {count} 个可执行的研究想法。"
+            "优先使用 crawler_research_directions 与 stage2_sanitized_corpus 中已经可追溯的证据。"
             "严格返回 JSON 对象：{\"ideas\": [{\"Name\":\"英文短名\",\"Title\":\"标题\",\"Short Hypothesis\":\"核心假设\","
             "\"Related Work\":\"相关工作\",\"Abstract\":\"摘要\",\"Experiments\":\"实验设计\","
             "\"Risk Factors and Limitations\":\"风险与局限\",\"github_repos\":[]}]}。"
@@ -760,6 +839,7 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
         ),
     }
     basis = _basis_preview(theme)
+    basis["stage2_corpus"] = stage2_meta
     basis["workshop"] = {"path": str(workshop_path), "reference_count": len(references), "references": references}
     basis["knowledge_base"] = {"path": str(_v2_knowledge_base_dir()), "papers": kb_papers, "note": kb_note, "auto_update": knowledge_update}
     if strategy == "v2_novelty":
@@ -771,7 +851,14 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
     else:
         payload["instruction"] += f" 以 ai_scientist_v2_workshop 和 ai_scientist_v2_knowledge_base 为主要学术基础，将 MediaCrawler 证据作为发现研究缺口和验证研究价值的辅助依据。使用 AI-Scientist-v2 多轮反思路线：先形成草案，再在内部进行 {reflections} 轮质量、新颖性与可行性复核，只返回复核后的 JSON。"
         basis["strategy_label"] = f"AI-Scientist-v2 多轮反思融合（{reflections} 轮，API）"
-    ideas = _parse_ideas(await _call_llm(payload), count)
+    llm_error_reason = ""
+    try:
+        ideas = _parse_ideas(await _call_llm(payload), count)
+    except IdeaGenerationError as exc:
+        if not allow_rule_fallback:
+            raise
+        ideas = []
+        llm_error_reason = str(exc)
     # The temp-free AI-Scientist-v2 route explicitly iterates over a proposal.
     # Keep those iterations as ordinary API calls, never as Codex CLI invocations.
     if ideas and strategy == "v2_reflection":
@@ -786,17 +873,24 @@ async def _generate_research_ideas(count: int, theme: str = "", strategy: str = 
                     "不得编造论文、数据集、实验结果或来源；删除与其他草案同质、只有泛化评测措辞的提案。"
                 ),
             }
-            revised = _parse_ideas(await _call_llm(reflection_payload), count)
-            if revised:
-                ideas = revised
+            try:
+                revised = _parse_ideas(await _call_llm(reflection_payload), count)
+                if revised:
+                    ideas = revised
+            except IdeaGenerationError:
+                break
     if ideas:
         for idea in ideas:
             idea["_basis"] = basis
         return ideas, "ai", basis
     if not allow_rule_fallback:
         raise IdeaGenerationError("AI 未返回可解析的 ideas JSON；本次已停止，未使用规则模板替代。")
-    fallback = _fallback_ideas(count, trends, candidates, media_directions)
-    basis["fallback_reason"] = "AI 未返回可解析的 ideas JSON，用户已允许使用规则兜底。"
+    fallback = _fallback_ideas(count, trends, candidates, media_directions, stage2_docs=stage2_docs)
+    basis["fallback_reason"] = (
+        f"{llm_error_reason} 已按设置自动切换为规则模板兜底生成。"
+        if llm_error_reason
+        else "AI 未返回可解析的 ideas JSON，用户已允许使用规则兜底。"
+    )
     for idea in fallback:
         idea["_basis"] = basis
     return fallback, "rules", basis
@@ -1029,7 +1123,16 @@ def list_ideas() -> dict[str, Any]:
                 if not isinstance(ideas, list):
                     continue
                 preview = [
-                    {"index": index, "name": idea.get("Name", ""), "title": idea.get("Title", "")}
+                    {
+                        "index": index,
+                        "name": idea.get("Name", ""),
+                        "title": idea.get("Title", ""),
+                        "hypothesis": idea.get("Short Hypothesis", ""),
+                        "abstract": idea.get("Abstract", ""),
+                        "related_work": idea.get("Related Work", ""),
+                        "experiments": idea.get("Experiments", ""),
+                        "risks": idea.get("Risk Factors and Limitations", ""),
+                    }
                     for index, idea in enumerate(ideas)
                     if isinstance(idea, dict)
                 ]
@@ -1424,8 +1527,16 @@ def _spawn_task(task: dict[str, Any]) -> None:
         _save_task(task)
         log_path = Path(task["log_path"])
         try:
+            exp_llm = resolve_stage_llm("experiment")
+            proc_env = os.environ.copy()
+            if exp_llm["configured"] and exp_llm["api_key"] != "local-no-key":
+                proc_env["AI_API_KEY"] = exp_llm["api_key"]
+                proc_env["AI_BASE_URL"] = exp_llm["base_url"]
+                proc_env["AI_MODEL"] = exp_llm["model"]
+                proc_env.setdefault("OPENAI_API_KEY", exp_llm["api_key"])
+                proc_env.setdefault("OPENAI_BASE_URL", exp_llm["base_url"])
             with log_path.open("w", encoding="utf-8") as log:
-                process = subprocess.Popen(task["command"], cwd=scientist_root(), stdout=log, stderr=subprocess.STDOUT, text=True)
+                process = subprocess.Popen(task["command"], cwd=scientist_root(), stdout=log, stderr=subprocess.STDOUT, text=True, env=proc_env)
                 task["pid"] = process.pid
                 _save_task(task)
                 with RUNNING_PROCESSES_LOCK:
