@@ -1,0 +1,58 @@
+{
+  "purpose": "Offline dataset and model assets; Python/CUDA packages are installed separately.",
+  "model_repository": "https://github.com/chenyaofo/pytorch-cifar-models",
+  "model_commit": "786c16252c0fc58ee9adac063f8337cc4a7a497a",
+  "preprocessing_repository": "https://github.com/chenyaofo/image-classification-codebase",
+  "preprocessing_commit": "610e6523ab462351700aaf629e6c739a9a30e903",
+  "dataset_official_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "dataset_mirror_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/cifar-10-python.tar.gz",
+  "dataset_md5": "c58f30108f718f92721af3b95e74349a",
+  "files": [
+    {
+      "path": "data/cifar-10-python.tar.gz",
+      "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "size": 170498071
+    },
+    {
+      "path": "cache/v1/cifar10.conf",
+      "sha256": "31fe87685702e3939c9df52975925e50bae013fad196d2fd523347c41e220686",
+      "size": 1092
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/LICENSE",
+      "sha256": "0eab51837bca1227951f45df5d2c4e07c5fc9926862d758ab3fe629ff31b04bc",
+      "size": 1509
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/resnet.py",
+      "sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246",
+      "size": 7549
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/mobilenetv2.py",
+      "sha256": "8d78f491e55286754c0faad9f70fac8e329f7073c930d7aa68962cb2aae69938",
+      "size": 11932
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/vgg.py",
+      "sha256": "5562540e312da9184ff2e4ebc290dc68a9aec1e2a3f5b1e395b9cab4d7e8c3e5",
+      "size": 6875
+    },
+    {
+      "path": "cache/v1/weights/cifar10_resnet20-4118986f.pt",
+      "sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+      "size": 1139055
+    },
+    {
+      "path": "cache/v1/weights/cifar10_mobilenetv2_x1_0-fe6a5b48.pt",
+      "sha256": "fe6a5b4808c9b1b7a440c02fa19a10dc3d8ea5c63e38381b2f60b1937958735e",
+      "size": 9193273
+    },
+    {
+      "path": "cache/v1/weights/cifar10_vgg11_bn-eaeebf42.pt",
+      "sha256": "eaeebf42370c92fdfbb5dbe8eba7c27d4eb7366a1dca0b5be435364ccdf54378",
+      "size": 39068509
+    }
+  ],
+  "total_bytes": 219927865
+}
