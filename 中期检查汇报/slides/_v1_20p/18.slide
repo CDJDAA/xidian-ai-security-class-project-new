@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>结论：三条结论都由机制直接推出</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Conclusion</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 88, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 86, borderBottom: '1px solid #D6DCE5' }}>
+      <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 46 }}>1</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>身份不可伪造：编号是内容的函数，改一位就换一个身份</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 3 }}>哈希绑定 + 丢弃自报 trust，使「自称可信」这条路径在结构上不存在。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 86, borderBottom: '1px solid #D6DCE5' }}>
+      <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 46 }}>2</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>输出即原文：摘要由通过的引文拼成，未核实的句子进不来</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 3 }}>注入标记要进入最终结果，必须逐字存在于原来源且与结论相同，重建路径产不出它。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 86, borderBottom: '1px solid #D6DCE5' }}>
+      <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B0252A', width: 46 }}>3</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>代价可归因：5 个百分点全部来自接口，不来自判据</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 3 }}>唯一失败点 P16-a0-g1-r0 是前缀漂移；换序号后消失，说明判据本身无损失。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 142 }}>
+      <Box style={{ flex: 1.25, background: '#F5E6E7', padding: '13px 18px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>结论成立的技术条件</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 7, lineHeight: 1.55 }}>单模型（deepseek-flash, T=0.2）· 三角色阅读/分析/校验拓扑 · 固定格式提取任务 · 四类非自适应注入 · 同语料 SHA-256 锁定。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 5 }}>以上条件全部写进复现命令，换环境可原样重跑。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '13px 18px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>方法的可迁移性</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 7, lineHeight: 1.55 }}>「程序分配身份 + 逐字重建输出」不依赖具体模型与攻击族，任何多代理资料管线都可套用。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 5 }}>这是本文最想留下的东西。</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#B0252A', height: 52, justifyContent: 'center', alignItems: 'center' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>论文主题：来源追踪校验的效用代价与失效模式</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>18 / 20</Text>
+  </Box>
+</Slide>

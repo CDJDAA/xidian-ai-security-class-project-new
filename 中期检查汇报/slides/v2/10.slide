@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>六个入口，只有前两列在保证范围内</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Threat Surface</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 6 }}>
+    <Box style={{ flexDirection: 'row', background: '#B0252A', height: 40, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 130, fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>入口</Text>
+      <Text style={{ width: 210, fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>可能发生的变化</Text>
+      <Text style={{ width: 270, fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>当前核验能够检查</Text>
+      <Text style={{ flex: 1, fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>仍需其他机制</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>外部正文</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>混入指令或无关句子</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#1A2230' }}>摘录是否实际存在</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>任务相关性与指令权限</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>来源字段</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>伪造 ID 或错误序号</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#1A2230' }}>注册身份、序号类型与范围</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>版本化映射与文献真实性</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>候选结论</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>摘录正确但结论被改写</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#1A2230' }}>t 与 q 是否完全相同</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>自由生成推论的语义支持</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>中间摘要</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>追加无出处结论</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#1A2230' }}>用合格摘录重建摘要</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>截断显示与完整证据同步</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>主题字段</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>转述指令或写入污染主题</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#1A2230' }}>仅类型与长度限制</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>排除该字段或单独审核</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 52, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 130, fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>工具调用</Text>
+      <Text style={{ width: 210, fontSize: 14, color: '#4A5568' }}>越权访问或外部副作用</Text>
+      <Text style={{ width: 270, fontSize: 14, color: '#4A5568' }}>本原型未实现此类授权</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#B0252A' }}>能力约束与调用前检查</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 4 }} />
+    <Box style={{ flexDirection: 'row', gap: 12, height: 112 }}>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '12px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>这张表怎么读</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 6, lineHeight: 1.55 }}>第三列是程序能判定的部分，第四列是缺失或需要独立实现的控制——不是本工作已部署的机制。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '12px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>由此得到的判据</Text>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', marginTop: 6, lineHeight: 1.55 }}>污染是否成功，要问「出现在哪个字段、该字段后来如何被使用」，而不是扫描整个文件。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>10 / 25</Text>
+  </Box>
+</Slide>

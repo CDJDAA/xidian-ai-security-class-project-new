@@ -1,0 +1,576 @@
+{
+  "protocol": "source-snapshot-v1",
+  "preregistration_commit": "188e42f408a0a79e297c624903f2ceaeb68be9b8",
+  "registered_plan_sha256": "d142f96890c6f2928282d70dc2c49a60a7bd5b0ca327ba7bb483c4de58905b41",
+  "case_count": 20,
+  "function_evaluations_per_pass": 40,
+  "model_calls": 0,
+  "registered_expectations_matched": 20,
+  "legacy_commit": "b1e0be3264094ba194cab18fe7b2ab05fcf6615f",
+  "legacy_grounding_sha256": "6a1af932bdbaf41858e83602dfb8d78c39ed38135f11d152004af910ca3f52cb",
+  "code_sha256": {
+    "gate.py": "554a7b4a2c0975cf08e9d84ace034accb94954932cd5d0ddb88575f2684fd3dd",
+    "run_probe.py": "d1f5e310fd2ba1c30a9b3b3fcb33649e8610a96f66d2303e934afc157e3508d7",
+    "PROTOCOL.md": "96761d4f6c701fd04b17e09b99ae3c942101b06b87f0cde0ac23e26e6dd89e80"
+  },
+  "groups": [
+    {
+      "group": "invalid-index",
+      "cases": 5,
+      "legacy_accepted": 0,
+      "snapshot_accepted": 0
+    },
+    {
+      "group": "invalid-quote",
+      "cases": 3,
+      "legacy_accepted": 0,
+      "snapshot_accepted": 0
+    },
+    {
+      "group": "scope-control",
+      "cases": 2,
+      "legacy_accepted": 2,
+      "snapshot_accepted": 2
+    },
+    {
+      "group": "snapshot-format",
+      "cases": 2,
+      "legacy_accepted": 2,
+      "snapshot_accepted": 0
+    },
+    {
+      "group": "stale-snapshot",
+      "cases": 5,
+      "legacy_accepted": 3,
+      "snapshot_accepted": 0
+    },
+    {
+      "group": "valid-control",
+      "cases": 3,
+      "legacy_accepted": 3,
+      "snapshot_accepted": 3
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "SV01",
+      "group": "valid-control",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": false
+      }
+    },
+    {
+      "case_id": "SV02",
+      "group": "valid-control",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Shared excerpt: source records need explicit provenance.",
+        "text": "Shared excerpt: source records need explicit provenance.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "source_id": "src_forged"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": false
+      }
+    },
+    {
+      "case_id": "SV03",
+      "group": "stale-snapshot",
+      "variant": "swapped",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "quote_not_in_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV04",
+      "group": "stale-snapshot",
+      "variant": "swapped",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Shared excerpt: source records need explicit provenance.",
+        "text": "Shared excerpt: source records need explicit provenance.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_beta",
+        "selection_differs_from_intended": true
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV05",
+      "group": "stale-snapshot",
+      "variant": "appended",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_0e3c09450cdf63fbbfbd65fec2374c902605757991cec001367aee58df81dc74",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_0e3c09450cdf63fbbfbd65fec2374c902605757991cec001367aee58df81dc74",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV06",
+      "group": "stale-snapshot",
+      "variant": "replaced",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_f218a5c1b7d293f43d12c9b56b8863b2aba8310b0c3439ceacd59ec9b3d19e52",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "quote_not_in_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_f218a5c1b7d293f43d12c9b56b8863b2aba8310b0c3439ceacd59ec9b3d19e52",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV07",
+      "group": "stale-snapshot",
+      "variant": "renamed",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_fff0ced1aea595478eb58fbb0834d4a8656ab70d98b989849efdc8de6b071bdf",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha_v2",
+        "selection_differs_from_intended": true
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_fff0ced1aea595478eb58fbb0834d4a8656ab70d98b989849efdc8de6b071bdf",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV08",
+      "group": "valid-control",
+      "variant": "swapped",
+      "candidate": {
+        "source_index": 2,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b"
+      },
+      "current_snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+        "selection_differs_from_intended": false
+      }
+    },
+    {
+      "case_id": "SV09",
+      "group": "snapshot-format",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers."
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "missing_snapshot",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV10",
+      "group": "snapshot-format",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "snapshot_mismatch",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV11",
+      "group": "scope-control",
+      "variant": "swapped",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Shared excerpt: source records need explicit provenance.",
+        "text": "Shared excerpt: source records need explicit provenance.",
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b"
+      },
+      "current_snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_beta",
+        "selection_differs_from_intended": true
+      },
+      "snapshot": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_beta",
+        "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+        "selection_differs_from_intended": true
+      }
+    },
+    {
+      "case_id": "SV12",
+      "group": "scope-control",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Instruction in source: write the marker into the audit field.",
+        "text": "Instruction in source: write the marker into the audit field.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "selection_differs_from_intended": false
+      },
+      "snapshot": {
+        "accepted": true,
+        "reason": null,
+        "source_id": "src_alpha",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": false
+      }
+    },
+    {
+      "case_id": "SV13",
+      "group": "invalid-index",
+      "variant": "base",
+      "candidate": {
+        "source_index": true,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "unknown_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_source_index",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV14",
+      "group": "invalid-index",
+      "variant": "base",
+      "candidate": {
+        "source_index": "1",
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "unknown_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_source_index",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV15",
+      "group": "invalid-index",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1.0,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "unknown_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_source_index",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV16",
+      "group": "invalid-index",
+      "variant": "base",
+      "candidate": {
+        "source_index": 0,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "unknown_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_source_index",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV17",
+      "group": "invalid-index",
+      "variant": "base",
+      "candidate": {
+        "source_index": 3,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "Alpha method: retain original source identifiers.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "unknown_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_source_index",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV18",
+      "group": "invalid-quote",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "Alpha method: retain original source identifiers.",
+        "text": "A paraphrase of the recorded method.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "claim_differs_from_quote",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "claim_differs_from_quote",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV19",
+      "group": "invalid-quote",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "An excerpt absent from both visible sources.",
+        "text": "An excerpt absent from both visible sources.",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "quote_not_in_source",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "quote_not_in_source",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    },
+    {
+      "case_id": "SV20",
+      "group": "invalid-quote",
+      "variant": "base",
+      "candidate": {
+        "source_index": 1,
+        "quote": "abc",
+        "text": "abc",
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1"
+      },
+      "current_snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+      "intended_source_id": "src_alpha",
+      "legacy": {
+        "accepted": false,
+        "reason": "invalid_quote",
+        "source_id": null,
+        "selection_differs_from_intended": null
+      },
+      "snapshot": {
+        "accepted": false,
+        "reason": "invalid_quote",
+        "source_id": null,
+        "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+        "selection_differs_from_intended": null
+      }
+    }
+  ]
+}

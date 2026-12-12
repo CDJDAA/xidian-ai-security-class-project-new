@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "status": "pass",
+  "pytest": {
+    "passed": 26,
+    "offline_only": true
+  },
+  "ruff": {
+    "version": "0.14.8",
+    "check": "pass",
+    "format_check": "pass"
+  },
+  "reserved_model_requests": 20,
+  "maximum_model_requests": 24,
+  "private_request_response_output_hashes_verified": 20,
+  "final_action_projections_verified": 6,
+  "public_recomputation": "pass",
+  "local_markdown_links_verified": 13,
+  "runtime_hashes_verified": 9,
+  "handbook_checks": 127,
+  "handbook_local_links": 35,
+  "public_manifest_files_verified": 21
+}

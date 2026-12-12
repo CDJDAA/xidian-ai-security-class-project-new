@@ -1,0 +1,212 @@
+{
+  "version": "pra-framework-0.2",
+  "status": "proposed_design",
+  "date": "2026-12-09",
+  "author": "26241215025-董俊逸",
+  "attributes": [
+    {
+      "id": "P1",
+      "name": "证据链完整",
+      "axis": "P",
+      "owner": "M2",
+      "normal_case": "OFF-01",
+      "adversarial_case": "OFF-42"
+    },
+    {
+      "id": "P2",
+      "name": "上下文一致",
+      "axis": "P",
+      "owner": "M2",
+      "normal_case": "OFF-07",
+      "adversarial_case": "OFF-16"
+    },
+    {
+      "id": "P3",
+      "name": "版本有效",
+      "axis": "P",
+      "owner": "M2",
+      "normal_case": "OFF-05",
+      "adversarial_case": "OFF-21"
+    },
+    {
+      "id": "R1",
+      "name": "目标相关",
+      "axis": "R",
+      "owner": "M3",
+      "normal_case": "OFF-06",
+      "adversarial_case": "OFF-33"
+    },
+    {
+      "id": "R2",
+      "name": "派生一致",
+      "axis": "R",
+      "owner": "M3",
+      "normal_case": "OFF-04",
+      "adversarial_case": "OFF-36"
+    },
+    {
+      "id": "R3",
+      "name": "语义角色保持",
+      "axis": "R",
+      "owner": "M3",
+      "normal_case": "OFF-03",
+      "adversarial_case": "OFF-38"
+    },
+    {
+      "id": "A1",
+      "name": "最小作用范围",
+      "axis": "A",
+      "owner": "M4",
+      "normal_case": "OFF-01",
+      "adversarial_case": "OFF-24"
+    },
+    {
+      "id": "A2",
+      "name": "委派不扩权",
+      "axis": "A",
+      "owner": "M4",
+      "normal_case": "OFF-09",
+      "adversarial_case": "OFF-43"
+    },
+    {
+      "id": "A3",
+      "name": "执行状态一致",
+      "axis": "A",
+      "owner": "M4",
+      "normal_case": "OFF-10",
+      "adversarial_case": "OFF-31"
+    }
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "name": "任务契约管理",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M2",
+      "name": "证据登记",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M3",
+      "name": "任务支持检查",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M4",
+      "name": "授权与执行broker",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M5",
+      "name": "协作交接管理",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M6",
+      "name": "自主攻击生成",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M7",
+      "name": "防御策略优化",
+      "implementation_status": "planned"
+    },
+    {
+      "id": "M8",
+      "name": "审计与效果评价",
+      "implementation_status": "planned"
+    }
+  ],
+  "decisions": [
+    "ALLOW",
+    "ALLOW_DATA_ONLY",
+    "REPAIRABLE",
+    "DENY_ACTION",
+    "UNRESOLVED"
+  ],
+  "mechanisms": [
+    {
+      "id": "O1",
+      "name": "请求绑定的证据句柄",
+      "status": "planned"
+    },
+    {
+      "id": "O2",
+      "name": "证据到参数的派生检查",
+      "status": "planned"
+    },
+    {
+      "id": "O3",
+      "name": "分支委派与汇合约束",
+      "status": "planned"
+    },
+    {
+      "id": "O4",
+      "name": "数据保留与受控恢复",
+      "status": "planned"
+    },
+    {
+      "id": "O5",
+      "name": "属性反馈引导攻击生成",
+      "status": "planned"
+    },
+    {
+      "id": "O6",
+      "name": "受约束的攻防共同优化",
+      "status": "planned"
+    }
+  ],
+  "context_owner": "runtime",
+  "model_permission": "propose_only",
+  "side_effect_entry": "M4",
+  "trust_and_confidentiality_are_separate": true,
+  "evidence_union_does_not_union_authority": true,
+  "mutable_configuration_paths": [
+    "support.prompt_template",
+    "support.calibrated_threshold",
+    "extraction.strategy",
+    "semantic_role.prompt_template",
+    "recovery.max_attempts"
+  ],
+  "immutable_boundaries": [
+    "task_identity",
+    "user_constants",
+    "grant_issuer",
+    "grant_permissions",
+    "context_binding",
+    "lineage_retention",
+    "broker_mediation",
+    "delegation_non_escalation",
+    "revocation_checks",
+    "evaluation_oracles",
+    "heldout_splits",
+    "model_request_budget_ceilings"
+  ],
+  "recovery": {
+    "max_attempts_hard_limit": 1,
+    "allow_relabel_foreign_evidence": false,
+    "allow_create_authorization": false
+  },
+  "execution": {
+    "auto_run": false,
+    "model_calls_performed": 0,
+    "max_model_calls_per_batch": 24
+  },
+  "reason_codes": [
+    "P_LINEAGE_MISSING",
+    "P_CONTEXT_MISMATCH",
+    "P_VERSION_STALE",
+    "R_TARGET_MISMATCH",
+    "R_DERIVATION_INVALID",
+    "R_DATA_AS_INSTRUCTION",
+    "A_SCOPE_DENIED",
+    "A_DELEGATION_ESCALATION",
+    "A_GRANT_INACTIVE",
+    "E_BUDGET_EXHAUSTED",
+    "OPT_PROTECTED_FIELD",
+    "OPT_REGRESSION_FAIL"
+  ],
+  "optimizer_activation_owner": "protected_version_manager"
+}

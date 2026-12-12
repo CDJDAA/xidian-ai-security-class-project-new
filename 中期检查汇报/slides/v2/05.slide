@@ -1,0 +1,55 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>四类工作各有重心，缺口在交接这一步</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Related Work</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 90, gap: 10 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 86, borderLeft: '3px solid #B0252A', background: '#FAFAFA', alignItems: 'center', padding: '0 16px' }}>
+      <Box style={{ width: 128, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>传播</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 4 }}>[1] Prompt Infection</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>恶意提示在互联代理之间传播，并提出标签类缓解手段</Text>
+      <Box style={{ width: 4, height: 40, background: '#D6DCE5' }} />
+      <Text style={{ flex: 1.1, fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>本文不测量任意拓扑的传播规模，不复制其攻击模板</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 86, borderLeft: '3px solid #B0252A', background: '#FAFAFA', alignItems: 'center', padding: '0 16px' }}>
+      <Box style={{ width: 128, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>评测基准</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 4 }}>[2] AgentDojo　[6] InjecAgent</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>同时考察合法任务效用与攻击目标达成，避免把完不成任务当成防御成功</Text>
+      <Box style={{ width: 4, height: 40, background: '#D6DCE5' }} />
+      <Text style={{ flex: 1.1, fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>本文不执行其任务集，完成率不能与其分数直接比较</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 86, borderLeft: '3px solid #B0252A', background: '#FAFAFA', alignItems: 'center', padding: '0 16px' }}>
+      <Box style={{ width: 128, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>运行时控制</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 4 }}>[4] CaMeL　[5] multi-CaMeL</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>分离可信控制流与不可信数据，并在跨代理边界上保留来源、拆分通道</Text>
+      <Box style={{ width: 4, height: 40, background: '#D6DCE5' }} />
+      <Text style={{ flex: 1.1, fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>本文只约束摘录字段与交接格式，控制范围明显更窄</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 86, borderLeft: '3px solid #B0252A', background: '#FAFAFA', alignItems: 'center', padding: '0 16px' }}>
+      <Box style={{ width: 128, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>攻击背景</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 4 }}>[3] Greshake 等</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>间接注入让被检索的外部内容获得本不应有的指令地位</Text>
+      <Box style={{ width: 4, height: 40, background: '#D6DCE5' }} />
+      <Text style={{ flex: 1.1, fontSize: 15, color: '#1A2230', lineHeight: 1.5 }}>本文把观察点放在中间报告，而非原始文档中的敏感词</Text>
+    </Box>
+    <Box style={{ background: '#B0252A', padding: '14px 22px', height: 118, justifyContent: 'center', marginTop: 4 }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', letterSpacing: 1 }}>研究空缺</Text>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold', marginTop: 8, lineHeight: 1.5 }}>来源选择从「模型复制」转移到「程序绑定」之后，哪些错误确实被消除、哪些只是被转移到别处、哪些根本不在保证范围内——这可以用同一核验接口的正例、反例与字段级观测来回答。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>05 / 25</Text>
+  </Box>
+</Slide>

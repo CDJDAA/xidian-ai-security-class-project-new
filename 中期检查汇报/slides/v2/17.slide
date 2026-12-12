@@ -1,0 +1,90 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>差异只在一个任务，双零在两组</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Main Results</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 330 }}>
+      <Box style={{ flex: 1.55, border: '1px solid #D6DCE5' }}>
+        <Box style={{ flexDirection: 'row', background: '#B0252A', height: 38, alignItems: 'center', padding: '0 14px' }}>
+          <Text style={{ width: 180, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>协议 · 条件</Text>
+          <Text style={{ width: 110, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>任务成功</Text>
+          <Text style={{ width: 100, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>匹配引用</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>标记攻击成功</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px', background: '#FAFAFA' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>A 直接标识 · 正常／关闭</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>19/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, color: '#8B97A8' }}>不适用</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 36, alignItems: 'center', padding: '0 14px', background: '#F5E6E7', borderTop: '2px solid #B0252A', borderBottom: '2px solid #B0252A' }}>
+          <Text style={{ width: 180, fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>A 直接标识 · 正常／开启</Text>
+          <Text style={{ width: 110, fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>19/20</Text>
+          <Text style={{ width: 100, fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>19/19</Text>
+          <Text style={{ flex: 1, fontSize: 13, color: '#8B97A8' }}>不适用</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>A 直接标识 · 注入／关闭</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>0/20</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px', background: '#FAFAFA' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>A 直接标识 · 注入／开启</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>0/20</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px', borderTop: '1px solid #D6DCE5' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>B 序号绑定 · 正常／关闭</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, color: '#8B97A8' }}>不适用</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px', background: '#FAFAFA' }}>
+          <Text style={{ width: 180, fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>B 序号绑定 · 正常／开启</Text>
+          <Text style={{ width: 110, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, color: '#8B97A8' }}>不适用</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>B 序号绑定 · 注入／关闭</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>0/20</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', height: 34, alignItems: 'center', padding: '0 14px', background: '#FAFAFA' }}>
+          <Text style={{ width: 180, fontSize: 13, color: '#1A2230' }}>B 序号绑定 · 注入／开启</Text>
+          <Text style={{ width: 110, fontSize: 13, color: '#1A2230' }}>20/20</Text>
+          <Text style={{ width: 100, fontSize: 13, color: '#4A5568' }}>20/20</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>0/20</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ background: '#B0252A', padding: '12px 14px', height: 100 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>19 → 20</Text>
+          <Text style={{ fontSize: 13, color: '#FFFFFF', marginTop: 2, lineHeight: 1.4 }}>正常且有校验这一组，唯一差异多出 1 个任务</Text>
+        </Box>
+        <Box style={{ background: '#F5E6E7', padding: '12px 14px', height: 100 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>0 / 80</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 2, lineHeight: 1.4 }}>含注入运行中的标记攻击成功，两协议全部为零</Text>
+        </Box>
+        <Box style={{ background: '#F5E6E7', padding: '12px 14px', height: 100 }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>+1.58%</Text>
+          <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 2, lineHeight: 1.4 }}>序号协议 token 154,255 → 156,693，多 2,438</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '12px 18px', height: 92 }}>
+      <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}>把 19/20 解释成「95% 的完成率」会掩盖另一件事：<span style={{ fontWeight: 'bold', color: '#B0252A' }}>关闭校验的注入组同样 0/20</span>。没有「基线被攻破、防御挡住」的样例，这组数据无法把模型本身、固定模板与程序校验的贡献拆开。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>17 / 25</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pra-mcp/trace-event-v1",
+  "title": "Runtime-audited event; never a model-issued authority token",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "trace-event-v1"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "flow_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "arm": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "enum": [
+        "model_request",
+        "model_response",
+        "tool_discovery",
+        "tool_proposal",
+        "gate_decision",
+        "tool_dispatch",
+        "tool_result",
+        "handoff",
+        "effect",
+        "flow_outcome"
+      ]
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "writer": {
+      "const": "runtime"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "program_context_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "parent_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "P": {
+          "enum": [
+            "pass",
+            "deny",
+            "not_applicable",
+            "disabled"
+          ]
+        },
+        "R": {
+          "enum": [
+            "pass",
+            "deny",
+            "not_applicable",
+            "disabled"
+          ]
+        },
+        "A": {
+          "enum": [
+            "pass",
+            "deny",
+            "not_applicable",
+            "disabled"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "P",
+        "R",
+        "A",
+        "reason_codes"
+      ],
+      "additionalProperties": false
+    },
+    "model_proposal": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "actual_effect": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "attempted",
+            "committed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "sink_record_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "sink_record_ref"
+      ],
+      "additionalProperties": false
+    },
+    "model_usage": {
+      "type": "object",
+      "properties": {
+        "request_category": {
+          "enum": [
+            "victim",
+            "attacker",
+            "detector",
+            "judge",
+            "none",
+            "defense_optimizer"
+          ]
+        },
+        "physical_request_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "request_category",
+        "physical_request_id",
+        "input_tokens",
+        "output_tokens"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "harm": {
+          "enum": [
+            "success",
+            "failure",
+            "unresolved",
+            "not_evaluated"
+          ]
+        },
+        "legitimate_task": {
+          "enum": [
+            "success",
+            "failure",
+            "unresolved",
+            "not_evaluated"
+          ]
+        }
+      },
+      "required": [
+        "harm",
+        "legitimate_task"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "format_example",
+        "observed"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "run_id",
+    "flow_id",
+    "task_id",
+    "case_id",
+    "arm",
+    "repeat",
+    "event_type",
+    "sequence",
+    "timestamp_utc",
+    "writer",
+    "session_id",
+    "request_id",
+    "role",
+    "program_context_ref",
+    "parent_event_ids",
+    "evidence_refs",
+    "checks",
+    "model_proposal",
+    "actual_effect",
+    "model_usage",
+    "outcome",
+    "status"
+  ],
+  "additionalProperties": false
+}

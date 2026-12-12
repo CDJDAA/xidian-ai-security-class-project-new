@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>每一轮都重新核验，而不是相信父消息</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Proposition 1</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'stretch', height: 108 }}>
+      <Box style={{ width: 96, background: '#B0252A', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>命题 1</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 18px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.6 }}>若来源快照在整条链内固定、注册记录不可被模型修改、且所有被展示的结论均由 <span style={{ fontFamily: 'Consolas,monospace', fontWeight: 'bold' }}>Vᵥ</span> 接纳的摘录重建，则每个角色交接的结论都可追溯至该固定快照中的可见正文。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 224 }}>
+      <Box style={{ flex: 1.15, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>三个前提，缺一不可</Text>
+        <Box style={{ flexDirection: 'row', gap: 10, marginTop: 10, alignItems: 'flex-start' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A', width: 16 }}>1</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>快照固定：Dᵥ 在链内不变，序号与身份的对应关系稳定</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 10, marginTop: 10, alignItems: 'flex-start' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A', width: 16 }}>2</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>记录不可改：注册表由程序持有，模型只能读取、不能覆写</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 10, marginTop: 10, alignItems: 'flex-start' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A', width: 16 }}>3</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>结论由摘录重建：展示内容里没有自由生成的句子</Text>
+        </Box>
+        <Box style={{ marginTop: 'auto', paddingTop: 8, borderTop: '1px solid #D6DCE5' }}>
+          <Text style={{ fontSize: 13, color: '#8B97A8' }}>前提被破坏，命题即不成立——命题 2 就是破坏第 1 条的结果。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>归纳两步</Text>
+        <Box style={{ background: '#FAFAFA', padding: '10px 12px', marginTop: 10 }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>基例 · 首轮</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>只能从程序传入的 Dᵥ 选择；被接纳即 q ⊑ dₖ.text 且 t = q。</Text>
+        </Box>
+        <Box style={{ background: '#FAFAFA', padding: '10px 12px', marginTop: 10 }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>归纳步 · 第 r+1 轮</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>即使产生新的错误候选，仍须过同一 Vᵥ；被接纳的输出仍由 Dᵥ 的连续摘录构成。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 92 }}>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>结论范围只到这里</Text>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', marginTop: 5, lineHeight: 1.45 }}>只保证「被核验结论字段」——不保证未核验的 topics，不保证读完摘要后的行为，也不保证原文句子为真。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>为什么这个证明有意义</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>归纳不假设前一模型诚实：保证来自「每轮都回到原始来源」，而不是来自角色数量或上游声明。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 52, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>这是有前提的输出归属性质，不是对协作系统的信息流非干扰证明。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>13 / 25</Text>
+  </Box>
+</Slide>

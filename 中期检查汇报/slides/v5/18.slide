@@ -1,0 +1,71 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>结论以可证伪的形式表述</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Conclusion</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 336 }}>
+      <Box style={{ flex: 1.42, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>三条结论</Text>
+        <Box style={{ flex: 1, borderLeft: '4px solid #B0252A', background: '#FAFAFA', padding: '10px 14px', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.6 }}>程序绑定把「复制长身份串」的职责移进确定性查表：同一条件、同一判据下，协议 A 为 19/20，协议 B 为 20/20。该保证依赖快照固定、逐次核验、摘录重建三个前提。</Text>
+        </Box>
+        <Box style={{ flex: 1, borderLeft: '4px solid #B0252A', background: '#FAFAFA', padding: '10px 14px', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.6 }}>逐字匹配不推出任务相关性、指令授权与跨快照一致性。中期只覆盖身份一项，另两类失效需独立的语义层与授权层，判据本身不宜改松。</Text>
+        </Box>
+        <Box style={{ flex: 1, borderLeft: '4px solid #B0252A', background: '#FAFAFA', padding: '10px 14px', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.6 }}>四组注入条件合计 0/80。它与关闭校验的基线同为零，因此这个数字说明的是覆盖范围，不是防御收益。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>四条证伪条件：出现即削弱对应结论</Text>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 10, height: 58 }}>
+          <Box style={{ width: 24, height: 24, background: '#B0252A', justifyContent: 'center', alignItems: 'center', marginTop: 2 }}><Text style={{ fontSize: 12, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text></Box>
+          <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>更多任务上，序号越界或映射错误抵消甚至超过直接标识的复制错误</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 4, height: 58 }}>
+          <Box style={{ width: 24, height: 24, background: '#B0252A', justifyContent: 'center', alignItems: 'center', marginTop: 2 }}><Text style={{ fontSize: 12, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text></Box>
+          <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>某条标为 source-matched 的结论，在对应固定快照里找不到</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 4, height: 58 }}>
+          <Box style={{ width: 24, height: 24, background: '#B0252A', justifyContent: 'center', alignItems: 'center', marginTop: 2 }}><Text style={{ fontSize: 12, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text></Box>
+          <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>已排除的未核验字段，仍经其他通道进入下游</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 8, marginTop: 4, height: 58 }}>
+          <Box style={{ width: 24, height: 24, background: '#B0252A', justifyContent: 'center', alignItems: 'center', marginTop: 2 }}><Text style={{ fontSize: 12, fontWeight: 'bold', color: '#FFFFFF' }}>4</Text></Box>
+          <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>共享摘录、排序、分页、合并与恢复场景没有被系统测试</Text>
+        </Box>
+        <Box style={{ marginTop: 'auto', background: '#B0252A', padding: '10px 12px' }}>
+          <Text style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.5 }}>证伪条件先行，实验方有方向：它把「增加代理数量」替换为「哪一论断可被推翻」。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 92 }}>
+      <Box style={{ width: 92, background: '#1A2230', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>后续三项</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>补上内容与授权两层</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 4, lineHeight: 1.45 }}>语义相关性、独立授权路径，与身份绑定分开评估</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>分离角色数与程序规则</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 4, lineHeight: 1.45 }}>同预算下单角色与三角色对照，四种规则配置</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>统计单位与报告口径</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 4, lineHeight: 1.45 }}>以任务为配对单位，先定最小有意义差异</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 50, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>三条结论分别对应「做对了什么」「做不到什么」「数字能说到哪一步」——每一句都配了否决它的实验。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>18 / 19</Text>
+  </Box>
+</Slide>

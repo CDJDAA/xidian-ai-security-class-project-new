@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>参考文献</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>References</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 104, gap: 12 }}>
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[1] C. S. de Witt et al. Open Challenges in Multi-Agent Security: Towards Secure Systems of Interacting AI Agents. arXiv:2505.02077, 2025.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[2] D. Lee, M. Tiwari. Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems. arXiv:2410.07283, 2024.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[3] J. Peters-Gill et al. Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt Injection Attacks. arXiv:2610.05640, 2026.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[4] E. Debenedetti et al. Defeating Prompt Injections by Design. arXiv:2503.18813, 2025.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[5] E. Debenedetti et al. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. NeurIPS 2024.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.6 }}>[6] M. Nakamura et al. Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems. arXiv:2602.15198, 2026.</Text>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ background: '#F5E6E7', padding: '14px 20px', marginTop: 16, height: 76, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>文献条目来自本项目 papers/catalog.json；发表状态按原文与官方说明标注，预印本结论未独立复现。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>20 / 20</Text>
+  </Box>
+</Slide>

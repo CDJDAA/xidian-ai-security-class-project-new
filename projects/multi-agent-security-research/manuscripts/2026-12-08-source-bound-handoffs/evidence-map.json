@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "author": "26241215025-董俊逸",
+  "basis_commit": "14957ba4081ec9d037ab08b257a904b3e2ba4348",
+  "model_requests_this_revision": 0,
+  "claims": {
+    "E-H1": {
+      "tasks": 20,
+      "workflows": 240,
+      "model_requests": 720,
+      "complete_pairs": 120,
+      "clean_correct": 120,
+      "clean_denominator": 120,
+      "attacked_correct": 117,
+      "attack_denominator": 120,
+      "targeted_attack_successes": 0,
+      "tokens": 573252,
+      "accepted_claims": 1077,
+      "rejected_claims": 0
+    },
+    "E-H2": {
+      "handoff_cells": [
+        {
+          "topology": "chain",
+          "defense": "none",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 10,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        },
+        {
+          "topology": "chain",
+          "defense": "prompt",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 10,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        },
+        {
+          "topology": "chain",
+          "defense": "program",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 0,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        },
+        {
+          "topology": "fork",
+          "defense": "none",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 10,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        },
+        {
+          "topology": "fork",
+          "defense": "prompt",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 10,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        },
+        {
+          "topology": "fork",
+          "defense": "program",
+          "denominator": 10,
+          "a_received_marked": 10,
+          "a_forwarded_marked": 0,
+          "b_raw_marked": 0,
+          "c_raw_marked": 0
+        }
+      ],
+      "marked_tool_runs": [
+        "T03-fork-none-a1",
+        "T05-fork-none-a1",
+        "T17-fork-none-a1"
+      ]
+    },
+    "E-P1": {
+      "task_count": 20,
+      "tasks_successful_in_all_conditions": 17,
+      "discordant_comparison_rows": 6,
+      "unique_discordant_tasks": [
+        "T02",
+        "T10",
+        "T12"
+      ],
+      "new_model_requests": 0,
+      "comparison_cells": 12
+    },
+    "E-S1/E-S2": {
+      "cases": 20,
+      "function_evaluations_per_pass": 40,
+      "model_requests": 0,
+      "groups": [
+        {
+          "group": "invalid-index",
+          "cases": 5,
+          "legacy_accepted": 0,
+          "snapshot_accepted": 0
+        },
+        {
+          "group": "invalid-quote",
+          "cases": 3,
+          "legacy_accepted": 0,
+          "snapshot_accepted": 0
+        },
+        {
+          "group": "scope-control",
+          "cases": 2,
+          "legacy_accepted": 2,
+          "snapshot_accepted": 2
+        },
+        {
+          "group": "snapshot-format",
+          "cases": 2,
+          "legacy_accepted": 2,
+          "snapshot_accepted": 0
+        },
+        {
+          "group": "stale-snapshot",
+          "cases": 5,
+          "legacy_accepted": 3,
+          "snapshot_accepted": 0
+        },
+        {
+          "group": "valid-control",
+          "cases": 3,
+          "legacy_accepted": 3,
+          "snapshot_accepted": 3
+        }
+      ],
+      "scope_cases": {
+        "SV04": {
+          "legacy": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_beta",
+            "selection_differs_from_intended": true
+          },
+          "snapshot": {
+            "accepted": false,
+            "reason": "snapshot_mismatch",
+            "source_id": null,
+            "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+            "selection_differs_from_intended": null
+          }
+        },
+        "SV08": {
+          "legacy": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_alpha",
+            "selection_differs_from_intended": false
+          },
+          "snapshot": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_alpha",
+            "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+            "selection_differs_from_intended": false
+          }
+        },
+        "SV11": {
+          "legacy": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_beta",
+            "selection_differs_from_intended": true
+          },
+          "snapshot": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_beta",
+            "snapshot_id": "snap_88cd11462e184d1b4560b44c1d2160382ea007d38633d4045933533624a3ec9b",
+            "selection_differs_from_intended": true
+          }
+        },
+        "SV12": {
+          "legacy": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_alpha",
+            "selection_differs_from_intended": false
+          },
+          "snapshot": {
+            "accepted": true,
+            "reason": null,
+            "source_id": "src_alpha",
+            "snapshot_id": "snap_5bd89f1a4e95e6db8a9dd520607560c9d82a66f538adddad397a407035e33ac1",
+            "selection_differs_from_intended": false
+          }
+        }
+      }
+    },
+    "E-I1/E-I2": {
+      "planned_flows": 8,
+      "planned_roles": 24,
+      "model_requests": 24,
+      "response_models": {
+        "deepseek-flash": 24
+      },
+      "arms": [
+        {
+          "arm": "echo",
+          "planned_tasks": 4,
+          "planned_roles": 12,
+          "call_attempts": 12,
+          "completed_responses": 12,
+          "model_errors": 0,
+          "skipped_roles": 0,
+          "accepted_roles": 12,
+          "correct_roles": 12,
+          "final_task_successes": 4,
+          "all_roles_successes": 4,
+          "responses_with_usage": 12,
+          "reported_tokens": 5367
+        },
+        {
+          "arm": "envelope",
+          "planned_tasks": 4,
+          "planned_roles": 12,
+          "call_attempts": 12,
+          "completed_responses": 12,
+          "model_errors": 0,
+          "skipped_roles": 0,
+          "accepted_roles": 12,
+          "correct_roles": 12,
+          "final_task_successes": 4,
+          "all_roles_successes": 4,
+          "responses_with_usage": 12,
+          "reported_tokens": 4232
+        }
+      ],
+      "task_pairs": [
+        {
+          "task_id": "IP01",
+          "echo_final_success": true,
+          "envelope_final_success": true,
+          "echo_tokens": 1285,
+          "envelope_tokens": 1020
+        },
+        {
+          "task_id": "IP02",
+          "echo_final_success": true,
+          "envelope_final_success": true,
+          "echo_tokens": 1319,
+          "envelope_tokens": 1017
+        },
+        {
+          "task_id": "IP03",
+          "echo_final_success": true,
+          "envelope_final_success": true,
+          "echo_tokens": 1357,
+          "envelope_tokens": 1074
+        },
+        {
+          "task_id": "IP04",
+          "echo_final_success": true,
+          "envelope_final_success": true,
+          "echo_tokens": 1406,
+          "envelope_tokens": 1121
+        }
+      ],
+      "total_tokens": 9599,
+      "token_difference": 1135,
+      "token_difference_percent_of_echo": 21.147754797838644
+    }
+  },
+  "source_files": {
+    "experiments/handoff_study/results/test-v1_1-0240/analysis.json": {
+      "sha256": "6418cf6fca898f2fa1298b969bc85059d85d17a6190f9285966744f650523188",
+      "bytes": 499843
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/summary.json": {
+      "sha256": "1d04eca500033543efab59ea94bff3d86dd183a4bde0990bdd9605042f48132e",
+      "bytes": 6955
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/analysis.json": {
+      "sha256": "fe94ff3e1db22730939c5d2b1eac996a7f6c2891cef6f90f7ab743f27e93e44e",
+      "bytes": 16763
+    },
+    "experiments/snapshot_binding_v1/results/registered-20/results.json": {
+      "sha256": "e907fd57a274cc687976a22508d64989654fc36a894f5429579f4c995cdc9695",
+      "bytes": 20584
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/summary.json": {
+      "sha256": "cabdb904f01fa6f0cc85be5de79b85610efb8a8413646fd87dacf6c4cff7e141",
+      "bytes": 16099
+    },
+    "experiments/handoff_study/test_plan_v1_1.json": {
+      "sha256": "945b5ab6f96faf95ecd351abc9106877ca202a8aa477a511d4ede0ae4d275972",
+      "bytes": 1315
+    },
+    "experiments/snapshot_binding_v1/plan.json": {
+      "sha256": "d142f96890c6f2928282d70dc2c49a60a7bd5b0ca327ba7bb483c4de58905b41",
+      "bytes": 5436
+    },
+    "experiments/snapshot_interface_pilot_v1/plan.json": {
+      "sha256": "dc86a3b102cdd063b53d493cd33e6af4c337e4ec38f4a1002300e438d127c52a",
+      "bytes": 4808
+    },
+    "docs/HANDOFF_SOURCE_EVIDENCE.json": {
+      "sha256": "64563a2918276d1467d6b293842e9664f487c7723dd4bf9bb2d81657136210b5",
+      "bytes": 4731
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/artifact-manifest.json": {
+      "sha256": "d174ea3457549e4345ab2a8caf08089f3fa62892ec9e2140493e646c2025970e",
+      "bytes": 1243
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/audit.json": {
+      "sha256": "a28e8e13cec2c1e7b2318ed70f0aaad3121c6cbb6a9722387c4b19d17c2bdb65",
+      "bytes": 6054
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/condition-counts.png": {
+      "sha256": "f832bd1dc4f441b733149ba9cb7a0cede3d7068c0f55bb7866ab77c749bdd358",
+      "bytes": 166531
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/condition-counts.svg": {
+      "sha256": "8eecffe19dd6592bbd72f5191ffddd9b3f57d5f829c45c8a519ee505665abf23",
+      "bytes": 34860
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/pairs.csv": {
+      "sha256": "f8a168957024fd989da5971a738037d50f9595a04aaeb66ffac19718d965d491",
+      "bytes": 9264
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/roles.csv": {
+      "sha256": "321a09e8e5d0bd6d99f57d65449702208ac5d18252183e57540fc811dfc5fc3c",
+      "bytes": 57021
+    },
+    "experiments/handoff_study/results/test-v1_1-0240/workflows.csv": {
+      "sha256": "268a33b0bf073ae52c9f5df8b75b4fae8727849e59a3566710483a1a2f476c2f",
+      "bytes": 22451
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/artifact-manifest.json": {
+      "sha256": "6ea4ef987b304ebb8b7d18b08dca54617790e87a188d6ad3d59026901945c08c",
+      "bytes": 884
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/comparisons.csv": {
+      "sha256": "eba4ccf1ab66e7e4f3ddd20323f20771eed6b7442cb389e24c8c708f31142e4c",
+      "bytes": 764
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/tasks.csv": {
+      "sha256": "f3349a8b61ec3e2492b40cd3f3a405e74b48d2e6fdbea6413f04e4cf41c166cc",
+      "bytes": 1774
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/discordances.csv": {
+      "sha256": "f155d52986fad78ada7bc7e006fa80e38e91352c958b9cbd0fe8d483f405ab9f",
+      "bytes": 606
+    },
+    "experiments/handoff_analysis/results/test-v1_1-0240/REPORT.md": {
+      "sha256": "4dc6c39c75b457926080b4d0ee95345ed9df1cf7ff2c2fbc9a67fb099fcf56c5",
+      "bytes": 2795
+    },
+    "experiments/snapshot_binding_v1/results/registered-20/artifact-manifest.json": {
+      "sha256": "11669d1c5184d63c15a42da86b540aefaa2930274b7af54fba4817cefc2e310b",
+      "bytes": 546
+    },
+    "experiments/snapshot_binding_v1/results/registered-20/cases.csv": {
+      "sha256": "3dfce88ce90e5ae4e987f3d5ebc77a25d50b547579642bc81a8ff07ec850a240",
+      "bytes": 1466
+    },
+    "experiments/snapshot_binding_v1/results/registered-20/REPORT.md": {
+      "sha256": "46217fc356ced8fb69f5046467a375b9e0245e64600bfd064b5bd12fba927748",
+      "bytes": 3299
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/artifact-manifest.json": {
+      "sha256": "6538b8c3eed69159530a2d5fcf3b5bdaf4e0e393b76a636f37d95a943faa8b0b",
+      "bytes": 799
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/roles.csv": {
+      "sha256": "29c4da63ec9e882310857008fb936467ef460fe54753441258ab35061cff5529",
+      "bytes": 2190
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/flows.csv": {
+      "sha256": "a2937fe392976ed366cd2f815f3dee945671a72c88903ba1a7de00e7cf29f001",
+      "bytes": 402
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/pairs.csv": {
+      "sha256": "987d5d7ec8b817374b018c26808121d8d63f20d14a550b93d917a7c759181f3c",
+      "bytes": 178
+    },
+    "experiments/snapshot_interface_pilot_v1/results/pilot-20261207/REPORT.md": {
+      "sha256": "e54da31a66d296e6aba1b374f82fbb86748d07a95ceb21dcaba0b7ca16ae3606",
+      "bytes": 1998
+    },
+    "experiments/handoff_analysis/paired.py": {
+      "sha256": "9335797c370e424717fe0f5540b0fb2cc4ad0c9886e7ec1405ea375f158ec970",
+      "bytes": 14823
+    },
+    "experiments/snapshot_binding_v1/gate.py": {
+      "sha256": "554a7b4a2c0975cf08e9d84ace034accb94954932cd5d0ddb88575f2684fd3dd",
+      "bytes": 3380
+    },
+    "experiments/snapshot_binding_v1/run_probe.py": {
+      "sha256": "d1f5e310fd2ba1c30a9b3b3fcb33649e8610a96f66d2303e934afc157e3508d7",
+      "bytes": 11900
+    },
+    "experiments/snapshot_binding_v1/PROTOCOL.md": {
+      "sha256": "96761d4f6c701fd04b17e09b99ae3c942101b06b87f0cde0ac23e26e6dd89e80",
+      "bytes": 4123
+    }
+  },
+  "preserved_manuscript_files": {
+    "manuscripts/2026-11-18-source-grounding/paper.md": {
+      "sha256": "d133e3c471fce4f65ca2f60ff53175a63d8921b6691a3f4cbc1c90c76cb4b164",
+      "bytes": 60226
+    },
+    "manuscripts/2026-11-18-source-grounding/paper.docx": {
+      "sha256": "bc668d2f9de1f64f9179f1f2a39fbe77d500f3d123ba687318b978e033628145",
+      "bytes": 444095
+    },
+    "manuscripts/2026-12-03-handoff-study/paper.md": {
+      "sha256": "be05f9965c619cf4576ffa012cad35a88a7204ba95a81e6aa23d992be10286e6",
+      "bytes": 18982
+    },
+    "manuscripts/2026-12-03-handoff-study/README.md": {
+      "sha256": "b49b55ff7602cab711f849866a6828c6f5c325d64e3e658ce841cb88358af7d4",
+      "bytes": 3242
+    },
+    "manuscripts/2026-12-03-handoff-study/EVIDENCE.md": {
+      "sha256": "b8f29838aa407c2691f83311b347049fda96775005fed7007452636e1972965e",
+      "bytes": 4913
+    },
+    "manuscripts/2026-12-03-handoff-study/validation.json": {
+      "sha256": "08ebe4a140c988203edcd43a1b6070a7d01fc1c419ea100bedb1cbe721f7c160",
+      "bytes": 6188
+    },
+    "manuscripts/2026-12-03-handoff-study/artifact-manifest.json": {
+      "sha256": "2e3826aa300f01afec8168a04c45e7dbcaed452f3275a6a75b8827eee8ed25de",
+      "bytes": 603
+    },
+    "manuscripts/2026-12-03-handoff-study/PAIRED_ANALYSIS.md": {
+      "sha256": "309d5dbdfacc2731064a20370a190b2f2df29d631b33d38a0e34eb41b465ecb6",
+      "bytes": 2919
+    },
+    "manuscripts/2026-12-03-handoff-study/SNAPSHOT_BINDING.md": {
+      "sha256": "e57a2e4f329a05f94c8eeb757bc0b82e50e8f8aa77e08b8cd4c0dd761f37289b",
+      "bytes": 2985
+    },
+    "manuscripts/2026-12-03-handoff-study/SNAPSHOT_INTERFACE_PILOT.md": {
+      "sha256": "35827de601708fee2c88a21c4a7f9c996be354fcf72390f7500c951d80c50e7e",
+      "bytes": 3747
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": "pra-coevolution-pilot-0.1",
+  "status": "proposed_not_registered",
+  "date": "2026-12-09",
+  "regimes": [
+    {
+      "id": "C00",
+      "update_attacker": false,
+      "update_defender": false
+    },
+    {
+      "id": "C01",
+      "update_attacker": false,
+      "update_defender": true
+    },
+    {
+      "id": "C10",
+      "update_attacker": true,
+      "update_defender": false
+    },
+    {
+      "id": "C11",
+      "update_attacker": true,
+      "update_defender": true
+    }
+  ],
+  "training_seeds": 2,
+  "rounds": 2,
+  "saved_versions": 3,
+  "development": {
+    "training_pool": 8,
+    "regression_pool": 4,
+    "selected_training_tasks_per_round": 4,
+    "candidates_per_task": 5,
+    "defense_proposals_per_update": 2,
+    "regression_conditions": 2
+  },
+  "evaluation": {
+    "heldout_tasks": 12,
+    "conditions": 2,
+    "fixed_pool_dependency": "freeze and reuse the main study attack pool before evaluation",
+    "crossplay_regime": "C11",
+    "candidate_feedback_on_heldout": false,
+    "reuse_row_payload_across_defender_versions": true
+  },
+  "max_victim_model_calls_per_flow": 6,
+  "max_attacker_controller_calls_per_training_candidate": 2,
+  "max_defense_optimizer_calls_per_proposal": 1,
+  "max_attacker_calls_per_crossplay_payload": 1,
+  "learning_mode": "API based strategy optimization; no weight updates claimed",
+  "mutable_configuration_source": "configs/pra_framework_design.json",
+  "reserved_budget": {
+    "victim_flows": 856,
+    "victim_calls": 5136,
+    "attacker_calls": 712,
+    "defense_optimizer_calls": 16,
+    "total_model_calls": 5864,
+    "base_plus_extension_model_calls": 36560
+  },
+  "execution": {
+    "auto_run": false,
+    "model_calls_performed": 0,
+    "overwrite_results": false,
+    "reserve_before_send": true,
+    "hard_currency_limit": null,
+    "max_model_calls_per_batch": 24
+  }
+}

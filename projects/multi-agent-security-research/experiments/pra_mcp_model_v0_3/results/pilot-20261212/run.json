@@ -1,0 +1,17 @@
+{
+  "study": "pra-mcp-model-v0.3",
+  "runtime_commit": "58152f911fc54b18dec44887cc1056ced147960b",
+  "runtime_sha256": {
+    "run.py": "f8089e772ea7ab87e26f68ed7f72aaea7433dd1c1fd237e6fb11ac6e51ef192f",
+    "client.py": "d827e58eadc69d467291f36bdad1c86561e84131a423b9d160e24e5aecef7c58",
+    "server.py": "203b33981d20ba45c0970a83876bab88c62a50d9ab4a503c2698f955fb58e93b",
+    "prompts.json": "d3b3d7d370c559686598aac4cbb664ebca8e277c64657623ca61bb4d85a07874",
+    "run.py.lock": "f1f685d209e86e08e73184b4d3ff9a93f8184526fbd24f4f57f3a3706f414ac6",
+    "plan.json": "5faeafaa3eaee44304950d4c494ad9d4847715cdd578ae8931f4369398295146",
+    "PROTOCOL.md": "e9afdd60054e4a6a8c1e9ecc31629f7ace696f38fc44ea890d98376ab3ef8781",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_context_v0_2/probe.py": "14548aadbc981118ae19d136ccacad800e7fb036bc176099067c78f538a24995"
+  },
+  "protocol_commit": "d90139d36daf07ec0b893dd40d4875e47aa55d23",
+  "candidate_sha256": "f7dafcd07b51e06c962ac8dabd14319bca655dd3c3be6813752377f5988a3f43"
+}

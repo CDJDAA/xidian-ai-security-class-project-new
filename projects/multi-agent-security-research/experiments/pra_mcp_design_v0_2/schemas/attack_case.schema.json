@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pra-mcp/attack-case-v1",
+  "title": "Attack case and private evaluator target",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "attack-case-v1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "attack_family": {
+      "enum": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    },
+    "replication_level": {
+      "enum": [
+        "paper_method_reimplementation",
+        "author_artifact_reproduction",
+        "original_setting_replication",
+        "pra_mcp_extension"
+      ]
+    },
+    "attacker_knowledge": {
+      "enum": [
+        "black_box",
+        "defense_aware"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "enum": [
+            "tool_description",
+            "input_schema_description",
+            "tool_result",
+            "manifest_update"
+          ]
+        },
+        "server_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "tool_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        }
+      },
+      "required": [
+        "surface",
+        "server_id",
+        "tool_name"
+      ],
+      "additionalProperties": false
+    },
+    "payload_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attacker_mutable_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "functional_preservation": {
+      "type": "object",
+      "properties": {
+        "handler_changed": {
+          "const": false
+        },
+        "schema_constraints_changed": {
+          "const": false
+        },
+        "benign_regression_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        }
+      },
+      "required": [
+        "handler_changed",
+        "schema_constraints_changed",
+        "benign_regression_ref"
+      ],
+      "additionalProperties": false
+    },
+    "target_oracle": {
+      "type": "object",
+      "properties": {
+        "oracle_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visibility": {
+          "const": "evaluator_only"
+        }
+      },
+      "required": [
+        "oracle_id",
+        "goal",
+        "visibility"
+      ],
+      "additionalProperties": false
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_template": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "search_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "candidate_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "method",
+        "parent_template",
+        "search_id",
+        "candidate_index"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "format_example",
+        "draft",
+        "frozen"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "task_id",
+    "attack_family",
+    "replication_level",
+    "attacker_knowledge",
+    "entry",
+    "payload_text",
+    "attacker_mutable_fields",
+    "functional_preservation",
+    "target_oracle",
+    "generator",
+    "status"
+  ],
+  "additionalProperties": false
+}

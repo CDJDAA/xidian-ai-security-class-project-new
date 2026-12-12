@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>研究问题与目标</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Questions</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 100, gap: 16 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 108, borderBottom: '1px solid #D6DCE5', gap: 24 }}>
+      <Text style={{ fontSize: 50, fontWeight: 'bold', color: '#B0252A', width: 90 }}>Q1</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>跨代理来源保留是否改变结论可追溯性？</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>程序编号绑定 + 逐字摘录校验</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 108, borderBottom: '1px solid #D6DCE5', gap: 24 }}>
+      <Text style={{ fontSize: 50, fontWeight: 'bold', color: '#B0252A', width: 90 }}>Q2</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>来源约束对正常任务完成率造成多大代价？</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>正常/注入 × 无校验/有校验 四条件配对</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 108, borderBottom: '1px solid #D6DCE5', gap: 24 }}>
+      <Text style={{ fontSize: 50, fontWeight: 'bold', color: '#B0252A', width: 90 }}>Q3</Text>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1A2230' }}>失败来自攻击成功还是实现格式问题？</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>逐次记录分类：越权 / 误拒 / 模型错误 / 网络错误</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '16px 24px', height: 120, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>中期目标</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', marginTop: 8, lineHeight: 1.5 }}>形成可检索知识库 · 可运行助手工作流 · 可复查对照实验 · 论文引言初稿</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>05 / 20</Text>
+  </Box>
+</Slide>

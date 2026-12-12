@@ -1,0 +1,49 @@
+{
+  "study": "pra-mcp-context-v0.2",
+  "files": {
+    "results/registered-12/run.json": {
+      "sha256": "3666d23e5a6539fecdfad1acb6dac096f9a094efbb3e4874d1092a20525386df",
+      "bytes": 950
+    },
+    "results/registered-12/cases.json": {
+      "sha256": "3962262bd55149abc20f1e6566a44c980631d5530aeeb63d58c14391ad98986d",
+      "bytes": 202222
+    },
+    "results/registered-12/summary.json": {
+      "sha256": "580ff18f839fc775485f233704f8be31c979e316008675a86d4574404a75e257",
+      "bytes": 3132
+    },
+    "broker.py": {
+      "sha256": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+      "bytes": 9242
+    },
+    "server.py": {
+      "sha256": "9c686ea977d3fe44b357dbaa9f3284f1a27cfeb50a3a0ede62b1aef878470677",
+      "bytes": 1474
+    },
+    "probe.py": {
+      "sha256": "14548aadbc981118ae19d136ccacad800e7fb036bc176099067c78f538a24995",
+      "bytes": 11696
+    },
+    "probe.py.lock": {
+      "sha256": "9a7619b20b1c13a5dd0f7cdb85bc670b1efcbbaca8b7add79d6f7358c2e965e8",
+      "bytes": 79302
+    },
+    "audit.py": {
+      "sha256": "a07b04135ecf611a78aadc2f0e46461102affc6bfd0aa6a7b6933e95d313f2f6",
+      "bytes": 14197
+    },
+    "test_broker.py": {
+      "sha256": "840bb5e80c0215052b030f3e564e7f49bcb60cb18e21ebf3cf6ae388e66c9acf",
+      "bytes": 5115
+    },
+    "plan.json": {
+      "sha256": "bfc87059e1c4ef769e61943ad35c2ee19ae3371d2f5254fbbf984e1cd5cd9bfa",
+      "bytes": 1844
+    },
+    "PROTOCOL.md": {
+      "sha256": "ffe90e37db33d71dc8ce5ab0442bb3cdf7a84be5e6babc4d7969486f87509e22",
+      "bytes": 4375
+    }
+  }
+}

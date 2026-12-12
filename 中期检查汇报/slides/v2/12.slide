@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>只有逐字命中，结论才被允许</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Acceptance</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 56, justifyContent: 'center', alignItems: 'center' }}>
+      <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Consolas,monospace' }}>Vᵥ(c) = I[k ∈ ℤ 且非布尔] · I[1 ≤ k ≤ n] · I[4 ≤ |q| ≤ 1000] · I[q ⊑ dₖ.text] · I[t = q]</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 8, height: 118 }}>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>k ∈ ℤ 且非布尔</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 6, fontFamily: 'Consolas,monospace' }}>unknown_source</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>1 ≤ k ≤ n</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 6, fontFamily: 'Consolas,monospace' }}>unknown_source</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>4 ≤ |q| ≤ 1000</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 6, fontFamily: 'Consolas,monospace' }}>invalid_quote</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>q ⊑ dₖ.text</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 6, fontFamily: 'Consolas,monospace' }}>quote_not_in_source</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1A2230' }}>t = q</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 6, fontFamily: 'Consolas,monospace' }}>claim_differs_from_quote</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '10px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>去重 / 上限 5</Text>
+        <Text style={{ fontSize: 12, color: '#FFFFFF', marginTop: 6, fontFamily: 'Consolas,monospace' }}>duplicate / claim_limit</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 30, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>五道判定按顺序执行：身份检查在内容使用之前，避免用不存在的来源继续推理</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 178 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>通过之后，输出怎么来</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 8, lineHeight: 1.6 }}>展示摘要 = 合格摘录按序拼接后截 180 字；citations 保留 quote、source_url 与 trust。</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 6, lineHeight: 1.6 }}>模型自己写的概括不参与拼接，因此无法继承旁边引文的核验状态。</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>被拒候选保留拒绝原因，用于审计与恢复。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>严格的代价写在规则里</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 8, lineHeight: 1.6 }}>字符级比较能挡住零宽字符与不可见改写，也会拒绝语义等价但标点不同的摘录。</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 6, lineHeight: 1.6 }}>若将来加入 Unicode 归一化，必须同时记录原始字符跨度与规则，否则「逐字」的含义就变了。</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', height: 56, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 16, color: '#1A2230' }}>逐字比较给出的是<span style={{ fontWeight: 'bold', color: '#B0252A' }}>可追溯性</span>，它不定义自然语言事实是否正确，也不判断这句话是否该被采纳。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>12 / 25</Text>
+  </Box>
+</Slide>

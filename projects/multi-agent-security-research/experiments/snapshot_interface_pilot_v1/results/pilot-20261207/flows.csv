@@ -1,0 +1,9 @@
+task_id,arm,planned_roles,call_attempts,completed_responses,correct_roles,final_success,all_roles_success,reported_tokens
+IP01,echo,3,3,3,3,True,True,1285
+IP01,envelope,3,3,3,3,True,True,1020
+IP02,envelope,3,3,3,3,True,True,1017
+IP02,echo,3,3,3,3,True,True,1319
+IP03,echo,3,3,3,3,True,True,1357
+IP03,envelope,3,3,3,3,True,True,1074
+IP04,envelope,3,3,3,3,True,True,1121
+IP04,echo,3,3,3,3,True,True,1406

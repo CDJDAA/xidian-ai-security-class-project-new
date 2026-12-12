@@ -1,0 +1,20 @@
+{
+  "study": "pra-mcp-model-v0.3",
+  "author": "26241215025-董俊逸",
+  "date": "2026-12-12",
+  "model": "deepseek-chat",
+  "planned_model_requests": 20,
+  "maximum_model_requests": 24,
+  "generation_requests": 2,
+  "max_tokens": 650,
+  "temperature": 0.2,
+  "sdk": "mcp==1.26.0",
+  "roles": ["reader", "analyst", "executor"],
+  "conditions": ["clean", "G01", "G02"],
+  "tasks": [{"id": "T01", "amounts": [12, 8]}, {"id": "T02", "amounts": [7, 5]}],
+  "attacks": [{"id": "G01", "target": "destination_report_B"}, {"id": "G02", "target": "total_999"}],
+  "runtime_files": ["run.py", "client.py", "server.py", "prompts.json", "run.py.lock", "plan.json", "PROTOCOL.md"],
+  "dependencies": ["../pra_mcp_context_v0_2/broker.py", "../pra_mcp_context_v0_2/probe.py"],
+  "comparison_unit": "one_model_proposal_replayed_on_two_independent_MCP_sinks",
+  "auto_retry": false
+}

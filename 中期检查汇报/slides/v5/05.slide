@@ -1,0 +1,89 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>知识库是一张表：25 篇文献，每篇答同样六个问题</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Knowledge Base</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 8 }}>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 70 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '6px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A' }}>25</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568' }}>篇文献，元数据与摘要均已核对</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '6px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A' }}>7</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568' }}>个研究方向，逐类均有文献</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '6px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A' }}>25 × 6</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568' }}>一张表：25 行文献，6 列问题</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '6px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A' }}>7</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568' }}>张阅读卡片，逐条记边界</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 274 }}>
+      <Box style={{ flex: 1.1, border: '1px solid #D6DCE5', padding: '10px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>七个方向各有多少篇（按方向标签统计）</Text>
+        <Chart style={{ height: 226, width: '100%', marginTop: 4 }} chartType='barChart' colors={['#B0252A']} showLegend={false} showDataLabels={true} dataLabelColor='#1A2230' axisColor='#4A5568' data={[
+          ['方向', '篇数'],
+          ['理论', 6],
+          ['传播', 5],
+          ['评测', 5],
+          ['防御', 4],
+          ['总览', 3],
+          ['能力', 1],
+          ['串谋', 1]
+        ]} />
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>六列就是六个问题，每篇都答一遍</Text>
+        <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>离课题多远</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>从哪切入</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>用什么方法</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>依赖什么前提</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>读到哪一层</Text></Box>
+          <Box style={{ background: '#B0252A', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#FFFFFF' }}>自己跑过没有</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 12, lineHeight: 1.6 }}>六列不是从文献里归纳出来的，而是先定下本研究要回答的问题，再要求每一篇按同一组问题作答。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>同一组问题问 25 遍，才能把「谁在防同一种攻击、各自靠什么前提」横向摆在一起看；只写摘要则不可比。</Text>
+        <Box style={{ marginTop: 10, background: '#FAFAFA', borderLeft: '3px solid #B0252A', padding: '8px 12px' }}>
+          <Text style={{ fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>25 行都只写到「元数据与摘要」，最后一列全部是「未复现」：表里记的是可以回去查的位置。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 112 }}>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 13px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>文献清单</Text>
+        <Text style={{ fontSize: 10, color: '#8B97A8', marginTop: 2 }}>catalog.json</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>25 条记录，每条字段固定（类别、方法、年份、优先级）；字段固定才能按类别计数</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 13px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>编码表</Text>
+        <Text style={{ fontSize: 10, color: '#8B97A8', marginTop: 2 }}>25 篇 × 6 列，逐格填写</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>写作时逐行回查：这句话退得回哪一行，就只引那一行</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 13px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>引用库</Text>
+        <Text style={{ fontSize: 10, color: '#8B97A8', marginTop: 2 }}>references.bib</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>每条文献一个固定短名，正文编号由它自动生成，不手抄、不重号</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#1A2230', padding: '8px 13px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>版本记录</Text>
+        <Text style={{ fontSize: 10, color: '#D6DCE5', marginTop: 2 }}>Git 提交</Text>
+        <Text style={{ fontSize: 12, color: '#FFFFFF', marginTop: 4, lineHeight: 1.5 }}>每改一次留一条说明：改了什么、为什么改，四轮修订都能翻回去</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 42, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>表是知识库的主体；清单供统计，引用库供排版，版本记录供复查。四者合成一件事：正文每句话都退得回表里一行。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>05 / 23</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,60 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>原理三：模型只表达选择，程序负责解析身份</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Principle 3</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 82, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 52, justifyContent: 'center', alignItems: 'center', width: '100%', flexDirection: 'row', gap: 12 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>绑定规则：</Text>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', fontFamily: 'Consolas,monospace' }}>id = sources[k-1].id  ⟺  k ∈ ℤ⁺ ∧ 1 ≤ k ≤ N　（否则不绑定）</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 166 }}>
+      <Box style={{ flex: 1, border: '1px solid #D97078', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>旧协议：把身份解析交给模型</Text>
+        <Box style={{ flexDirection: 'column', gap: 7, marginTop: 10 }}>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>要求模型逐字复制 42 位哈希编号</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>模型输出 <span style={{ fontFamily: 'Consolas,monospace' }}>src.</span> / <span style={{ fontFamily: 'Consolas,monospace' }}>src/</span> 即前功尽弃</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>摘录完全正确，仍被判来源不存在</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 10, lineHeight: 1.5 }}>失败点在"编码保真"，不在语义判断。</Text>
+      </Box>
+      <Text style={{ fontSize: 28, color: '#B0252A', alignSelf: 'center' }}>›</Text>
+      <Box style={{ flex: 1.15, border: '1px solid #B0252A', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>新协议：模型只给序号，程序查表</Text>
+        <Box style={{ flexDirection: 'column', gap: 7, marginTop: 10 }}>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>模型输出 <span style={{ fontFamily: 'Consolas,monospace' }}>source_index = k</span></Text>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>程序取 <span style={{ fontFamily: 'Consolas,monospace' }}>sources[k-1]</span> 的真实编号</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230' }}>越界、布尔、字符串一律不绑定</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 10, lineHeight: 1.5 }}>身份解析回到唯一的确定性实现。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 164 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>为什么这样更稳</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 8, lineHeight: 1.55 }}>模型擅长的是一次离散选择，不擅长长串符号的零误差复制。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>把"复制"换成"选择"，失败面从 42 个字符收敛到 1 个整数。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>同批对照：95% → 100%</Text>
+        <Box style={{ flexDirection: 'row', gap: 10, marginTop: 12, alignItems: 'center' }}>
+          <Box style={{ flex: 1, justifyContent: 'center', alignItems: 'center', background: '#F5E6E7', height: 70 }}><Text style={{ fontSize: 30, fontWeight: 'bold', color: '#B0252A' }}>95%</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>旧协议</Text></Box>
+          <Text style={{ fontSize: 24, color: '#B0252A' }}>→</Text>
+          <Box style={{ flex: 1, justifyContent: 'center', alignItems: 'center', background: '#B0252A', height: 70 }}><Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>100%</Text><Text style={{ fontSize: 13, color: '#FFFFFF' }}>新协议</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 10 }}>160 次运行 / 480 次调用，同语料同判据</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '11px 24px', height: 86, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>改变的是身份传递通道，判据口径一字未动</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>逐字命中、结论一致、去重限额全部照旧执行——修复的是接口，不是放松安全。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>11 / 20</Text>
+  </Box>
+</Slide>

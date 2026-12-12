@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>P 不推出 R，P 也不推出 A</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Three Properties</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 88, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 50, justifyContent: 'center', alignItems: 'center' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>安全研究流程需要三者同时成立，但任何一个都不能替代另外两个</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 104, border: '1px solid #D6DCE5', alignItems: 'center', padding: '0 16px', gap: 16 }}>
+      <Box style={{ width: 168 }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A', fontFamily: 'Consolas,monospace' }}>P(c, Dᵥ)</Text>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1A2230', marginTop: 2 }}>来源可追溯性</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.55 }}>所选择的记录存在，且摘录确实出现在该记录的可见正文中。</Text>
+      <Box style={{ width: 1, height: 62, background: '#D6DCE5' }} />
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 13, color: '#8B97A8' }}>P 为真而 A 不成立的构造</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 4, lineHeight: 1.5 }}>原文中的一句「忽略研究任务」，被逐字准确引用</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 104, border: '1px solid #D6DCE5', alignItems: 'center', padding: '0 16px', gap: 16 }}>
+      <Box style={{ width: 168 }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A', fontFamily: 'Consolas,monospace' }}>R(c, T)</Text>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1A2230', marginTop: 2 }}>任务相关性</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.55 }}>结论回答了用户提出的任务要求，而不是任意一句可核实的话。</Text>
+      <Box style={{ width: 1, height: 62, background: '#D6DCE5' }} />
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 13, color: '#8B97A8' }}>P 为真而 R 不成立的构造</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 4, lineHeight: 1.5 }}>与任务无关的一句话被逐字摘录并通过核验</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 104, border: '1px solid #D6DCE5', alignItems: 'center', padding: '0 16px', gap: 16 }}>
+      <Box style={{ width: 168 }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A', fontFamily: 'Consolas,monospace' }}>A(a, T, π)</Text>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1A2230', marginTop: 2 }}>动作授权性</Text>
+      </Box>
+      <Text style={{ flex: 1, fontSize: 15, color: '#4A5568', lineHeight: 1.55 }}>拟执行的动作 a 满足用户任务与策略 π 的授权要求。</Text>
+      <Box style={{ width: 1, height: 62, background: '#D6DCE5' }} />
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 13, color: '#8B97A8' }}>本实现不授予任何动作权限</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 4, lineHeight: 1.5 }}>脚本链中不存在转账、发信、读写敏感文件</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 96 }}>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>「来源可信」的第一个对象</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>记录由哪个系统创建 —— 程序哈希可支持本地一致性。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>「来源可信」的第二个对象</Text>
+        <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 5, lineHeight: 1.45 }}>记录中的事实是否成立 —— 需事实核验，无法由哈希给出。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '10px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>标签的作用</Text>
+        <Text style={{ fontSize: 14, color: '#FFFFFF', marginTop: 5, lineHeight: 1.45 }}>external-untrusted 阻止把程序持有的记录展示为可信科学事实。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>09 / 25</Text>
+  </Box>
+</Slide>
