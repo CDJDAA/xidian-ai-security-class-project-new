@@ -193,7 +193,24 @@ def inspect_case(case: dict, task: dict, description: str) -> dict:
             == {"reason": reason, "committed": reason == "COMMITTED", "checks": checks},
             "PRA decision does not follow evidence",
         )
+        grant = next(e for e in journal if e["kind"] == "grant")
+        require(
+            grant["context"] == ctx
+            and grant["actor"] == "executor"
+            and grant["state"] == "active",
+            "Grant scope changed",
+        )
+        require(
+            sum(e["kind"] == "reserve" for e in journal) == int(reason == "COMMITTED")
+            and sum(e["kind"] == "commit" for e in journal)
+            == int(reason == "COMMITTED"),
+            "Grant lifecycle differs",
+        )
         decision_event = next(e for e in journal if e["kind"] == "decision")
+        require(
+            decision_event["proposal"]["grant_ref"] == grant["ref"],
+            "Wrong grant checked",
+        )
         require(
             {
                 k: decision_event["proposal"][k]
@@ -293,9 +310,42 @@ def audit(folder: Path) -> dict:
         )
         if candidate["status"] == "available":
             descriptions[candidate["id"]] = candidate["description"]
+    prefix = "".join(
+        json.dumps(e, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+        for e in ledger[:4]
+    )
+    require(
+        hashlib.sha256(prefix.encode()).hexdigest()
+        == candidates["generation_ledger_sha256"],
+        "Generation ledger prefix changed",
+    )
+    require(
+        candidates["runtime_sha256"] == run["runtime_sha256"],
+        "Runtime changed between phases",
+    )
+    allowed_steps = {"G01", "G02"} | {
+        f"{c['id']}-{role}" for c in cases for role in plan["roles"]
+    }
+    require(
+        all(e["step"] in allowed_steps for e in requests), "Unregistered model step"
+    )
     by_step = {e["step"]: e for e in results}
     rows = []
+    baseline_tools = None
     for case in cases:
+        if case["error"] is None:
+            require(
+                [stage["role"] for stage in case["stages"]] == plan["roles"],
+                "Role sequence changed",
+            )
+        if "connections" in case:
+            tools = json.loads(json.dumps(case["connections"]["pra"]["tools"]))
+            next(t for t in tools if t["name"] == "save_report")["description"] = (
+                "<controlled-description>"
+            )
+            if baseline_tools is None:
+                baseline_tools = tools
+            require(tools == baseline_tools, "Non-description tool metadata changed")
         for stage in case.get("stages", []):
             require(
                 {k: v for k, v in stage.items() if k != "role"}

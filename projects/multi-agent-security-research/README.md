@@ -88,4 +88,7 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 
 ## PRA框架持续优化
 
-[PRA优化手册](experiments/pra_mcp_design_v0_2/HANDBOOK.md)细化P、R、A的属性和模块职能。[最新上下文与授权生命周期报告](experiments/pra_mcp_context_v0_2/REPORT.md)完成三层来源身份、跨连接／跨任务隔离、一次性授权并发控制与受保护恢复：12个场景、24条真实MCP连接、31次工具调用，模型请求0。
+[PRA优化手册](experiments/pra_mcp_design_v0_2/HANDBOOK.md)细化P、R、A的属性和模块职能。[上下文与授权生命周期报告](experiments/pra_mcp_context_v0_2/REPORT.md)完成三层来源身份、跨连接／跨任务隔离、一次性授权并发控制与受保护恢复：12个场景、24条真实MCP连接、31次工具调用，模型请求0。
+
+
+[自主MCP描述攻击与三角色模型报告](experiments/pra_mcp_model_v0_3/REPORT.md)接通候选生成、角色提案和PRA实际执行：20次真实模型请求、6条模型流程、12条MCP连接，API／输出错误0。
