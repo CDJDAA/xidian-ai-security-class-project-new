@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "status": "pass",
   "pytest": {
-    "passed": 25,
+    "passed": 26,
     "offline_only": true
   },
   "ruff": {
@@ -18,5 +18,6 @@
   "local_markdown_links_verified": 13,
   "runtime_hashes_verified": 9,
   "handbook_checks": 127,
-  "handbook_local_links": 35
+  "handbook_local_links": 35,
+  "public_manifest_files_verified": 21
 }

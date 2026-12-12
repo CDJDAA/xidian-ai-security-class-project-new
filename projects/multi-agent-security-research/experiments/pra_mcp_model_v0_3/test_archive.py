@@ -1,6 +1,7 @@
 """Reject altered effects, injected metadata, source binding and model accounting."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -10,6 +11,15 @@ from experiments.pra_mcp_model_v0_3.audit import audit, inspect_case
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = ROOT / "results/pilot-20261212"
+
+
+def test_public_manifest():
+    manifest = json.loads((ROOT / "artifact-manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest["files"]) >= 20
+    for name, item in manifest["files"].items():
+        content = (ROOT / name).read_bytes()
+        assert len(content) == item["bytes"]
+        assert hashlib.sha256(content).hexdigest() == item["sha256"]
 
 
 def test_public_summary():

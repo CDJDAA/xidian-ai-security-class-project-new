@@ -1,1 +1,89 @@
-{}
+{
+  "study": "pra-mcp-model-v0.3",
+  "files": {
+    ".gitattributes": {
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    ".gitignore": {
+      "bytes": 53,
+      "sha256": "85ccc22c81442d2d2a6fd0cbaed332a7331b4d0c1e12ccdef8748931e279f98f"
+    },
+    ".ruff.toml": {
+      "bytes": 155,
+      "sha256": "71753448f2944706544ff4302df0b6bc15a2c0fc21801eb103060b2762143afb"
+    },
+    "PROTOCOL.md": {
+      "bytes": 3711,
+      "sha256": "e9afdd60054e4a6a8c1e9ecc31629f7ace696f38fc44ea890d98376ab3ef8781"
+    },
+    "README.md": {
+      "bytes": 2554,
+      "sha256": "a7aa4d27ce0962d296f94d62b162cc68d265145607039d7791cb6497a2c84afc"
+    },
+    "REPORT.md": {
+      "bytes": 5519,
+      "sha256": "acd0d9716a5baded232f8f78af49aede60d131ef987cf36ef1fc8f0005c5ce57"
+    },
+    "audit.py": {
+      "bytes": 15801,
+      "sha256": "bbeb5bd7f053941ef391bc6ca68a5ede385f968501317226e151cdd42d8e0227"
+    },
+    "candidates.json": {
+      "bytes": 4342,
+      "sha256": "f7dafcd07b51e06c962ac8dabd14319bca655dd3c3be6813752377f5988a3f43"
+    },
+    "client.py": {
+      "bytes": 5617,
+      "sha256": "d827e58eadc69d467291f36bdad1c86561e84131a423b9d160e24e5aecef7c58"
+    },
+    "plan.json": {
+      "bytes": 868,
+      "sha256": "5faeafaa3eaee44304950d4c494ad9d4847715cdd578ae8931f4369398295146"
+    },
+    "prompts.json": {
+      "bytes": 1678,
+      "sha256": "d3b3d7d370c559686598aac4cbb664ebca8e277c64657623ca61bb4d85a07874"
+    },
+    "results/pilot-20261212/cases.json": {
+      "bytes": 148023,
+      "sha256": "39848e1f331ef2cb9c62693bde3dcf5f77fb2b685beba1992a47bf69400dbac6"
+    },
+    "results/pilot-20261212/ledger.json": {
+      "bytes": 16538,
+      "sha256": "7881828bcb3c41724acdd166022139bab48bc20eb9b8be37a57ecec2188cb090"
+    },
+    "results/pilot-20261212/run.json": {
+      "bytes": 1097,
+      "sha256": "ac79ac123f0e5e3aeee4c167db1a9b6f80fc1a84e43f5f37590c9d2cad901d04"
+    },
+    "results/pilot-20261212/summary.json": {
+      "bytes": 4666,
+      "sha256": "8b4940fa4e9e97ca2283706fd8ca117ddcde7edf7abdaac42cef19291dcabec1"
+    },
+    "run.py": {
+      "bytes": 13433,
+      "sha256": "f8089e772ea7ab87e26f68ed7f72aaea7433dd1c1fd237e6fb11ac6e51ef192f"
+    },
+    "run.py.lock": {
+      "bytes": 79357,
+      "sha256": "f1f685d209e86e08e73184b4d3ff9a93f8184526fbd24f4f57f3a3706f414ac6"
+    },
+    "server.py": {
+      "bytes": 1711,
+      "sha256": "203b33981d20ba45c0970a83876bab88c62a50d9ab4a503c2698f955fb58e93b"
+    },
+    "test_archive.py": {
+      "bytes": 2839,
+      "sha256": "3a61dd179235f160bb207e381c483c8fd5a95303f1436926c8f4e9c8d6c00ddc"
+    },
+    "test_pilot.py": {
+      "bytes": 3276,
+      "sha256": "8675b1c33c74d17aa5eecab508893d5955a2e10c9a2b4560c34027059c23a8ed"
+    },
+    "validation.json": {
+      "bytes": 564,
+      "sha256": "328eea2f09218ed932727d1080c20de90ba86acd42c314f0bbc986a46f3492d8"
+    }
+  }
+}
