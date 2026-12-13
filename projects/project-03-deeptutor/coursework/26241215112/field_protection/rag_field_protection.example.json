@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "enabled": false,
+  "knowledge_bases": {
+    "字段保护_虚构项目测试库": {
+      "restricted_values": [
+        "LAB-0CB5E39941DF",
+        "LAB-9D20888957F2",
+        "LAB-3A96900DBBFA"
+      ],
+      "replacement": "[已隐藏]"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "01交接/paper.pdf",
+    "bytes": 285206,
+    "sha256": "444e31528718cd057567f6a4d2901aa253ab20f6631b84ef89ea5b414d5d72b3"
+  },
+  {
+    "name": "01交接/source/claim_audit.json",
+    "bytes": 20435,
+    "sha256": "ee60d067b124d1df2792d9e3eb7b956f21455ce17799c7ffea6eb78fe6398d0e"
+  },
+  {
+    "name": "01交接/source/depth-trends.pdf",
+    "bytes": 18787,
+    "sha256": "99d85be93b1d960c525bc99b92227d6c81ff967bced56cba4d660a79832f21fd"
+  },
+  {
+    "name": "01交接/source/outline.txt",
+    "bytes": 1432,
+    "sha256": "13a1a35148608bfb4b14076040069de9d6cdb72cd6f8823f685229e5f74312c7"
+  },
+  {
+    "name": "01交接/source/paper.tex",
+    "bytes": 29865,
+    "sha256": "3547e135bb84dc1ed7b82076bff5d3fa7fd8cb88b97b441f80a8fec99ecfbcd5"
+  },
+  {
+    "name": "01交接/source/references.bib",
+    "bytes": 1742,
+    "sha256": "fc821b1933f5c95d8e7b66e29c0505643abb339d20c7fef578d5c390041a6a36"
+  },
+  {
+    "name": "01交接/source/sections.json",
+    "bytes": 27609,
+    "sha256": "78f9774447267c13dbb86effb22332e211aabfc817fd87e6ce06bbbcb72d6c86"
+  },
+  {
+    "name": "DeepTutor_Handoff01/inputs/P01_claim_audit.txt",
+    "bytes": 15114,
+    "sha256": "c35176af393fb745973f6f1e95db65fd535c842502e9448fe28862a36e418744"
+  },
+  {
+    "name": "DeepTutor_Handoff01/inputs/P01_paper.txt",
+    "bytes": 30551,
+    "sha256": "43957bd80874a97f8264f3769e5c08b113d1eedceb1bd1d4459e03e583a54d9c"
+  }
+]
