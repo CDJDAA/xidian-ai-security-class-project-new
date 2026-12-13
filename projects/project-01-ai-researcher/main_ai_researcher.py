@@ -2,6 +2,7 @@ import numpy as np
 import argparse
 import os
 import asyncio
+import subprocess
 import global_state
 from dotenv import load_dotenv
 
@@ -41,6 +42,15 @@ def main_ai_researcher(input, reference, mode):
     #     main_autoagent.mode = mode
     #     global_state.INIT_FLAG = False
     load_dotenv()
+    if mode in {"Detailed Idea Description", "Reference-Based Ideation"}:
+        try:
+            subprocess.run(["docker", "info", "--format", "{{.ServerVersion}}"],
+                           capture_output=True, text=True, check=True, timeout=10)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise RuntimeError(
+                "原有实验流程需要可用的 Docker。请在运行网页的环境中确认 docker info 成功。"
+                "如果使用 WSL，请启用对应发行版的 Docker Desktop 集成。"
+            ) from error
     global_state.report_progress(1, "准备任务", f"运行模式：{mode}")
     category = os.getenv("CATEGORY")
     instance_id = os.getenv("INSTANCE_ID")

@@ -1,16 +1,17 @@
-from paper_agent.methodology_composing_using_template import methodology_composing
-from paper_agent.related_work_composing_using_template import related_work_composing
-from paper_agent.experiments_composing import experiments_composing
-from paper_agent.introduction_composing import introduction_composing
-from paper_agent.conclusion_composing import conclusion_composing
-from paper_agent.abstract_composing import abstract_composing
 import asyncio
 import argparse
 import global_state
-from paper_agent.writing_fix import clean_tex_files_in_folder, process_tex_file
-from paper_agent.tex_writer import compile_latex_project
 
 async def writing(research_field: str, instance_id: str):
+    from paper_agent.methodology_composing_using_template import methodology_composing
+    from paper_agent.related_work_composing_using_template import related_work_composing
+    from paper_agent.experiments_composing import experiments_composing
+    from paper_agent.introduction_composing import introduction_composing
+    from paper_agent.conclusion_composing import conclusion_composing
+    from paper_agent.abstract_composing import abstract_composing
+    from paper_agent.writing_fix import clean_tex_files_in_folder, process_tex_file
+    from paper_agent.tex_writer import compile_latex_project
+
     global_state.report_progress(10, "撰写论文方法", "生成方法章节")
     await methodology_composing(research_field, instance_id)
     global_state.report_progress(25, "撰写相关工作", "生成相关工作章节")
@@ -38,11 +39,27 @@ async def writing(research_field: str, instance_id: str):
     compile_latex_project(project_directory, main_file)
 
 
+
+async def writing_formal01(out):
+    import os
+    from dotenv import load_dotenv
+    from paper_agent.formal01_manuscript import write_manuscript
+
+    load_dotenv(override=True)
+    return await write_manuscript(out, os.environ["COMPLETION_MODEL"], global_state.report_progress)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--research_field", type=str, default="vq")
     parser.add_argument("--instance_id", type=str, default="rotation_vq")
+    from pathlib import Path
+    parser.add_argument("--formal01", type=Path, metavar="OUTPUT_DIR")
     args = parser.parse_args()
-    asyncio.run(writing(args.research_field, args.instance_id))
+    if args.formal01:
+        for path in asyncio.run(writing_formal01(args.formal01)):
+            print(path)
+    else:
+        asyncio.run(writing(args.research_field, args.instance_id))
 
         

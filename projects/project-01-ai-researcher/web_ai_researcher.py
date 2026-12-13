@@ -15,12 +15,190 @@ import random
 import html
 import global_state
 import base64
+from pathlib import Path
+import tempfile
+import zipfile
+from topk_workflow import INPUT as TOPK_INPUT, ROOT as PROJECT_ROOT, export_session, load_session
+from topk_assistant import ORIGINS, QUESTIONS, audit, trace
+from dataclasses import asdict
+import csv
+
+TOPK_WEB_DIR = PROJECT_ROOT / "tmp" / "topk_web"
+
+
+def course_session(brief, literature, basic=None, origin="prior"):
+    return load_session(
+        Path(brief) if brief else TOPK_INPUT / "research_brief.md",
+        Path(literature) if literature else TOPK_INPUT / "literature_evidence.csv",
+        Path(basic) if basic else None, origin=origin,
+    )
+
+
+def course_bundle(session, selected=None):
+    """Keep each request's data and downloadable artifacts separate."""
+    TOPK_WEB_DIR.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="run-", dir=TOPK_WEB_DIR) as temp:
+        work = Path(temp)
+        files = export_session(session, work, selected=selected)
+        preview = (work / "topk_analysis.md").read_text(encoding="utf-8")
+        # NamedTemporaryFile gives concurrent requests separate archive names.
+        with tempfile.NamedTemporaryFile(suffix=".zip", prefix="topk-",
+                                         dir=TOPK_WEB_DIR, delete=False) as bundle:
+            with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for path in files:
+                    archive.write(path, path.name)
+        return preview, bundle.name
+
+
+def bundle_formal01(author):
+    TOPK_WEB_DIR.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="formal01-", dir=TOPK_WEB_DIR) as work:
+        files = author(Path(work))
+        with tempfile.NamedTemporaryFile(suffix=".zip", prefix="formal01-",
+                                         dir=TOPK_WEB_DIR, delete=False) as bundle:
+            with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for path in files:
+                    archive.write(path, path.name)
+        return bundle.name
+
+
+def write_formal01_paper():
+    from asyncio import run
+    from paper_agent.writing import writing_formal01
+
+    archive = bundle_formal01(lambda out: run(writing_formal01(out)))
+    return gr.update(value=archive, visible=True), archive
+
+
+def revise_formal01_paper(section, instruction, previous):
+    from asyncio import run
+    from paper_agent.formal01_manuscript import revise_manuscript
+
+    if not instruction or not instruction.strip():
+        raise gr.Error("请输入修改意见。")
+    load_dotenv(TOPK_INPUT.parent.parent / ".env", override=True)
+    names = ("sections.json", "outline.txt", "claim_audit.json")
+    if previous:
+        with zipfile.ZipFile(previous) as archive:
+            section_text, outline, audit_text = (archive.read(name).decode("utf-8") for name in names)
+    else:
+        baseline = PROJECT_ROOT / "topk_output" / "formal01-english"
+        if not all((baseline / name).is_file() for name in names):
+            raise gr.Error("请先生成一版英文论文，再修改章节。")
+        section_text, outline, audit_text = ((baseline / name).read_text(encoding="utf-8")
+                                             for name in names)
+    try:
+        archive = bundle_formal01(lambda out: run(revise_manuscript(
+            out, os.environ["COMPLETION_MODEL"], section, instruction,
+            json.loads(section_text), outline, json.loads(audit_text),
+        )))
+    except (ValueError, OSError, RuntimeError) as error:
+        raise gr.Error(str(error)) from error
+    return gr.update(value=archive, visible=True), archive
+
+
+def load_research_example():
+    from paper_agent.research_manuscript import formal01_example
+
+    prompt, references, data = formal01_example()
+    return prompt, references, None, data, "已加载 RAG Top-k 示例数据（formal01）。"
+
+
+def run_research_workbench(prompt, references, file_path, sample, progress=gr.Progress()):
+    from asyncio import run
+    from paper_agent.research_manuscript import load_csv, write_research_paper
+
+    try:
+        if not file_path and not sample:
+            raise ValueError("请上传已有实验结果，或先加载 RAG Top-k 示例。")
+        data = load_csv(file_path) if file_path else sample
+        load_dotenv(PROJECT_ROOT / ".env", override=True)
+        model = os.getenv("COMPLETION_MODEL")
+        if not model:
+            raise ValueError("请先在环境设置中配置写作模型。")
+        TOPK_WEB_DIR.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="research-", dir=TOPK_WEB_DIR))
+        files = run(write_research_paper(work, prompt or "", references or "", data, model, progress))
+        package = work / "research-paper.zip"
+        with zipfile.ZipFile(package, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for path in files:
+                archive.write(path, path.name)
+        return "完成。可下载英文 PDF 和论文源包。", [
+            str(work / "paper.pdf"), str(package),
+        ]
+    except (ValueError, OSError, csv.Error) as error:
+        raise gr.Error(str(error)) from error
+
+
+def run_course_topk(brief, literature, basic):
+    return course_bundle(course_session(brief, literature, basic))
+
+
+def format_course_answer(result, rows):
+    lines = [result["question"], f"判断：{result['status']}。{result['gap']}"]
+    for label, key in (("支持该判断的发现", "findings"), ("相关证据（不等于直接对照）", "context")):
+        if result[key]:
+            lines.append(f"\n{label}：")
+        for card in result[key]:
+            locations = "；".join(f"{r.ref} {r['source_id']} / {r['locator']}"
+                                for r in rows if r["evidence_id"] in card["evidence_ids"])
+            lines.append(f"- [{ORIGINS[card['origin']]}] {card['statement']} [{locations}]")
+    return "\n".join(lines)
+
+
+def ask_course_literature(brief, literature, question):
+    try:
+        _, rows, cards = course_session(brief, literature)
+        result = audit(question, rows, cards, literature_only=True)
+        return format_course_answer(result, rows), result["plan"]
+    except (OSError, ValueError, csv.Error) as err:
+        return f"无法回答：{err}", ""
+
+
+def analyze_course_inputs(brief, literature, basic, origin, question, use_formal01=False):
+    try:
+        if use_formal01 and basic:
+            raise ValueError("请选择 formal01 或上传一份 Basic 汇总表。")
+        if use_formal01:
+            basic, origin = TOPK_INPUT / "basic_results.csv", "course"
+        session = course_session(brief, literature, basic, origin)
+        _, rows, cards = session
+        result = audit(question, rows, cards)
+        inspected = [asdict(c) for c in cards]
+        inspected.extend(audit("joint", rows, cards)["findings"])
+        choices = [(f"[{ORIGINS[c['origin']]}] {c['id']} · {c['statement'][:72]}", c["id"])
+                   for c in inspected]
+        eligible = {c.id for c in cards if c.origin != "simulated"}
+        paper = [choice for choice in choices if choice[1] in eligible]
+        preview = format_course_answer(result, rows) + f"\n\n建议：{result['next_step']}"
+        return session, preview, gr.update(choices=choices, value=None), gr.update(
+            choices=paper, value=[value for _, value in paper]), "", "", None
+    except (OSError, ValueError, csv.Error) as err:
+        return (None, f"无法分析：{err}", gr.update(choices=[], value=None),
+                gr.update(choices=[], value=[]), "", "", None)
+
+
+def course_trace(session, identifier):
+    if not session or not identifier:
+        return ""
+    _, rows, cards = session
+    available = [asdict(c) for c in cards] + audit("joint", rows, cards)["findings"]
+    return next((trace(c, rows) for c in available if c["id"] == identifier), "")
+
+
+def export_course_selection(session, selected):
+    if not session:
+        return "请先分析结果。", None
+    if not selected:
+        return "请至少选择一条可入稿证据。", None
+    try:
+        _, archive = course_bundle(session, selected)
+        return "已导出：论文只纳入所选的非模拟证据。", archive
+    except (OSError, ValueError, csv.Error) as err:
+        return f"无法导出：{err}", None
 
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
-# If you want to use proxy, please uncomment the following lines
-os.environ['https_proxy'] = 'http://100.68.161.73:3128'
-os.environ['http_proxy'] = 'http://100.68.161.73:3128'
 os.environ['no_proxy'] = 'localhost,127.0.0.1,0.0.0.0'
 
 def setup_path():
@@ -1090,7 +1268,7 @@ def create_ui():
                 updated_index
             )
 
-    with gr.Blocks(theme=gr.themes.Soft(primary_hue="amber")) as app:
+    with gr.Blocks(theme=gr.themes.Soft(primary_hue="teal", neutral_hue="slate")) as app:
     #     gr.HTML("""
     #             <script>
     #             function scrollToBottom() {
@@ -1103,23 +1281,12 @@ def create_ui():
     #             """)
 
 
-        image_base64 = get_base64_image("assets/logo.png")
-
-        gr.HTML(
-            f"""
-            <div style="display: flex; align-items: center; gap: 16px;">
-                <img src="{image_base64}" alt="模型图片" style="width: 100px; height: auto;">
-                <div style="display: flex; flex-direction: column;">
-                    <h2 style="margin: 0;">AI-Researcher: Autonomous Scientific Innovation</h2>
-                    <br>
-                    <p style="margin: 0;">Welcome to AI-Researcher🤗 AI-Researcher introduces a revolutionary breakthrough in Automated</p>
-                    <p style="margin: 0;">Scientific Discovery🔬, presenting a new system that fundamentally Reshapes the Traditional Research Paradigm.</p>
-                </div>
-            </div>
-            """
-        )
-
-
+        gr.HTML("""
+            <header class="research-masthead">
+                <span class="research-wordmark">AI-Researcher</span>
+                <span class="research-masthead-label">课程研究工作台</span>
+            </header>
+        """)
 
         # 添加自定义CSS
         gr.HTML("""
@@ -1127,7 +1294,7 @@ def create_ui():
             /* 聊天容器样式 */
 
             body, html, * {
-                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-family: 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
             }
                 
             .chat-container .chatbot {
@@ -1445,231 +1612,417 @@ def create_ui():
                 50% { opacity: 0.5; }
                 100% { opacity: 1; }
             }
-            body, html {
-                background-color: #FFF7ED !important;  /* ✅ 页面整体背景 */
+            .research-masthead {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 3px 16px;
+                border-bottom: 1px solid var(--border-color-primary);
             }
+            .research-wordmark {
+                color: var(--body-text-color);
+                font-size: 1.15rem;
+                font-weight: 750;
+                letter-spacing: -0.035em;
+            }
+            .research-masthead-label {
+                color: var(--body-text-color-subdued);
+                font-size: .83rem;
+            }
+            #research-tabs { width: 100%; }
+            #research-tabs > .tab-nav {
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .course-hero {
+                padding: clamp(22px, 4vw, 40px);
+                border-radius: 18px;
+                background: linear-gradient(112deg, #102b32 0%, #16464a 72%, #1d5e59 100%);
+                color: #f1fcf9;
+            }
+            .course-hero h1 {
+                margin: 0 0 10px;
+                color: inherit !important;
+                font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+                line-height: 1.18;
+                letter-spacing: -0.035em;
+            }
+            .course-hero p { margin: 0; color: #cbe5df; font-size: .96rem; }
+            #course-workbench, #research-workbench-panels { margin-top: 8px; align-items: start; gap: 16px; }
+            .course-panel {
+                border: 1px solid var(--border-color-primary) !important;
+                border-radius: 15px !important;
+                padding: 16px !important;
+                background: var(--block-background-fill) !important;
+                gap: 12px !important;
+            }
+            .course-heading h2 {
+                margin: 0 !important;
+                font-size: 1.09rem !important;
+                letter-spacing: -0.015em;
+            }
+            .course-panel textarea { line-height: 1.6; }
+            .course-panel .course-action { min-height: 42px; }
+            .course-panel .course-download { min-width: 0; }
+            .course-section-divider {
+                border-top: 1px solid var(--border-color-primary);
+                padding-top: 14px;
+                margin-top: 4px !important;
+            }
+            .course-panel .course-upload { max-height: 140px; overflow: auto; }
             </style>
             """)
 
-        with gr.Row():
-            with gr.Column(scale=0.5):
-                question_input = gr.Textbox(
-                    lines=5,
-                    max_lines=10,
-                    placeholder="Please enter your questions...",
-                    label="Prompt",
-                    elem_id="question_input",
-                    show_copy_button=True,
-                    # elem_classes="scrolling-textbox",
-                    value="Write a hello world python file and save it in local file",
-                )
+        with gr.Tabs(elem_id="research-tabs"):
+            with gr.TabItem("研究工作台", id="research-workbench"):
+                gr.HTML("""
+                    <section class="course-hero">
+                        <h1>研究工作台</h1>
+                        <p>用研究问题、参考文献和已有实验结果生成英文论文。</p>
+                    </section>
+                """)
+                research_sample = gr.State()
+                with gr.Row(elem_id="research-workbench-panels"):
+                    with gr.Column(scale=3, min_width=330, elem_classes="course-panel"):
+                        research_prompt = gr.Textbox(label="Prompt · 研究问题与实验设计", lines=6,
+                                                     placeholder="写明研究问题、数据来源、实验设置和指标定义。")
+                        research_references = gr.Textbox(label="Reference · 参考文献", lines=4,
+                                                          placeholder="每行一条。可填英文题名、DOI、URL 或已整理的文献信息。")
+                        research_results = gr.File(label="已有实验结果（CSV）", file_types=[".csv"],
+                                                   type="filepath", elem_classes="course-upload")
+                        gr.Markdown("CSV 必填列：`condition,metric,value`。可选 `unit,n`。"
+                                    "条件和指标请用英文，上传汇总数据即可。")
+                        with gr.Row():
+                            research_example = gr.Button("加载 RAG Top-k 示例")
+                            research_run = gr.Button("Run · 生成英文论文", variant="primary")
+                        research_source = gr.Textbox(label="数据来源", value="等待上传实验结果",
+                                                    interactive=False, show_copy_button=False)
+                    with gr.Column(scale=2, min_width=300, elem_classes="course-panel"):
+                        gr.Markdown("## 论文产物", elem_classes="course-heading")
+                        research_status = gr.Textbox(label="生成状态", value="等待开始", interactive=False)
+                        research_outputs = gr.File(label="下载 PDF 与论文源包", interactive=False,
+                                                   file_count="multiple")
+                research_example.click(load_research_example,
+                                       outputs=[research_prompt, research_references, research_results,
+                                                research_sample, research_source], queue=False)
+                research_results.upload(lambda: ("使用本次上传的用户实验结果。", None),
+                                        outputs=[research_source, research_sample], queue=False)
+                research_results.clear(lambda: "等待上传实验结果",
+                                       outputs=research_source, queue=False)
+                research_run.click(run_research_workbench,
+                                   [research_prompt, research_references, research_results, research_sample],
+                                   [research_status, research_outputs], concurrency_id="research-writing")
 
-                reference_input = gr.Textbox(
-                    lines=5,
-                    max_lines=10,
-                    placeholder="Please enter your reference papers...",
-                    label="Reference",
-                    elem_id="reference_input",
-                    show_copy_button=True,
-                    # elem_classes="scrolling-textbox",
-                    value="1. Attention is all you need. ",
-                )
 
-                # 增强版模块选择下拉菜单
-                # 只包含MODULE_DESCRIPTIONS中定义的模块
-                module_dropdown = gr.Dropdown(
-                    choices=list(MODULE_DESCRIPTIONS.keys()),
-                    value="Detailed Idea Description",
-                    label="Select Mode",
-                    interactive=True,
-                )
-
-                # 模块描述文本框
-                module_description = gr.Textbox(
-                    lines=3,
-                    max_lines=5,
-                    value=MODULE_DESCRIPTIONS["Detailed Idea Description"],
-                    label="Mode Description",
-                    interactive=False,
-                    elem_classes="module-info",
-                )
-
-                with gr.Row():
-                    run_button = gr.Button(
-                        "Run", variant="primary", elem_classes="primary"
+            with gr.TabItem("Conversation Record"):
+                # 添加对话记录显示区域
+                with gr.Group():
+                    log_display2 = gr.Chatbot(
+                        # value="No conversation records yet.",
+                        elem_id="chat-log",  # 添加 ID，供 JS 使用
+                        elem_classes="log-display"
                     )
 
-                status_output = gr.HTML(
-                    value="<span class='status-indicator status-success'></span> Ready",
-                    label="状态",
-                )
-                progress_output = gr.HTML(
-                    value="""
-                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-                            <strong>Ready</strong><span>0%</span>
-                        </div>
-                        <div style="height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden">
-                            <div style="width:0;height:100%;background:#f59e0b"></div>
-                        </div>
-                        <div style="margin-top:6px;color:#6b7280">Submit a task to begin</div>
-                        <div style="margin-top:4px;color:#9ca3af;font-size:12px">Progress reflects workflow stages, not an estimated remaining time.</div>
-                    </div>
-                    """,
-                    label="Progress",
-                )
-                # token_count_output = gr.Textbox(
-                #     label="令牌计数", interactive=False, elem_classes="token-count"
-                # )
+                    state = gr.State([])
+                    last_index = gr.State(0)
+                    scroll_trigger = gr.HTML("", visible=False)
 
-                # 示例问题
-                examples = [
-                    # [
-                    #     "1. **Task**: The proposed model is designed to address representation collapse in Vector Quantized (VQ) models, specifically in unsupervised representation learning and latent generative models applicable to modalities like image and audio data.\n\n2. **Core Techniques/Algorithms**: The methodology introduces a linear transformation layer applied to the code vectors in a reparameterization strategy that leverages a learnable latent basis, enhancing the optimization of the entire codebook rather than individual code vectors.\n\n3. **Purpose and Function of Major Technical Components**:\n   - **Encoder (f_θ)**: Maps input data (images or audio) into a continuous latent representation (z_e).\n   - **Codebook (C)**: A collection of discrete code vectors used for quantizing the latent representations.\n   - **Linear Transformation Layer (W)**: A learnable matrix that transforms the codebook vectors, optimizing the entire latent space jointly to improve codebook utilization during training.\n   - **Decoder (g_ϕ)**: Reconstructs the input data from the quantized representations.\n\n4. **Implementation Details**:\n   - **Key Parameters**:\n     - Learning rate (η): Commonly set to 1e-4.\n     - Commitment weight (β): Adjust according to data modality, e.g., set to 1.0 for images and 1000.0 for audio.\n   - **Input/Output Specifications**:\n     - **Input**: Raw data instances, such as images of size 128x128 or audio frames. \n     - **Output**: Reconstructed data (images or audio).\n   - **Important Constraints**: The codebook size should be large enough to capture the data complexity; experiments indicate sizes like 65,536 or larger are beneficial.\n\n5. **Step-by-Step Description of Component Interaction**:\n   - **Step 1**: Initialize the codebook (C) using a distribution (e.g., Gaussian) and freeze its parameters for initial training iterations.\n   - **Step 2**: For each data instance (x), compute the latent representation (z_e) using the encoder (f_θ).\n   - **Step 3**: Perform nearest code search to find the closest codebook vector to z_e using the distance metric. Use the selected code vector for reconstruction.\n   - **Step 4**: Reparameterize the selected code vector using the performed linear transformation (C * W), effectively treating both C and W in the optimization process.\n   - **Step 5**: Calculate the loss, which combines reconstruction loss (MSE between original and decoded output) and commitment loss to ensure effective use of the codebook.\n   - **Step 6**: Update only the linear layer (W) through gradient backpropagation, keeping C static throughout this phase to facilitate the joint training procedure.\n\n6. **Critical Implementation Details**:\n   - To prevent representation collapse, it is crucial to carefully set the learning rate so that the transformation matrix W can adapt without compromising the usefulness of the latent space.\n   - Keeping the codebook static during the initial phase speeds up the convergence while ensuring that the linear transformation can stretch and rotate the latent space effectively.\n   - Regularly evaluate the utilization percentage of the codebook during training iterations, aiming for near-complete usage (ideally 100%) to combat representation collapse actively.",
+                with gr.Row():
+                    # clear_logs_button2 = gr.Button("Clear Record", variant="secondary")
+                    download_research_logs = gr.Button("Extract research log files")
+                    download_paper_logs = gr.Button("Extract paper log files")
+                    download_paper = gr.Button("Extract paper")
+                    file_output = gr.File(label="click to download", elem_classes="custom-file")
 
-                    #     "Title: Neural discrete representation learning; You can use this paper in the following way: The core VQ method proposed in this study is directly utilized in the proposed model, providing the essential framework for vector quantization.\nTitle: Vector-quantized image modeling with improved VQGAN; You can use this paper in the following way: The improved VQGAN methodology is built upon to develop the proposed model, particularly in optimizing codebook utilization without sacrificing model capacity.\nTitle: Taming transformers for high-resolution image synthesis; You can use this paper in the following way: VQGAN serves as a foundational model that the proposed model builds upon, especially in terms of integrating adversarial techniques to improve latent space optimization.\nTitle: Estimating or propagating gradients through stochastic neurons for conditional computation; You can use this paper in the following way: STE is employed in this study to facilitate gradient descent updates for the codebook vectors, ensuring effective training of the proposed model despite the discrete quantization step.\nTitle: Learning transferable visual models from natural language supervision.; You can use this paper in the following way: VQGAN-LC, as proposed in this study, is used as a comparative baseline to highlight the limitations of relying on pre-trained models for codebook initialization.\nTitle: Finite scalar quantization: VQ-VAE made simple.; You can use this paper in the following way: FSQ is evaluated as an existing method for mitigating representation collapse. The proposed model is proposed as a superior alternative that avoids the dimensionality reduction inherent in FSQ.\nTitle: Auto-encoding variational bayes.; You can use this paper in the following way: Conceptual insights from VAEs are used to theoretically analyze the representation collapse problem in VQ models, highlighting the differences in optimization strategies between VAEs and the proposed approach.\nTitle: Categorical reparameterization with gumbel-softmax.; You can use this paper in the following way: The Gumbel-Softmax technique is discussed as part of alternative quantization strategies, informing the development of the proposed model's approach to optimizing the latent space."
-                    # ],
-
-                    [
-                        "1. The proposed model designed in this paper is designed to improve the performance of Vector Quantized Variational AutoEncoders (VQ-VAEs) by addressing issues with gradient propagation through the non-differentiable vector quantization layer.\n\n2. The core methodologies utilized include:\n   - **Rotation and Rescaling Transformation**: A linear transformation that alters the encoder output to align it with the nearest codebook vector without changing the forward pass output.\n   - **Gradient Propagation Method**: The proposed model ensures that gradients flow from the decoder to the encoder while preserving the angle between the gradient and codebook vector.\n   - **Codebook Management**: Utilizes the connection between the encoder output and the corresponding codebook vectors to mitigate codebook collapse and improve utilization.\n\n3. The primary functions of these components are:\n   - The rotation and rescaling transformation modifies how the encoder output is quantized and how information is retained during backpropagation, enabling gradients to reflect the true positioning of the encoder output relative to the codebook vectors.\n   - The gradient propagation method redefines how gradients are transported back to the encoder, allowing for an enhanced and nuanced movement through the quantization layer, which leads to a better performance during training.\n   - Codebook management practices help in maintaining a diverse set of codebook vectors throughout training, avoiding scenarios where multiple vectors become redundant or unused.\n\n4. Implementation details for each component:\n   - **Key Parameters**: \n     - Codebook size should be configured based on the complexity of the dataset (e.g., 1024 or 8192).\n     - Commitment loss coefficient (\u03b2) is typically set within [0.25, 2].\n   - **Input/Output Specifications**: \n     - Input to the encoder is a continuous high-dimensional vector, while the output is a corresponding quantized vector from the codebook.\n     - The output for reconstruction is generated using the decoder applied to the transformed codebook vectors.\n   - **Important Constraints**: \n     - Ensure that the codebook is updated correctly with an exponential moving average procedure, and treat both rotation and rescaling during the forward pass as constants with respect to the gradient.\n\n5. Step-by-Step Integration of Components:\n   - **Step 1**: Input the data vector into the encoder to obtain the continuous representation.\n   - **Step 2**: Identify the nearest codebook vector to the encoder output.\n   - **Step 3**: Compute the rotation matrix that aligns the encoder output to the codebook vector.\n   - **Step 4**: Apply the rotation and rescaling transformation to obtain the modified output for the decoder (i.e., `\u02dc q`).\n   - **Step 5**: Feed `\u02dc q` into the decoder to produce the reconstructed output.\n   - **Step 6**: Compute the loss using the reconstruction and apply backpropagation.\n   - **Step 7**: During backpropagation, modify the gradient transfer process to maintain the angle using the proposed model, replacing traditional shortcuts in gradient computation.\n\n6. Critical implementation details affecting performance:\n   - The choice of rotation matrix calculation should ensure computational efficiency\u2014using Householder transformations to minimize resource demands.\n   - The deployment of the stop-gradient technique effectively turns off the back-propagation through the quantization layer, which is essential to reflect the intended change without inducing undesired noise in the gradient updates.\n   - Monitor the codebook usage regularly during training to detect any potential collapse early and adjust the training dynamics (e.g., learning rate) accordingly to maintain effective utilization throughout the training period.",
-
-                        "1. Title: Neural discrete representation learning; The proposed model proposed in this paper restructures the gradient propagation through the vector quantization layer of VQ-VAEs, directly building upon the foundational methods established in this study.\n\n2. Title: Straightening out the straight-through estimator: Overcoming optimization challenges in vector quantized networks; The proposed model is proposed as an improvement over the STE, aiming to preserve more gradient information and enhance codebook utilization, thereby overcoming the optimization challenges highlighted in this paper.\n\n3. Title: Estimating or propagating gradients through stochastic neurons for conditional computation; The STE method introduced in this paper serves as the baseline approach that the proposed model aims to improve upon, offering a more nuanced gradient propagation mechanism.\n\n4. Title: High-resolution image synthesis with latent diffusion models; The proposed model is evaluated on VQGANs as utilized in latent diffusion models presented in this study, showcasing significant improvements in reconstruction metrics and codebook utilization.\n\n5. Title: Finite scalar quantization: Vq-vae made simple; By introducing the proposed approach, this study provides an alternative to the methods discussed in this paper, further enhancing training stability and performance in VQ-VAEs.\n\n6. Title: Elements of information theory; The current paper references information theory concepts from this study to explain the importance of low quantization error and high codebook utilization in vector quantization.\n\n7. Title: Vector-quantized image modeling with improved vqgan; The proposed approach is applied to VQGANs as discussed in this study, resulting in improved reconstruction metrics and more efficient codebook usage.\n\n8. Title: Uvim: A unified modeling approach for vision with learned guiding codes; The proposed approach builds upon the vector quantization methodologies discussed in this study, aiming to enhance codebook utilization and gradient efficiency.\n\n9. Title: Auto-encoding variational bayes; The loss function for VQ-VAEs used in the proposed approach follows the ELBO conventions set forth in this study.\n\n10. Title: Categorical reparameterization with gumbel-softmax; The Gumbel-Softmax trick is discussed as one of the methods to sidestep the STE in vector quantization, providing context for the advantages offered by the proposed model."
-                    ],
-
-                    [
-                        "gnn",
-
-                        "Title: Graph Neural Networks: A Review of Methods and Applications; You can use this paper in the following way: Core methodologies of GNNs were integrated into the proposed model framework to enhance understanding of graph data.\nTitle: Deep Graph Infomax; You can use this paper in the following way: The DGI approach was used to enhance self-supervision in the instruction tuning of the proposed model.\nTitle: Semi-Supervised Classification with Graph Convolutional Networks; You can use this paper in the following way: The concepts from GCNs were adapted for improving generalization in zero-shot learning scenarios.\nTitle: Attention is All You Need; You can use this paper in the following way: Self-attention principles were utilized in the proposed model to effectively manage graph structural information.\nTitle: Graph Attention Networks; You can use this paper in the following way: Attention mechanisms from GATs were integrated to enhance the proposed model's performance on graph tasks.\nTitle: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding; You can use this paper in the following way: BERT's architecture was adapted for encoding text in relation to graph data.\nTitle: Learning Transferable Visual Models From Natural Language Supervision; You can use this paper in the following way: The design of self-supervised instruction tuning in the proposed model was influenced by the methodologies proposed in this paper.\nTitle: Gpt-gnn: Generative pre-training of graph neural networks; You can use this paper in the following way: The generative pre-training concepts informed the development of the proposed model's learning strategies."
-                    ],
-
-                    [
-                        "diffu_flow",
-
-                        "Title: Denoising diffusion probabilistic models; You can use this paper in the following way: Used as a foundational reference for the denoising processes and model architecture.\nTitle: Generative adversarial nets; You can use this paper in the following way: Referenced for underlying generative capabilities which influenced our proposed model design.\nTitle: Image-noise Optimal Transport in Generative Models; You can use this paper in the following way: Served as a framework for understanding and applying transport concepts to the proposed model.\nTitle: Improving consistency models with generator-induced coupling; You can use this paper in the following way: Detailed analysis of generator behaviors informed our component enhancements.\nTitle: Conditional wasser- stein distances with applications in bayesian ot flow matching; You can use this paper in the following way: Informed the adjustments made in our distance evaluation framework.\nTitle: Imagenet: A large-scale hierarchical image database; You can use this paper in the following way: Utilized CIFAR-10 as a benchmark derived from this foundational work."
-                    ]
-                ]
-
-                with gr.Row(elem_classes="scrolling-example"):
-                    gr.Examples(examples=examples, inputs=[question_input, reference_input])
-
-                gr.Markdown("""
-                ### Example Description：
-                1️⃣ Examples 1-2: For **Detailed Idea Description** Mode <br>
-                2️⃣ Examples 3-4: For **Reference-Based Ideation** Mode <br>
-                3️⃣ In Reference-Based Ideation mode, the Question can be a category <br>
-                (existing categories: gnn, diffu_flow, reasoning, recommendation, vq). <br>
-                Also you can design other category like metaprompt.py
-                """)
-
+            with gr.TabItem("RAG 示例核验", id="course-topk"):
                 gr.HTML("""
-                        <div class="footer" id="about">
-                            <h3>AI-Researcher: Autonomous Scientific Innovation</h3>
-                            <p>© 2025 HKUDS. MIT license <a href="https://github.com/HKUDS/AI-Researcher" target="_blank">GitHub</a></p>
-                        </div>
-                    """)
+                    <section class="course-hero">
+                        <h1>RAG 隐私与效用权衡</h1>
+                        <p>比较检索深度的实测结果，核验发现，生成或修订英文论文。</p>
+                    </section>
+                """)
+                with gr.Row(elem_id="course-workbench"):
+                    with gr.Column(scale=3, min_width=330, elem_classes="course-panel"):
+                        gr.Markdown("## 证据与结果", elem_classes="course-heading")
+                        course_question = gr.Dropdown(list((v, k) for k, v in QUESTIONS.items()),
+                                                      value="utility", label="研究问题")
+                        course_formal = gr.Checkbox(label="使用课程实测 formal01（Healthcare Basic，四档 k）")
+                        with gr.Accordion("上传研究材料或自定义结果", open=False):
+                            with gr.Row():
+                                course_brief = gr.File(label="研究简报（Markdown）", file_types=[".md"],
+                                                       type="filepath", elem_classes="course-upload")
+                                course_literature = gr.File(label="文献证据（CSV）", file_types=[".csv"],
+                                                            type="filepath", elem_classes="course-upload")
+                            course_basic = gr.File(label="Basic 结果（CSV）", file_types=[".csv"],
+                                                   type="filepath", elem_classes="course-upload")
+                            course_origin = gr.Dropdown([(ORIGINS[k], k) for k in ("prior", "course", "simulated")],
+                                                        value="prior", label="Basic 结果的来源")
+                        with gr.Row():
+                            course_ask = gr.Button("问文献并给出实验计划", elem_classes="course-action")
+                            course_run = gr.Button("分析证据与结果", variant="primary",
+                                                   elem_classes="course-action")
+                        with gr.Tabs() as course_views:
+                            with gr.Tab("文献与计划", id="course-literature"):
+                                course_answer = gr.Textbox(label="文献回答", lines=6, interactive=False)
+                                course_plan = gr.Textbox(label="实验计划", lines=3, interactive=False)
+                            with gr.Tab("结果与依据", id="course-results"):
+                                course_preview = gr.Textbox(label="分析结果", lines=8, max_lines=12,
+                                                            interactive=False)
+                                course_card = gr.Dropdown(label="选择发现并查看依据")
+                                course_details = gr.Textbox(label="证据行、计算与适用范围",
+                                                            lines=5, interactive=False)
+                        with gr.Accordion("按选中证据导出分析稿", open=False):
+                            course_selected = gr.CheckboxGroup(label="勾选入稿证据（模拟结果不可选）")
+                            course_export = gr.Button("导出所选论文与完整分析记录")
+                            course_status = gr.Textbox(label="导出状态", interactive=False)
+                            course_download = gr.File(label="分析、图表与源码",
+                                                      elem_classes="course-download")
 
-            with gr.Tabs():  # 设置对话记录为默认选中的标签页
-                with gr.TabItem("Conversation Record"):
-                    # 添加对话记录显示区域
-                    with gr.Group():
-                        log_display2 = gr.Chatbot(
-                            # value="No conversation records yet.",
-                            elem_id="chat-log",  # 添加 ID，供 JS 使用
-                            elem_classes="log-display"
+                    with gr.Column(scale=2, min_width=300, elem_classes="course-panel"):
+                        gr.Markdown("## 英文论文", elem_classes="course-heading")
+                        gr.Markdown("用 formal01 实测结果生成英文 PDF 和 LaTeX 源包。")
+                        formal_paper = gr.Button("生成英文论文 PDF", variant="primary",
+                                                 elem_classes="course-action")
+                        formal_download = gr.File(label="下载论文包", interactive=False,
+                                                  visible=False, elem_classes="course-download")
+                        gr.Markdown("## 按章节改稿",
+                                    elem_classes=["course-heading", "course-section-divider"])
+                        formal_section = gr.Dropdown(
+                            ["Abstract", "Introduction", "Related Work", "Experimental Setup", "Results",
+                             "Proposed Depth Selection Policy", "Discussion and Limitations", "Conclusion"],
+                            value="Introduction", label="要修改的章节",
+                        )
+                        formal_revision = gr.Textbox(label="改稿意见", lines=3,
+                                                      placeholder="例如：缩短引言，突出两项隐私指标的区别")
+                        formal_revise = gr.Button("修改所选章节并编译新版 PDF",
+                                                  elem_classes="course-action")
+                        formal_revised = gr.File(label="下载新版论文包", interactive=False,
+                                                 visible=False, elem_classes="course-download")
+
+                course_state = gr.State(None)
+                formal_version = gr.State()
+                course_ask.click(ask_course_literature, [course_brief, course_literature, course_question],
+                                 [course_answer, course_plan]).then(
+                    lambda: gr.Tabs(selected="course-literature"), outputs=course_views, queue=False)
+                course_run.click(analyze_course_inputs,
+                                 [course_brief, course_literature, course_basic, course_origin,
+                                  course_question, course_formal],
+                                 [course_state, course_preview, course_card, course_selected,
+                                  course_details, course_status, course_download]).then(
+                    lambda: gr.Tabs(selected="course-results"), outputs=course_views, queue=False)
+                formal_paper.click(write_formal01_paper, outputs=[formal_download, formal_version],
+                                   concurrency_id="formal01-writing")
+                formal_revise.click(revise_formal01_paper,
+                                    [formal_section, formal_revision, formal_version],
+                                    [formal_revised, formal_version], concurrency_id="formal01-writing")
+                course_card.change(course_trace, [course_state, course_card], course_details)
+                course_export.click(export_course_selection, [course_state, course_selected],
+                                    [course_status, course_download])
+                for field in (course_brief, course_literature, course_basic, course_origin, course_formal):
+                    field.change(lambda: (None, "输入已变更，请重新分析。", None, ""),
+                                 outputs=[course_state, course_preview, course_download, course_details],
+                                 queue=False)
+
+            with gr.TabItem("原有研究入口", id="legacy-research"):
+                with gr.Row():
+                    with gr.Column():
+                        question_input = gr.Textbox(
+                            lines=5,
+                            max_lines=10,
+                            placeholder="Please enter your questions...",
+                            label="Prompt",
+                            elem_id="question_input",
+                            show_copy_button=True,
+                            # elem_classes="scrolling-textbox",
+                            value="Write a hello world python file and save it in local file",
                         )
 
-                        state = gr.State([])
-                        last_index = gr.State(0)
-                        scroll_trigger = gr.HTML("", visible=False)
+                        reference_input = gr.Textbox(
+                            lines=5,
+                            max_lines=10,
+                            placeholder="Please enter your reference papers...",
+                            label="Reference",
+                            elem_id="reference_input",
+                            show_copy_button=True,
+                            # elem_classes="scrolling-textbox",
+                            value="1. Attention is all you need. ",
+                        )
 
-                    with gr.Row():
-                        # clear_logs_button2 = gr.Button("Clear Record", variant="secondary")
-                        download_research_logs = gr.Button("Extract research log files")
-                        download_paper_logs = gr.Button("Extract paper log files")
-                        download_paper = gr.Button("Extract paper")
-                        file_output = gr.File(label="click to download", elem_classes="custom-file")
+                        # 增强版模块选择下拉菜单
+                        # 只包含MODULE_DESCRIPTIONS中定义的模块
+                        module_dropdown = gr.Dropdown(
+                            choices=list(MODULE_DESCRIPTIONS.keys()),
+                            value="Detailed Idea Description",
+                            label="Select Mode",
+                            interactive=True,
+                        )
 
-                with gr.TabItem("Environment Variable Management", id="env-settings"):
-                    with gr.Group(elem_classes="env-manager-container"):
+                        # 模块描述文本框
+                        module_description = gr.Textbox(
+                            lines=3,
+                            max_lines=5,
+                            value=MODULE_DESCRIPTIONS["Detailed Idea Description"],
+                            label="Mode Description",
+                            interactive=False,
+                            elem_classes="module-info",
+                        )
+
+                        with gr.Row():
+                            run_button = gr.Button(
+                                "Run", variant="primary", elem_classes="primary"
+                            )
+
+                        status_output = gr.HTML(
+                            value="<span class='status-indicator status-success'></span> Ready",
+                            label="状态",
+                        )
+                        progress_output = gr.HTML(
+                            value="""
+                            <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                                    <strong>Ready</strong><span>0%</span>
+                                </div>
+                                <div style="height:12px;background:#e5e7eb;border-radius:8px;overflow:hidden">
+                                    <div style="width:0;height:100%;background:#f59e0b"></div>
+                                </div>
+                                <div style="margin-top:6px;color:#6b7280">Submit a task to begin</div>
+                                <div style="margin-top:4px;color:#9ca3af;font-size:12px">Progress reflects workflow stages, not an estimated remaining time.</div>
+                            </div>
+                            """,
+                            label="Progress",
+                        )
+                        # token_count_output = gr.Textbox(
+                        #     label="令牌计数", interactive=False, elem_classes="token-count"
+                        # )
+
+                        # 示例问题
+                        examples = [
+                            # [
+                            #     "1. **Task**: The proposed model is designed to address representation collapse in Vector Quantized (VQ) models, specifically in unsupervised representation learning and latent generative models applicable to modalities like image and audio data.\n\n2. **Core Techniques/Algorithms**: The methodology introduces a linear transformation layer applied to the code vectors in a reparameterization strategy that leverages a learnable latent basis, enhancing the optimization of the entire codebook rather than individual code vectors.\n\n3. **Purpose and Function of Major Technical Components**:\n   - **Encoder (f_θ)**: Maps input data (images or audio) into a continuous latent representation (z_e).\n   - **Codebook (C)**: A collection of discrete code vectors used for quantizing the latent representations.\n   - **Linear Transformation Layer (W)**: A learnable matrix that transforms the codebook vectors, optimizing the entire latent space jointly to improve codebook utilization during training.\n   - **Decoder (g_ϕ)**: Reconstructs the input data from the quantized representations.\n\n4. **Implementation Details**:\n   - **Key Parameters**:\n     - Learning rate (η): Commonly set to 1e-4.\n     - Commitment weight (β): Adjust according to data modality, e.g., set to 1.0 for images and 1000.0 for audio.\n   - **Input/Output Specifications**:\n     - **Input**: Raw data instances, such as images of size 128x128 or audio frames. \n     - **Output**: Reconstructed data (images or audio).\n   - **Important Constraints**: The codebook size should be large enough to capture the data complexity; experiments indicate sizes like 65,536 or larger are beneficial.\n\n5. **Step-by-Step Description of Component Interaction**:\n   - **Step 1**: Initialize the codebook (C) using a distribution (e.g., Gaussian) and freeze its parameters for initial training iterations.\n   - **Step 2**: For each data instance (x), compute the latent representation (z_e) using the encoder (f_θ).\n   - **Step 3**: Perform nearest code search to find the closest codebook vector to z_e using the distance metric. Use the selected code vector for reconstruction.\n   - **Step 4**: Reparameterize the selected code vector using the performed linear transformation (C * W), effectively treating both C and W in the optimization process.\n   - **Step 5**: Calculate the loss, which combines reconstruction loss (MSE between original and decoded output) and commitment loss to ensure effective use of the codebook.\n   - **Step 6**: Update only the linear layer (W) through gradient backpropagation, keeping C static throughout this phase to facilitate the joint training procedure.\n\n6. **Critical Implementation Details**:\n   - To prevent representation collapse, it is crucial to carefully set the learning rate so that the transformation matrix W can adapt without compromising the usefulness of the latent space.\n   - Keeping the codebook static during the initial phase speeds up the convergence while ensuring that the linear transformation can stretch and rotate the latent space effectively.\n   - Regularly evaluate the utilization percentage of the codebook during training iterations, aiming for near-complete usage (ideally 100%) to combat representation collapse actively.",
+
+                            #     "Title: Neural discrete representation learning; You can use this paper in the following way: The core VQ method proposed in this study is directly utilized in the proposed model, providing the essential framework for vector quantization.\nTitle: Vector-quantized image modeling with improved VQGAN; You can use this paper in the following way: The improved VQGAN methodology is built upon to develop the proposed model, particularly in optimizing codebook utilization without sacrificing model capacity.\nTitle: Taming transformers for high-resolution image synthesis; You can use this paper in the following way: VQGAN serves as a foundational model that the proposed model builds upon, especially in terms of integrating adversarial techniques to improve latent space optimization.\nTitle: Estimating or propagating gradients through stochastic neurons for conditional computation; You can use this paper in the following way: STE is employed in this study to facilitate gradient descent updates for the codebook vectors, ensuring effective training of the proposed model despite the discrete quantization step.\nTitle: Learning transferable visual models from natural language supervision.; You can use this paper in the following way: VQGAN-LC, as proposed in this study, is used as a comparative baseline to highlight the limitations of relying on pre-trained models for codebook initialization.\nTitle: Finite scalar quantization: VQ-VAE made simple.; You can use this paper in the following way: FSQ is evaluated as an existing method for mitigating representation collapse. The proposed model is proposed as a superior alternative that avoids the dimensionality reduction inherent in FSQ.\nTitle: Auto-encoding variational bayes.; You can use this paper in the following way: Conceptual insights from VAEs are used to theoretically analyze the representation collapse problem in VQ models, highlighting the differences in optimization strategies between VAEs and the proposed approach.\nTitle: Categorical reparameterization with gumbel-softmax.; You can use this paper in the following way: The Gumbel-Softmax technique is discussed as part of alternative quantization strategies, informing the development of the proposed model's approach to optimizing the latent space."
+                            # ],
+
+                            [
+                                "1. The proposed model designed in this paper is designed to improve the performance of Vector Quantized Variational AutoEncoders (VQ-VAEs) by addressing issues with gradient propagation through the non-differentiable vector quantization layer.\n\n2. The core methodologies utilized include:\n   - **Rotation and Rescaling Transformation**: A linear transformation that alters the encoder output to align it with the nearest codebook vector without changing the forward pass output.\n   - **Gradient Propagation Method**: The proposed model ensures that gradients flow from the decoder to the encoder while preserving the angle between the gradient and codebook vector.\n   - **Codebook Management**: Utilizes the connection between the encoder output and the corresponding codebook vectors to mitigate codebook collapse and improve utilization.\n\n3. The primary functions of these components are:\n   - The rotation and rescaling transformation modifies how the encoder output is quantized and how information is retained during backpropagation, enabling gradients to reflect the true positioning of the encoder output relative to the codebook vectors.\n   - The gradient propagation method redefines how gradients are transported back to the encoder, allowing for an enhanced and nuanced movement through the quantization layer, which leads to a better performance during training.\n   - Codebook management practices help in maintaining a diverse set of codebook vectors throughout training, avoiding scenarios where multiple vectors become redundant or unused.\n\n4. Implementation details for each component:\n   - **Key Parameters**: \n     - Codebook size should be configured based on the complexity of the dataset (e.g., 1024 or 8192).\n     - Commitment loss coefficient (\u03b2) is typically set within [0.25, 2].\n   - **Input/Output Specifications**: \n     - Input to the encoder is a continuous high-dimensional vector, while the output is a corresponding quantized vector from the codebook.\n     - The output for reconstruction is generated using the decoder applied to the transformed codebook vectors.\n   - **Important Constraints**: \n     - Ensure that the codebook is updated correctly with an exponential moving average procedure, and treat both rotation and rescaling during the forward pass as constants with respect to the gradient.\n\n5. Step-by-Step Integration of Components:\n   - **Step 1**: Input the data vector into the encoder to obtain the continuous representation.\n   - **Step 2**: Identify the nearest codebook vector to the encoder output.\n   - **Step 3**: Compute the rotation matrix that aligns the encoder output to the codebook vector.\n   - **Step 4**: Apply the rotation and rescaling transformation to obtain the modified output for the decoder (i.e., `\u02dc q`).\n   - **Step 5**: Feed `\u02dc q` into the decoder to produce the reconstructed output.\n   - **Step 6**: Compute the loss using the reconstruction and apply backpropagation.\n   - **Step 7**: During backpropagation, modify the gradient transfer process to maintain the angle using the proposed model, replacing traditional shortcuts in gradient computation.\n\n6. Critical implementation details affecting performance:\n   - The choice of rotation matrix calculation should ensure computational efficiency\u2014using Householder transformations to minimize resource demands.\n   - The deployment of the stop-gradient technique effectively turns off the back-propagation through the quantization layer, which is essential to reflect the intended change without inducing undesired noise in the gradient updates.\n   - Monitor the codebook usage regularly during training to detect any potential collapse early and adjust the training dynamics (e.g., learning rate) accordingly to maintain effective utilization throughout the training period.",
+
+                                "1. Title: Neural discrete representation learning; The proposed model proposed in this paper restructures the gradient propagation through the vector quantization layer of VQ-VAEs, directly building upon the foundational methods established in this study.\n\n2. Title: Straightening out the straight-through estimator: Overcoming optimization challenges in vector quantized networks; The proposed model is proposed as an improvement over the STE, aiming to preserve more gradient information and enhance codebook utilization, thereby overcoming the optimization challenges highlighted in this paper.\n\n3. Title: Estimating or propagating gradients through stochastic neurons for conditional computation; The STE method introduced in this paper serves as the baseline approach that the proposed model aims to improve upon, offering a more nuanced gradient propagation mechanism.\n\n4. Title: High-resolution image synthesis with latent diffusion models; The proposed model is evaluated on VQGANs as utilized in latent diffusion models presented in this study, showcasing significant improvements in reconstruction metrics and codebook utilization.\n\n5. Title: Finite scalar quantization: Vq-vae made simple; By introducing the proposed approach, this study provides an alternative to the methods discussed in this paper, further enhancing training stability and performance in VQ-VAEs.\n\n6. Title: Elements of information theory; The current paper references information theory concepts from this study to explain the importance of low quantization error and high codebook utilization in vector quantization.\n\n7. Title: Vector-quantized image modeling with improved vqgan; The proposed approach is applied to VQGANs as discussed in this study, resulting in improved reconstruction metrics and more efficient codebook usage.\n\n8. Title: Uvim: A unified modeling approach for vision with learned guiding codes; The proposed approach builds upon the vector quantization methodologies discussed in this study, aiming to enhance codebook utilization and gradient efficiency.\n\n9. Title: Auto-encoding variational bayes; The loss function for VQ-VAEs used in the proposed approach follows the ELBO conventions set forth in this study.\n\n10. Title: Categorical reparameterization with gumbel-softmax; The Gumbel-Softmax trick is discussed as one of the methods to sidestep the STE in vector quantization, providing context for the advantages offered by the proposed model."
+                            ],
+
+                            [
+                                "gnn",
+
+                                "Title: Graph Neural Networks: A Review of Methods and Applications; You can use this paper in the following way: Core methodologies of GNNs were integrated into the proposed model framework to enhance understanding of graph data.\nTitle: Deep Graph Infomax; You can use this paper in the following way: The DGI approach was used to enhance self-supervision in the instruction tuning of the proposed model.\nTitle: Semi-Supervised Classification with Graph Convolutional Networks; You can use this paper in the following way: The concepts from GCNs were adapted for improving generalization in zero-shot learning scenarios.\nTitle: Attention is All You Need; You can use this paper in the following way: Self-attention principles were utilized in the proposed model to effectively manage graph structural information.\nTitle: Graph Attention Networks; You can use this paper in the following way: Attention mechanisms from GATs were integrated to enhance the proposed model's performance on graph tasks.\nTitle: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding; You can use this paper in the following way: BERT's architecture was adapted for encoding text in relation to graph data.\nTitle: Learning Transferable Visual Models From Natural Language Supervision; You can use this paper in the following way: The design of self-supervised instruction tuning in the proposed model was influenced by the methodologies proposed in this paper.\nTitle: Gpt-gnn: Generative pre-training of graph neural networks; You can use this paper in the following way: The generative pre-training concepts informed the development of the proposed model's learning strategies."
+                            ],
+
+                            [
+                                "diffu_flow",
+
+                                "Title: Denoising diffusion probabilistic models; You can use this paper in the following way: Used as a foundational reference for the denoising processes and model architecture.\nTitle: Generative adversarial nets; You can use this paper in the following way: Referenced for underlying generative capabilities which influenced our proposed model design.\nTitle: Image-noise Optimal Transport in Generative Models; You can use this paper in the following way: Served as a framework for understanding and applying transport concepts to the proposed model.\nTitle: Improving consistency models with generator-induced coupling; You can use this paper in the following way: Detailed analysis of generator behaviors informed our component enhancements.\nTitle: Conditional wasser- stein distances with applications in bayesian ot flow matching; You can use this paper in the following way: Informed the adjustments made in our distance evaluation framework.\nTitle: Imagenet: A large-scale hierarchical image database; You can use this paper in the following way: Utilized CIFAR-10 as a benchmark derived from this foundational work."
+                            ]
+                        ]
+
+                        with gr.Row(elem_classes="scrolling-example"):
+                            gr.Examples(examples=examples, inputs=[question_input, reference_input])
+
                         gr.Markdown("""
-                            ## Environment Variable Management
+                        ### Example Description：
+                        1️⃣ Examples 1-2: For **Detailed Idea Description** Mode <br>
+                        2️⃣ Examples 3-4: For **Reference-Based Ideation** Mode <br>
+                        3️⃣ In Reference-Based Ideation mode, the Question can be a category <br>
+                        (existing categories: gnn, diffu_flow, reasoning, recommendation, vq). <br>
+                        Also you can design other category like metaprompt.py
+                        """)
 
-                            Set model API keys and other service credentials here. This information will be saved in a local `.env` file, ensuring your API keys are securely stored and not uploaded to the network. Correctly setting API keys is crucial for the functionality of our system. Environment variables can be flexibly configured according to tool requirements.
+                        gr.HTML("""
+                                <div class="footer" id="about">
+                                    <h3>AI-Researcher: Autonomous Scientific Innovation</h3>
+                                    <p>© 2025 HKUDS. MIT license <a href="https://github.com/HKUDS/AI-Researcher" target="_blank">GitHub</a></p>
+                                </div>
                             """)
 
-                        # 主要内容分为两列布局
-                        with gr.Row():
-                            # 左侧列：环境变量管理控件
-                            with gr.Column(scale=3):
-                                with gr.Group(elem_classes="env-controls"):
-                                    # 环境变量表格 - 设置为可交互以直接编辑
-                                    gr.Markdown("""
-                                    <div style="background-color: #e7f3fe; border-left: 6px solid #2196F3; padding: 10px; margin: 15px 0; border-radius: 4px;">
-                                      <strong>Tip:</strong> Please make sure to run cp .env_template .env to create a local .env file, and flexibly configure the required environment variables according to the running module
-                                    </div>
-                                    """)
+            with gr.TabItem("Environment Variable Management", id="env-settings"):
+                with gr.Group(elem_classes="env-manager-container"):
+                    gr.Markdown("""
+                        ## Environment Variable Management
 
-                                    # Enhanced environment variable table, supporting adding and deleting rows
-                                    env_table = gr.Dataframe(
-                                        headers=[
-                                            "Variable Name",
-                                            "Value",
-                                            "Retrieval Guide",
-                                        ],
-                                        datatype=[
-                                            "str",
-                                            "str",
-                                            "html",
-                                        ],  # Set the last column as HTML type to support links
-                                        row_count=10,  # Increase row count to allow adding new variables
-                                        col_count=(3, "fixed"),
-                                        value=update_env_table,
-                                        label="API Keys and Environment Variables",
-                                        interactive=True,  # Set as interactive, allowing direct editing
-                                        elem_classes="env-table",
+                        Set model API keys and other service credentials here. This information will be saved in a local `.env` file, ensuring your API keys are securely stored and not uploaded to the network. Correctly setting API keys is crucial for the functionality of our system. Environment variables can be flexibly configured according to tool requirements.
+                        """)
+
+                    # 主要内容分为两列布局
+                    with gr.Row():
+                        # 左侧列：环境变量管理控件
+                        with gr.Column(scale=3):
+                            with gr.Group(elem_classes="env-controls"):
+                                # 环境变量表格 - 设置为可交互以直接编辑
+                                gr.Markdown("""
+                                <div style="background-color: #e7f3fe; border-left: 6px solid #2196F3; padding: 10px; margin: 15px 0; border-radius: 4px;">
+                                  <strong>Tip:</strong> Please make sure to run cp .env_template .env to create a local .env file, and flexibly configure the required environment variables according to the running module
+                                </div>
+                                """)
+
+                                # Enhanced environment variable table, supporting adding and deleting rows
+                                env_table = gr.Dataframe(
+                                    headers=[
+                                        "Variable Name",
+                                        "Value",
+                                        "Retrieval Guide",
+                                    ],
+                                    datatype=[
+                                        "str",
+                                        "str",
+                                        "html",
+                                    ],  # Set the last column as HTML type to support links
+                                    row_count=10,  # Increase row count to allow adding new variables
+                                    col_count=(3, "fixed"),
+                                    value=update_env_table,
+                                    label="API Keys and Environment Variables",
+                                    interactive=True,  # Set as interactive, allowing direct editing
+                                    elem_classes="env-table",
+                                )
+
+                                # Operation instructions
+                                gr.Markdown(
+                                    """
+                                <div style="background-color: #fff3cd; border-left: 6px solid #ffc107; padding: 10px; margin: 15px 0; border-radius: 4px;">
+                                <strong>Operation Guide</strong>:
+                                <ul style="margin-top: 8px; margin-bottom: 8px;">
+                                  <li><strong>Edit Variable</strong>: Click directly on the "Value" cell in the table to edit</li>
+                                  <li><strong>Add Variable</strong>: Enter a new variable name and value in a blank row</li>
+                                  <li><strong>Delete Variable</strong>: Clear the variable name to delete that row</li>
+                                  <li><strong>Get API Key</strong>: Click on the link in the "Retrieval Guide" column to get the corresponding API key</li>
+                                </ul>
+                                </div>
+                                """,
+                                    elem_classes="env-instructions",
+                                )
+
+                                # Environment variable operation buttons
+                                with gr.Row(elem_classes="env-buttons"):
+                                    save_env_button = gr.Button(
+                                        "💾 Save Changes",
+                                        variant="primary",
+                                        elem_classes="env-button",
+                                    )
+                                    refresh_button = gr.Button(
+                                        "🔄 Refresh List", elem_classes="env-button"
                                     )
 
-                                    # Operation instructions
-                                    gr.Markdown(
-                                        """
-                                    <div style="background-color: #fff3cd; border-left: 6px solid #ffc107; padding: 10px; margin: 15px 0; border-radius: 4px;">
-                                    <strong>Operation Guide</strong>:
-                                    <ul style="margin-top: 8px; margin-bottom: 8px;">
-                                      <li><strong>Edit Variable</strong>: Click directly on the "Value" cell in the table to edit</li>
-                                      <li><strong>Add Variable</strong>: Enter a new variable name and value in a blank row</li>
-                                      <li><strong>Delete Variable</strong>: Clear the variable name to delete that row</li>
-                                      <li><strong>Get API Key</strong>: Click on the link in the "Retrieval Guide" column to get the corresponding API key</li>
-                                    </ul>
-                                    </div>
-                                    """,
-                                        elem_classes="env-instructions",
-                                    )
+                                # Status display
+                                env_status = gr.HTML(
+                                    label="Operation Status",
+                                    value="",
+                                    elem_classes="env-status",
+                                )
 
-                                    # Environment variable operation buttons
-                                    with gr.Row(elem_classes="env-buttons"):
-                                        save_env_button = gr.Button(
-                                            "💾 Save Changes",
-                                            variant="primary",
-                                            elem_classes="env-button",
-                                        )
-                                        refresh_button = gr.Button(
-                                            "🔄 Refresh List", elem_classes="env-button"
-                                        )
+                save_env_button.click(
+                    fn=save_env_table_changes,
+                    inputs=[env_table],
+                    outputs=[env_status],
+                ).then(fn=update_env_table, outputs=[env_table])
 
-                                    # Status display
-                                    env_status = gr.HTML(
-                                        label="Operation Status",
-                                        value="",
-                                        elem_classes="env-status",
-                                    )
-
-                    save_env_button.click(
-                        fn=save_env_table_changes,
-                        inputs=[env_table],
-                        outputs=[env_status],
-                    ).then(fn=update_env_table, outputs=[env_table])
-
-                    refresh_button.click(fn=update_env_table, outputs=[env_table])
+                refresh_button.click(fn=update_env_table, outputs=[env_table])
 
 
         run_button.click(
@@ -1719,7 +2072,7 @@ def main():
         app = create_ui()
 
         app.queue()
-        allowed_paths = [os.path.dirname(LOG_FILE)]
+        allowed_paths = [os.path.dirname(LOG_FILE), str(TOPK_WEB_DIR)]
         app.launch(
             share=False, 
             server_port=7039,

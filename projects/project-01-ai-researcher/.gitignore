@@ -14,6 +14,9 @@ logs/*
 
 .DS_Store
 *.csv
+!course_inputs/topk/literature_evidence.csv
+!course_inputs/topk/basic_results.csv
+topk_output/
 
 research_agent/eval_data/*
 research_agent/evaluation_results/*
