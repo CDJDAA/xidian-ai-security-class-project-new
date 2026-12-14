@@ -32,7 +32,8 @@ def verify_text(path, stats):
         interval = re.escape(f"[{low:+.2f},{high:+.2f}]")
         if not re.search(estimate + r".{0,12}" + interval, abstract):
             raise ValueError(f"{path.name}: abstract mismatch at {label}")
-    return f"{path.name} 摘要第 {start+2}–{end} 行，引言第 {intro[0]} 行"
+    span = str(end) if start + 2 == end else f"{start+2}–{end}"
+    return f"{path.name} 摘要第 {span} 行，引言第 {intro[0]} 行"
 
 
 def main():
