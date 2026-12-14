@@ -20,7 +20,14 @@ def main():
         "--check-recreate", action="store_true",
         help="Delete and rebuild the generated knowledge base with an updated source.",
     )
+    parser.add_argument(
+        "--check-full-rebuild", action="store_true",
+        help="Rebuild the existing knowledge base with all three source files.",
+    )
     args = parser.parse_args()
+    if args.check_full_rebuild and (args.check_delete or args.check_recreate):
+        parser.error("--check-full-rebuild uses the existing index and cannot delete it")
+    check_rebuild = args.check_recreate or args.check_full_rebuild
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     os.environ["DEEPTUTOR_HOME"] = str(output / "runtime")
@@ -248,7 +255,7 @@ def main():
         "new_excerpt": new_source["content_preview"],
     }
 
-    if args.check_recreate:
+    if check_rebuild:
         replacement_quote = "The bibliography orientation starts Thursday at 14:15."
         orientation.write_text(f"# Orientation\n{replacement_quote}\n", encoding="utf-8")
         disk_text = orientation.read_text(encoding="utf-8")
@@ -296,17 +303,35 @@ def main():
         }
         print("Deleted the generated index and verified the query now returns no sources.", flush=True)
 
-    if args.check_recreate:
+    if check_rebuild:
+        rebuild_paths = sorted(updated_sources) if args.check_full_rebuild else [orientation]
+        if args.check_full_rebuild:
+            old_docstore = (storage_dir / "docstore.json").read_bytes()
         with (
             patch.object(pipeline, "_configure_settings"),
             patch.object(pipeline, "_verify_embedding_connectivity", new_callable=AsyncMock),
             patch.object(ParseService, "active_engine", return_value="text_only"),
         ):
-            assert asyncio.run(pipeline.initialize(kb_name, [str(orientation)]))
-            rebuilt = asyncio.run(pipeline.search(orientation_query, kb_name, top_k=1))
+            assert asyncio.run(pipeline.initialize(kb_name, [str(path) for path in rebuild_paths]))
+            rebuilt = asyncio.run(pipeline.search(orientation_query, kb_name, top_k=len(rebuild_paths)))
 
-        source, = rebuilt["sources"]
-        assert Path(source["source"]).resolve() == orientation
+        rebuilt_sources = {Path(entry["source"]).resolve(): entry for entry in rebuilt["sources"]}
+        assert set(rebuilt_sources) == set(rebuild_paths)
+        assert len(rebuilt_sources) == len(rebuilt["sources"])
+        source = rebuilt_sources[orientation]
+        if args.check_full_rebuild:
+            current_storage = resolve_storage_dir_for_read(kb_base / kb_name, signature)
+            assert current_storage is not None and current_storage != storage_dir
+            assert (current_storage / "docstore.json").is_file()
+            assert (storage_dir / "docstore.json").read_bytes() == old_docstore
+            assert all(rebuilt_sources[path]["content"] == excerpt for path, excerpt in original_sources.items())
+            assert not rebuilt.get("needs_reindex")
+            receipt["full_rebuild_check"] = {
+                "previous_version": storage_dir.name,
+                "active_version": current_storage.name,
+                "sources_after": sorted(path.name for path in rebuilt_sources),
+                "older_docstore_preserved": True,
+            }
         assert replacement_quote in source["content"] and orientation_quote not in source["content"]
         archive = CitationManager("course-ingestion", cache_dir=archive_path)
         replacement_id = archive.generate_research_citation_id("block_1")
