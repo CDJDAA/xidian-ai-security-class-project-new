@@ -1,4 +1,4 @@
-"""Provision local DeepSeek settings in a fresh demonstration worktree."""
+"""Provision local DeepSeek settings for the selected research project."""
 import argparse
 from getpass import getpass
 import os
