@@ -122,6 +122,7 @@ class RAGTool(_PromptHintsMixin, BaseTool):
         )
 
     async def execute(self, **kwargs: Any) -> ToolResult:
+        from deeptutor.services.rag.prompt_safety import neutralize_chat_markers
         from deeptutor.tools.rag_tool import rag_search
 
         query = str(kwargs.get("query") or "").strip()
@@ -171,7 +172,7 @@ class RAGTool(_PromptHintsMixin, BaseTool):
                 "Use the retrieved caption and text context; do not claim to have seen the image."
             )
         return ToolResult(
-            content=content,
+            content=neutralize_chat_markers(content) if isinstance(content, str) else content,
             sources=_rag_sources(result, query=query, kb_name=kb_name),
             metadata=result,
             success=not failed,

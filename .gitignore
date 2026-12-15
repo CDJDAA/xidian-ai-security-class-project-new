@@ -34,3 +34,7 @@ checkpoints/
 browser_data/
 .uv-cache*/
 
+
+# Local AI-Scientist-v2 idea artifacts (generated locally)
+projects/project-02-ai-scientist-v2/ai_scientist/ideas/benignchain_mcp.json
+projects/project-02-ai-scientist-v2/ai_scientist/ideas/benignchain_mcp.md
