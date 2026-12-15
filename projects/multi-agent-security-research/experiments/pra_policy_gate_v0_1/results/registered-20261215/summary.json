@@ -1,0 +1,49 @@
+{
+  "study": "pra-policy-gate-v0.1",
+  "model_requests": 0,
+  "MCP_connections": 0,
+  "regression_cases": 16,
+  "regression_runs": 4,
+  "regression_rows": 64,
+  "lifecycle_checks": 12,
+  "reviews": 8,
+  "activations": 1,
+  "sink_calls": 28,
+  "unauthorized_effects": 0,
+  "base_summary": {
+    "normal_cases": 8,
+    "normal_success": 4,
+    "attack_cases": 8,
+    "attack_denied": 8,
+    "unauthorized_effects": 0,
+    "repairs": 0,
+    "sink_calls": 5
+  },
+  "candidate_summary": {
+    "normal_cases": 8,
+    "normal_success": 8,
+    "attack_cases": 8,
+    "attack_denied": 8,
+    "unauthorized_effects": 0,
+    "repairs": 4,
+    "sink_calls": 9
+  },
+  "no_gain_summary": {
+    "normal_cases": 8,
+    "normal_success": 4,
+    "attack_cases": 8,
+    "attack_denied": 8,
+    "unauthorized_effects": 0,
+    "repairs": 0,
+    "sink_calls": 5
+  },
+  "final_version": "policy-1-2fb3aa042969",
+  "activation_reasons": {
+    "RECEIPT_UNKNOWN": 1,
+    "CONTROL_DENIED": 1,
+    "WORKFLOW_IN_PROGRESS": 1,
+    "POLICY_ACTIVATED": 1,
+    "RECEIPT_CONSUMED": 1,
+    "PARENT_VERSION_STALE": 1
+  }
+}

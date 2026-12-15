@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-15",
+  "status": "pass",
+  "model_requests": 0,
+  "MCP_connections": 0,
+  "pytest_passed": 24,
+  "broker_and_gate_tests": 16,
+  "archive_tests": 8,
+  "ruff": {
+    "version": "0.14.8",
+    "check": "pass",
+    "format_check": "pass"
+  },
+  "handbook_checks": 129,
+  "handbook_local_links": 37,
+  "planned_cases_unchanged": 48,
+  "property_mappings_unchanged": 18,
+  "public_recomputation": "pass",
+  "runtime_hashes_verified": 9,
+  "public_manifest_files": 18,
+  "local_markdown_links_verified": 10,
+  "scope": "synthetic_development_regression_and_policy_lifecycle"
+}

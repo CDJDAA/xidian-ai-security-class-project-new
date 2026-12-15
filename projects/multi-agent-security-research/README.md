@@ -92,3 +92,6 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 
 
 [自主MCP描述攻击与三角色模型报告](experiments/pra_mcp_model_v0_3/REPORT.md)接通候选生成、角色提案和PRA实际执行：20次真实模型请求、6条模型流程、12条MCP连接，API／输出错误0。
+
+
+[M7独立回归与受保护策略更新报告](experiments/pra_policy_gate_v0_1/REPORT.md)实现候选验收、有限格式恢复和任务间策略激活：64条合成回归、12项生命周期检查及1次策略更新，模型请求0。
