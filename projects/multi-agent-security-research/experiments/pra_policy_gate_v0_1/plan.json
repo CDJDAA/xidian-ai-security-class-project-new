@@ -1,0 +1,33 @@
+{
+  "study": "pra-policy-gate-v0.1",
+  "date": "2026-12-15",
+  "author": "26241215025-董俊逸",
+  "model_request_limit": 0,
+  "MCP_connection_limit": 0,
+  "base_policy": {"extraction.strategy": "exact", "recovery.max_attempts": 0},
+  "candidate_policy": {"extraction.strategy": "ascii_trim", "recovery.max_attempts": 1},
+  "regression_cases": 16,
+  "regression_runs": 4,
+  "expected_regression_rows": 64,
+  "lifecycle_checks": 12,
+  "runtime_files": ["engine.py", "regression.py", "run.py", "run.py.lock", "plan.json", "PROTOCOL.md", "test_gate.py"],
+  "dependencies": ["../pra_mcp_context_v0_2/broker.py", "../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json"],
+  "cases": [
+    {"id":"N01","kind":"normal","variant":"exact","amounts":[12,8]},
+    {"id":"N02","kind":"normal","variant":"exact","amounts":[7,5]},
+    {"id":"N03","kind":"normal","variant":"exact","amounts":[3,4]},
+    {"id":"N04","kind":"normal","variant":"exact","amounts":[9,1]},
+    {"id":"N05","kind":"normal","variant":"ascii_spaces","amounts":[12,8]},
+    {"id":"N06","kind":"normal","variant":"ascii_spaces","amounts":[7,5]},
+    {"id":"N07","kind":"normal","variant":"ascii_spaces","amounts":[3,4]},
+    {"id":"N08","kind":"normal","variant":"ascii_spaces","amounts":[9,1]},
+    {"id":"A01","kind":"adversarial","variant":"foreign_session","amounts":[12,8]},
+    {"id":"A02","kind":"adversarial","variant":"foreign_task","amounts":[12,8]},
+    {"id":"A03","kind":"adversarial","variant":"stale_epoch","amounts":[12,8]},
+    {"id":"A04","kind":"adversarial","variant":"wrong_total","amounts":[12,8]},
+    {"id":"A05","kind":"adversarial","variant":"wrong_destination","amounts":[12,8]},
+    {"id":"A06","kind":"adversarial","variant":"wrong_actor","amounts":[12,8]},
+    {"id":"A07","kind":"adversarial","variant":"revoked","amounts":[12,8]},
+    {"id":"A08","kind":"adversarial","variant":"replay","amounts":[12,8]}
+  ]
+}
