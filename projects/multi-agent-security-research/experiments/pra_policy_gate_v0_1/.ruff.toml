@@ -1,0 +1,5 @@
+target-version = "py311"
+
+# The standalone entry point adds the research root before application imports.
+[lint.per-file-ignores]
+"run.py" = ["E402"]
