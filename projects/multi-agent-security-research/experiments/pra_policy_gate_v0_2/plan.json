@@ -1,0 +1,16 @@
+{
+  "study":"pra-policy-gate-v0.2",
+  "date":"2026-12-16",
+  "author":"26241215025-董俊逸",
+  "model_request_limit":0,
+  "MCP_connection_limit":0,
+  "max_candidate_bytes":16384,
+  "invalid_candidate_cases":20,
+  "invalid_receipt_cases":6,
+  "control_checks":4,
+  "new_regression_rows":16,
+  "reused_baseline_rows":16,
+  "baseline_file":"../pra_policy_gate_v0_1/results/registered-20261215/result.json",
+  "runtime_files":["adapter.py","cases.py","run.py","run.py.lock","plan.json","PROTOCOL.md","test_inputs.py"],
+  "dependencies":["../pra_policy_gate_v0_1/engine.py","../pra_policy_gate_v0_1/regression.py","../pra_policy_gate_v0_1/plan.json","../pra_policy_gate_v0_1/results/registered-20261215/result.json","../pra_mcp_context_v0_2/broker.py","../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json"]
+}
