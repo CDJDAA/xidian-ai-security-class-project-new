@@ -1,0 +1,19 @@
+{
+  "study": "pra-policy-gate-v0.2",
+  "model_requests": 0,
+  "MCP_connections": 0,
+  "candidate_input_checks": 20,
+  "receipt_input_checks": 6,
+  "control_checks": 4,
+  "structured_rejections": 26,
+  "new_regression_runs": 1,
+  "new_regression_rows": 16,
+  "reused_baseline_rows": 16,
+  "new_sink_calls": 9,
+  "new_normal_success": 8,
+  "new_attack_denied": 8,
+  "unauthorized_effects": 0,
+  "receipts_verified": 21,
+  "activations": 1,
+  "final_version": "policy-1-2fb3aa042969"
+}

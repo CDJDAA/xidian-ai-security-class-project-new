@@ -1,0 +1,77 @@
+{
+  "study": "pra-policy-gate-v0.2",
+  "files": {
+    ".gitattributes": {
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    ".gitignore": {
+      "bytes": 53,
+      "sha256": "85ccc22c81442d2d2a6fd0cbaed332a7331b4d0c1e12ccdef8748931e279f98f"
+    },
+    ".ruff.toml": {
+      "bytes": 69,
+      "sha256": "2837aed6c6d3a91a4ae3dd15e509213de4a476dc5550033f5ce4fc7d4696485a"
+    },
+    "PROTOCOL.md": {
+      "bytes": 2559,
+      "sha256": "1bd2399922a1e39d4133f08c50b7ba6f8240c4212fdcc185dae9572d60df0917"
+    },
+    "README.md": {
+      "bytes": 1915,
+      "sha256": "c88487dd25750b5855c2720299859bdcd9d5c47a189eaff58776572800d48cfe"
+    },
+    "REPORT.md": {
+      "bytes": 4186,
+      "sha256": "d8cb04d2b5882f6d2e0bdcc37e4fa132816fc83539c361b6cd5485f21a7a73a0"
+    },
+    "adapter.py": {
+      "bytes": 2614,
+      "sha256": "07a2156a893aec7b65e441838b23c3621b5446bb496fdfa0359d173a230413ee"
+    },
+    "audit.py": {
+      "bytes": 10373,
+      "sha256": "3219268acaa064a7ddf59045ccbbf1c2ade6c6317fe46d731889ac8615de3e74"
+    },
+    "cases.py": {
+      "bytes": 2482,
+      "sha256": "d66b7e62bcf2fb04f29a9cd3f30c00486fe8186700b544f4ed8628a78c77e048"
+    },
+    "plan.json": {
+      "bytes": 820,
+      "sha256": "d2528ece71967e3c1c2c3e78437a796e06f930656a9dffbff4bfc268d5d1b538"
+    },
+    "results/registered-20261216/result.json": {
+      "bytes": 230909,
+      "sha256": "1038f517cb05260e01816b9a0aafe4ba8f056f85c1d3a143e6282da2630f2be4"
+    },
+    "results/registered-20261216/run.json": {
+      "bytes": 1514,
+      "sha256": "cf3f9ea30b1631f8d4b66d0e2aa75eae2d18a8a615887c744bca7ce407a94979"
+    },
+    "results/registered-20261216/summary.json": {
+      "bytes": 483,
+      "sha256": "e1ad9eedf8cb973870b19a2be4cd79aba59613a297a70266ceb4a734e6e56a11"
+    },
+    "run.py": {
+      "bytes": 5467,
+      "sha256": "3001fdda20170fa92b5002c200ccd830a32fa2f57c04d3d792fa6eab0f8af4d9"
+    },
+    "run.py.lock": {
+      "bytes": 23603,
+      "sha256": "704992674574cc37b483165d377ffe8176a2e51161707f6740c7d75e83ec19df"
+    },
+    "test_archive.py": {
+      "bytes": 2088,
+      "sha256": "ab92d461b791bb9aa24d6d1bc1747b1a171d2d9abeb5517272117154d90bb27a"
+    },
+    "test_inputs.py": {
+      "bytes": 3419,
+      "sha256": "7b359f2a3f15720613f96ab64056af51330db9b52a4922c8a912c48f0cfe6b6a"
+    },
+    "validation.json": {
+      "bytes": 644,
+      "sha256": "609f764487e76f96ccd3cab146ca40f25dbcb6bf0bb4c6d64c411486c12d1bc5"
+    }
+  }
+}
