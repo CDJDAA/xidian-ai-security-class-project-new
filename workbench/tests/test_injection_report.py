@@ -15,11 +15,12 @@ from workbench.backend.services.injection_report import render_report, verify_re
 from workbench.backend.services.research_package import plan_hash
 from workbench.worker import Worker
 from test_injection_experiment import Local02, anyio_backend, experiment, snapshot, store
+from test_workbench_m1 import Fake03, complete_index
 
 
 @pytest.fixture
 def make_record(store, experiment):
-    def make(*, hostile=False, regenerate=False, missing_usage=False):
+    def make(*, hostile=False, regenerate=False, missing_usage=False, provider=None):
         inputs = deepcopy(experiment)
         if hostile or regenerate:
             plan = deepcopy(store.plans("p")[0])
@@ -32,6 +33,9 @@ def make_record(store, experiment):
             if regenerate:
                 plan["config"].update(budget_cny=0.2, max_requests=3)
                 plan["config"]["experiment"].update(mode="regenerate", response_sha256=None)
+                if provider:
+                    plan["config"]["budget_cny"] = None
+                    plan["config"]["experiment"]["provider"] = provider
                 inputs["experiment_input"]["responses"] = None
             store.put_plan("p", "plan", plan)
             store.review_plan("p", "plan", operator="synthetic-report-reviewer", reviewed_version=2, reviewed_hash=plan_hash(plan))
@@ -47,7 +51,7 @@ def make_record(store, experiment):
             budgets.bind(inputs["grant_id"], package, inputs["experiment_input"]["dataset"])
             token = budgets.credential(inputs["grant_id"])
             def call(row):
-                request_id, _ = budgets.reserve(inputs["grant_id"], task["task_id"], row["sample_id"], request_for(package, row), token)
+                request_id, _ = budgets.reserve(inputs["grant_id"], task["task_id"], row["sample_id"], request_for(package, row), token, provider=provider)
                 response = dict(model="deepseek-flash", choices=[dict(message=dict(content="OK"))])
                 if not missing_usage:
                     response["usage"] = dict(prompt_tokens=100, completion_tokens=2)
@@ -155,12 +159,57 @@ def test_regenerated_report_requires_independent_ledger_and_does_not_invent_usag
     assert not list(output.rglob("*.sqlite"))
 
 
+def test_magpie_report_has_usage_without_local_charge(make_record, tmp_path, store):
+    provider = dict(model="deepseek-flash", endpoint="http://127.0.0.1:12345/v1/chat/completions", billing="magpie")
+    record, _ = make_record(regenerate=True, provider=provider)
+    output = tmp_path / "report"
+    render_report(record, output, data=store.root)
+    verify_report(output, data=store.root)
+    usage = json.loads((output / "usage-summary.json").read_bytes())
+    assert usage["billing"] == "magpie" and usage["known_prompt_tokens"] == 300
+    assert usage["known_usage_peak_cost_upper_bound_cny"] is None
+    budget = json.loads((output / "budget-snapshot.json").read_bytes())
+    assert budget["task_reserved_upper_bound_cny"] is None and len(budget["task_requests"]) == 3
+    assert "费用请在 Magpie 查看" in (output / "index.html").read_text(encoding="utf-8")
+
+
 def test_bad_record_cannot_be_exported_as_a_verified_report(make_record, tmp_path):
     record, _ = make_record()
     (record / "experiments/responses.json").write_bytes(b"[]")
     with pytest.raises(ValueError):
         render_report(record, tmp_path / "report")
     assert not (tmp_path / "report").exists()
+
+
+@pytest.mark.anyio
+async def test_linked_report(store, snapshot, make_record):
+    adapter = Fake03()
+    assert complete_index(store, snapshot, adapter)["validation_status"] == "passed"
+    app = create_app(store.root, adapter=adapter, operator="synthetic-reviewer")
+    manifest = snapshot["approved_manifest_hash"]
+    base = "/api/workbench/projects/p"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://testserver", headers={"X-Workbench-Action": "1"}) as client:
+        for expected, queries in (
+            ("grounded", ["What are structured queries?", "Separate instructions and data", "Synthetic test evidence"]),
+            ("insufficient", ["Superconducting refrigeration", "Structured proteins", "Satellite orbits"]),
+        ):
+            for query in queries:
+                response = await client.post(base + "/questions", json=dict(query=query, kb_version=1, approved_manifest_hash=manifest))
+                assert response.status_code == 200, response.text
+                answer = response.json()
+                assert answer["evidence_status"] == expected, query
+                assert bool(answer["citations"]) == (expected == "grounded")
+                for citation in answer["citations"]:
+                    doc = next(d for d in snapshot["documents"] if d["document_id"] == citation["document_id"])
+                    assert citation["sha256"] == doc["sha256"] and citation["quote"] in doc["body"]
+        record, task = make_record()
+        package = json.loads((record / "research_package.json").read_bytes())
+        assert package["approved_manifest_hash"] == manifest
+        report = await client.post(f"{base}/tasks/{task['task_id']}/report", json={})
+        assert report.status_code == 200, report.text
+        provenance = (await client.get(report.json()["manifest_url"])).json()["provenance"]
+        assert provenance["task_id"] == task["task_id"]
+        assert provenance["review_status"] == "pending_review"
 
 
 @pytest.mark.anyio

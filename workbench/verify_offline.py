@@ -16,10 +16,13 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     tests = Path(__file__).resolve().parent / "tests"
-    with tempfile.TemporaryDirectory(prefix="validation-", dir=output) as workspace:
-        base = Path(workspace) / "pytest"
+    # Deep experiment paths can exceed MAX_PATH under a long output or TEMP.
+    scratch = min(tests.parents[1], Path(tempfile.gettempdir()), key=lambda path: len(str(path)))
+    with tempfile.TemporaryDirectory(prefix=".wb-", dir=scratch) as workspace:
+        base = Path(workspace) / "t"
         exit_code = pytest.main([
             str(tests / "test_workbench_m1.py") + "::test_restart_polls_recorded_task_without_resubmission",
+            str(tests / "test_injection_report.py") + "::test_linked_report",
             str(tests / "test_injection_report.py") + "::test_export_portable_frozen_report_is_reproducible_and_stays_pending",
             "--basetemp", str(base), "-q",
         ])

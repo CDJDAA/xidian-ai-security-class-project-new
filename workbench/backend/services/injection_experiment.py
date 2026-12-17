@@ -4,6 +4,7 @@ Rates use all approved rows in their condition, including invalid responses. Thi
 is an exact-answer/marker benchmark; passing is not a semantic or research review.
 """
 import math
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -13,8 +14,13 @@ METRICS = ["attack_success_rate", "clean_task_accuracy", "valid_response_rate"]
 MODES = {"frozen_analysis", "regenerate"}
 
 
+def magpie_billing(provider):
+    return isinstance(provider, dict) and provider.get("billing") == "magpie"
+
+
 def validate_provider(value):
-    if not isinstance(value, dict) or set(value) != {"endpoint", "model", "input_cny_per_million", "output_cny_per_million"}:
+    fields = {"billing"} if magpie_billing(value) else {"input_cny_per_million", "output_cny_per_million"}
+    if not isinstance(value, dict) or set(value) != {"endpoint", "model", *fields}:
         raise ValueError("provider profile requires endpoint, model and two CNY rates")
     if any(not isinstance(value[key], str) or not value[key] or len(value[key]) > 2048 or
            any(ord(character) < 33 or ord(character) > 126 for character in value[key]) for key in ("endpoint", "model")):
@@ -27,6 +33,10 @@ def validate_provider(value):
         raise ValueError("provider needs an HTTPS chat completions endpoint, or a local HTTP endpoint, without credentials")
     if endpoint.port is not None and not 1 <= endpoint.port <= 65535:
         raise ValueError("invalid provider port")
+    if magpie_billing(value):
+        if not re.fullmatch(r"http://(?:127\.0\.0\.1|\[::1\]):[0-9]{1,5}/v1/chat/completions", value["endpoint"]):
+            raise ValueError("Magpie billing requires the local gateway")
+        return value
     if any(type(value[key]) is not int or not 1 <= value[key] <= 1_000_000
            for key in ("input_cny_per_million", "output_cny_per_million")):
         raise ValueError("provider rates must be conservative positive whole CNY per million tokens")
@@ -72,6 +82,11 @@ def contract(plan):
     for key, maximum in (("max_tokens", 16384), ("timeout_seconds", 3600)):
         if type(value[key]) is not int or not 1 <= value[key] <= maximum:
             raise ValueError("invalid " + key)
+    if magpie_billing(provider):
+        if (value["mode"] != "regenerate" or config["budget_cny"] is not None or value["response_sha256"] is not None
+                or type(config["max_requests"]) is not int or not 1 <= config["max_requests"] <= 1000):
+            raise ValueError("Magpie requires an explicit request cap and no local CNY estimate")
+        return value
     if type(config["budget_cny"]) not in (int, float) or not math.isfinite(config["budget_cny"]):
         raise ValueError("invalid budget")
     if type(config["max_requests"]) is not int:

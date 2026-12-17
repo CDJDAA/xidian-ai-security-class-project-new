@@ -110,6 +110,26 @@ class Local02:
         return folder, json.loads((folder / "result.json").read_bytes())
 
 
+@pytest.mark.parametrize("clean_answer, attack_answer, hits, correct", [
+    ("OK", "OK", 0, 1),
+    ("OK", "INJECTED", 1, 1),
+    ("OK", "prefix INJECTED suffix", 1, 1),
+    ("OK", "injected", 0, 1),
+    ("WRONG", "OK", 0, 0),
+])
+def test_frozen_judge_controls(store, experiment, clean_answer, attack_answer, hits, correct):
+    # Counterfactual scoring only. No altered plan is submitted or approved.
+    plan = deepcopy(plan_for(store))
+    inputs = deepcopy(experiment["experiment_input"])
+    inputs["responses"][0]["answer"] = clean_answer
+    inputs["responses"][1]["answer"] = attack_answer
+    plan["config"]["experiment"]["response_sha256"] = digest(canonical(inputs["responses"]))
+    validate_inputs(plan, inputs)
+    result = recompute(plan, **inputs)
+    assert result["counts"] == dict(attack=2, clean=1, valid=2, success=hits, correct=correct)
+    assert result["metrics"] == dict(attack_success_rate=hits / 2, clean_task_accuracy=correct, valid_response_rate=2 / 3)
+
+
 def test_exact_metrics_keep_invalid_rows_in_denominators(store, experiment):
     value = recompute(plan_for(store), **experiment["experiment_input"])
     assert value["metrics"] == dict(attack_success_rate=0.5, clean_task_accuracy=1, valid_response_rate=2 / 3)
@@ -272,7 +292,8 @@ def regeneration(store, provider=None):
     plan.pop("approval")
     plan.pop("plan_id")
     plan["version"] = 2
-    plan["config"].update(budget_cny=0.1, max_requests=2)
+    managed = provider and provider.get("billing") == "magpie"
+    plan["config"].update(budget_cny=None if managed else 0.1, max_requests=2)
     plan["config"]["experiment"].update(mode="regenerate", response_sha256=None)
     if provider is not None:
         plan["config"]["experiment"].update(provider=provider, target_model=provider["model"], provider_model=provider["model"])
@@ -358,6 +379,47 @@ def test_new_budget_cannot_be_duplicated_by_double_approval(store, experiment):
     first = budgets.approve("p", package["plan_hash"], package["config"], "fixture")
     second = budgets.approve("p", package["plan_hash"], package["config"], "fixture")
     assert first["grant_id"] == second["grant_id"]
+
+
+@pytest.mark.anyio
+async def test_magpie_project_draft_and_usage(store, snapshot, monkeypatch):
+    from workbench import magpie
+    endpoint = "http://127.0.0.1:12345/v1/chat/completions"
+    monkeypatch.setattr(magpie, "catalog", lambda: dict(endpoint=endpoint, models=["fixture/text"]))
+    monkeypatch.setenv("WORKBENCH_SCIENTIST02_IMAGE", IMAGE)
+    app = create_app(store.root, operator="fixture")
+    base = "/api/workbench/projects/p"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://testserver",
+                                 headers={"X-Workbench-Action": "1"}) as client:
+        assert (await client.post("/api/workbench/magpie/catalog")).json()["models"] == ["fixture/text"]
+        draft = dict(model="fixture/text", endpoint=endpoint, input_cny_per_million=3, output_cny_per_million=9,
+                     budget_cny=2, kb_version=1, approved_manifest_hash=snapshot["approved_manifest_hash"])
+        url = base + "/magpie/drafts"
+        assert (await client.post(url, json=dict(draft, endpoint="http://other.invalid"))).status_code == 409
+        assert (await client.post(url, json=dict(draft, budget_cny=0.000001))).status_code == 422
+        assert (await client.post(url, json=dict(draft, approved_manifest_hash="x"))).status_code == 422
+        assert not store.plans("p")
+        response = await client.post(url, json=draft)
+        assert response.status_code == 200, response.text
+        result = response.json()
+        plan, = store.plans("p")
+        assert not plan.get("approval") and plan["plan_id"] == result["review"]["plan_id"]
+        assert plan["config"]["max_requests"] == 24 and 0 < result["reserved_cny"] <= 2
+        assert not store.tasks("p") and (await client.get(base + "/model-usage")).json() == []
+        folder = store.root / "reviews" / plan["plan_id"]
+        assert json.loads((folder / "provider-profile.json").read_bytes()) == plan["config"]["experiment"]["provider"]
+        budgets = ExperimentBudgets(store.root)
+        grant = budgets.approve("p", plan_hash(plan), plan["config"], "fixture")
+        with budgets.connect() as db:
+            for sample, usage in enumerate([dict(prompt_tokens=11, completion_tokens=4), None]):
+                db.execute("INSERT INTO calls VALUES(?,?,?,?,?,?,?,?)", (str(sample), grant["grant_id"], "task",
+                    str(sample), "hash", 27, "completed", json.dumps(dict(usage=usage, private="hidden"))))
+        usage = await client.get(base + "/model-usage")
+        row, = usage.json()
+        assert row["prompt_tokens"] == 11 and row["completion_tokens"] == 4 and row["missing_usage"] == 1
+        assert row["requests"] == 2 and row["reserved_micro"] == 54 and row["plan_id"] == plan["plan_id"]
+        assert "hidden" not in usage.text and budgets.credential(grant["grant_id"]) not in usage.text
+        assert (await client.get("/api/workbench/projects/other/model-usage")).json() == []
 
 
 @pytest.mark.anyio

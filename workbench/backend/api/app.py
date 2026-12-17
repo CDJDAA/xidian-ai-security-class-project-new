@@ -1,6 +1,9 @@
 """Thin localhost API; reviewer identity and timestamps are owned by this server."""
 import getpass
 import json
+import os
+import subprocess
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -16,10 +19,59 @@ from workbench.backend.store import Conflict, Missing, Store, encode, now
 from workbench.backend.services.research_package import plan_hash
 from workbench.backend.services.source_answer import source_answer
 from workbench.worker import EVIDENCE_LOCK, ROOT
+from workbench import magpie
+from workbench.adapters import paper_search
+from workbench.prepare_small_experiment import prepare
+from workbench.backend.services.experiment_budget import ExperimentBudgets
+from workbench.backend.services.knowledge_services import KnowledgeServices
+from workbench.backend.services.injection_experiment import validate_provider
+from workbench.backend.services import proposals
 
 
 class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class MagpieProvider(Payload):
+    model: str
+    endpoint: str
+    billing: Literal["magpie"] | None = None
+    input_cny_per_million: int | None = Field(default=None, gt=0, le=1_000_000)
+    output_cny_per_million: int | None = Field(default=None, gt=0, le=1_000_000)
+
+
+class PaperQuery(Payload):
+    query: str = Field(min_length=1, max_length=200)
+    limit: int = Field(ge=1, le=20)
+
+
+class QuerySuggestion(MagpieProvider):
+    topic: str = Field(min_length=1, max_length=200)
+    nonce: str = Field(pattern=r"^[a-f0-9-]{36}$")
+    approval: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+class ProposalRequest(QuerySuggestion):
+    answer_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    fixed: bool = False
+
+
+class ProposalEdit(Payload):
+    revision: int = Field(ge=1)
+    index: int = Field(ge=0, le=2)
+    idea: proposals.Idea
+
+
+class ProposalDraft(Payload):
+    revision: int = Field(ge=1)
+    index: int = Field(ge=0, le=2)
+    budget_cny: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+
+
+class MagpieDraft(MagpieProvider):
+    budget_cny: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    kb_version: int = Field(ge=1)
+    approved_manifest_hash: str
 
 
 class Project(Payload):
@@ -68,8 +120,14 @@ def create_app(data=None, *, adapter=None, operator=None):
     app = FastAPI(title="Research Workbench", version="0.1.0")
     app.state.store = store
     app.state.adapter = adapter
+    knowledge = KnowledgeServices(adapter)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
     with store.connect() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS magpie_default(
+                   id INTEGER PRIMARY KEY CHECK(id=1), profile TEXT NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS proposal_batches(
+                   batch_id TEXT NOT NULL, project TEXT NOT NULL, revision INTEGER NOT NULL,
+                   payload TEXT NOT NULL, PRIMARY KEY(batch_id, revision))""")
         db.execute("""CREATE TABLE IF NOT EXISTS answers(answer_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,
                    kb_version INTEGER NOT NULL,query TEXT NOT NULL,answer TEXT NOT NULL,created_at TEXT NOT NULL)""")
 
@@ -105,6 +163,110 @@ def create_app(data=None, *, adapter=None, operator=None):
                 "milestone": "M2-foundation", "worker_mode": "single", "embedding_policy": "local_only",
                 "experiment_profiles": ["prompt_injection_v1"], "paid_execution_requires": "explicit approved plan + new scoped budget + matching gateway",
                 "answer_mode": "extractive_evidence", "upstream_liveness": "not_probed_by_this_endpoint"}
+
+    @app.get("/api/workbench/knowledge-services")
+    def knowledge_status():
+        return knowledge.check()
+
+    @app.post("/api/workbench/knowledge-services/start")
+    def start_knowledge():
+        return knowledge.check(start=True)
+
+    @app.post("/api/workbench/magpie/catalog")
+    def magpie_catalog():
+        try:
+            return magpie.catalog()
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as error:
+            raise HTTPException(503, "无法读取本机 Magpie 模型目录，请检查网关与 CLI 是否可用") from error
+
+    def available_provider(value: MagpieProvider):
+        current = magpie_catalog()
+        if value.endpoint != current["endpoint"] or value.model not in current["models"]:
+            raise Conflict("网关或模型已变化，请重新测试连接")
+        profile = value.model_dump(include=set(MagpieProvider.model_fields), exclude_none=True)
+        if value.input_cny_per_million is None and value.output_cny_per_million is None:
+            profile["billing"] = "magpie"
+        return validate_provider(profile)
+
+    @app.get("/api/workbench/magpie/default")
+    def model_default():
+        with store.connect() as db:
+            row = db.execute("SELECT profile FROM magpie_default WHERE id=1").fetchone()
+        return json.loads(row[0]) if row else None
+
+    @app.post("/api/workbench/magpie/default")
+    def save_model_default(value: MagpieProvider):
+        provider = available_provider(value)
+        with store.connect(True) as db:
+            db.execute("""INSERT INTO magpie_default VALUES(1,?)
+                       ON CONFLICT(id) DO UPDATE SET profile=excluded.profile""", (encode(provider),))
+        return provider
+
+    def selected_provider(value: MagpieProvider):
+        provider = available_provider(value)
+        saved = model_default()
+        if saved is not None and saved != provider:
+            raise Conflict("默认模型配置已更改，请刷新设置并重新预览")
+        return provider
+
+    @app.post("/api/workbench/projects/{project}/papers/search")
+    def papers(project: str, value: PaperQuery):
+        store.documents(project)
+        return paper_search.search(project, value.query, value.limit)
+
+    @app.post("/api/workbench/projects/{project}/papers/suggest")
+    def suggest(project: str, value: QuerySuggestion):
+        store.documents(project)
+        if not value.topic.strip():
+            raise ValueError("请输入研究主题")
+        return paper_search.suggest(store.root, project, operator, selected_provider(value),
+                                    value.topic.strip(), value.nonce, value.approval)
+
+    @app.get("/api/workbench/projects/{project}/proposals")
+    def list_proposals(project: str):
+        return proposals.batches(store, project)
+
+    @app.post("/api/workbench/projects/{project}/proposals")
+    def generate_proposals(project: str, value: ProposalRequest):
+        return proposals.generate(store, project, operator, selected_provider(value), value)
+
+    @app.post("/api/workbench/projects/{project}/proposals/{batch_id}/edit")
+    def edit_proposal(project: str, batch_id: str, value: ProposalEdit):
+        return proposals.edit(store, project, operator, batch_id, value.revision, value.index, value.idea)
+
+    @app.post("/api/workbench/projects/{project}/proposals/{batch_id}/draft")
+    def draft_proposal(project: str, batch_id: str, value: ProposalDraft):
+        batch = proposals.selected(store, project, batch_id, value.revision)
+        if not batch["fixed"] or value.index != 0:
+            raise Conflict("讨论建议没有执行协议，不能转为实验任务")
+        provider = available_provider(MagpieProvider(**batch["provider"]))
+        idea = batch["ideas"][0]
+        proposal = dict(batch_id=batch_id, revision=value.revision, idea=idea, answer_id=batch["answer_id"],
+                        references=[batch["references"][i - 1] for i in idea["sources"]])
+        return save_draft(project, provider, batch["kb_version"], batch["manifest"], value.budget_cny, proposal)
+
+    @app.post("/api/workbench/projects/{project}/magpie/drafts")
+    def magpie_draft(project: str, value: MagpieDraft):
+        return save_draft(project, selected_provider(value), value.kb_version, value.approved_manifest_hash, value.budget_cny)
+
+    def save_draft(project, provider, version, manifest, budget, proposal=None):
+        if (provider.get("billing") == "magpie") != (budget is None):
+            raise ValueError("Magpie 由网关计费，历史单价方案需要明确人民币预算")
+        image = os.environ.get("WORKBENCH_SCIENTIST02_IMAGE")
+        if not image:
+            raise ValueError("请先为工作台 API 配置 WORKBENCH_SCIENTIST02_IMAGE 固定镜像")
+        plan_id = "magpie-" + uuid.uuid4().hex
+        folder = store.root / "reviews" / plan_id
+        review = prepare(folder, store.root, project=project, kb_version=version,
+                         manifest_hash=manifest, image=image, provider=provider,
+                         budget_cny=budget, plan_id=plan_id, proposal=proposal)
+        estimate = json.loads((folder / "expense-estimate.json").read_bytes())
+        return dict(review=review, reserved_cny=estimate["conservative_reservation_cny"])
+
+    @app.get("/api/workbench/projects/{project}/model-usage")
+    def model_usage(project: str):
+        plans = {plan_hash(p): p["plan_id"] for p in store.plans(project)}
+        return ExperimentBudgets(store.root).project_usage(project, plans)
 
     @app.get("/api/workbench/projects")
     def projects():
@@ -163,6 +325,7 @@ def create_app(data=None, *, adapter=None, operator=None):
                 raise Conflict("explicit manifest hash mismatch")
             inputs = {"kb_version": value.kb_version, "approved_manifest_hash": value.approved_manifest_hash,
                       "embedding_contract": adapter.local_contract()}
+            knowledge.require_ready(inputs["embedding_contract"])
         return store.enqueue(project, value.task_type, inputs, value.idempotency_key)
 
     @app.post("/api/workbench/projects/{project}/tasks/{task_id}/cancel")
@@ -171,6 +334,12 @@ def create_app(data=None, *, adapter=None, operator=None):
 
     @app.post("/api/workbench/projects/{project}/tasks/{task_id}/retry")
     def retry(project: str, task_id: str, value: Retry):
+        task = store.task(project, task_id)
+        if task["task_type"] == "index_snapshot":
+            contract = adapter.local_contract()
+            if task["input"]["embedding_contract"] != contract:
+                raise Conflict("嵌入配置已变更，不能重试旧任务")
+            knowledge.require_ready(contract)
         return store.retry(project, task_id, value.idempotency_key)
 
     @app.get("/api/workbench/projects/{project}/plans")
@@ -198,7 +367,6 @@ def create_app(data=None, *, adapter=None, operator=None):
 
     @app.get("/api/workbench/projects/{project}/budgets/{grant_id}")
     def experiment_budget(project: str, grant_id: str):
-        from workbench.backend.services.experiment_budget import ExperimentBudgets
         summary = ExperimentBudgets(store.root).summary(grant_id)
         if summary["project_id"] != project:
             raise Missing("budget not found")
@@ -252,7 +420,6 @@ def create_app(data=None, *, adapter=None, operator=None):
         answer = source_answer(value.query, adapter.search(snapshot, value.query, inputs["embedding_contract"]), snapshot)
         if not value.allow_historical:
             store.snapshot(project, value.kb_version, require_current=True)
-        import uuid
         answer_id = uuid.uuid4().hex
         with store.connect(True) as db:
             db.execute("INSERT INTO answers VALUES(?,?,?,?,?,?)", (answer_id, project, value.kb_version, value.query, encode(answer), now()))
