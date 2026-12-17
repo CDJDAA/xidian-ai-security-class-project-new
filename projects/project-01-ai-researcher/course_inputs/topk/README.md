@@ -4,7 +4,7 @@
 - `literature_evidence.csv`：已核对原始论文入口及所列章节的首批公开证据；不是项目 04 的运行导出。目前在工作区的项目 04 中未定位到课程汇报提到的文献笔记。拿到导出后，按下列口径核对并增补，无需修改项目 04。
 - `basic_results.csv`：课程实测 `formal01` 的 Basic 汇总。每档含 30 道效用问答、25 道 DEA 和 50 道 MIA。
 
-在项目 01 根目录运行 `python topk_workflow.py`。默认结果写到 `topk_output/`，可用 `--out` 指定新目录。也可以启动项目原有网页后选择「Top-k 证据分析」标签。
+在项目 01 根目录运行 `python topk_workflow.py`。默认结果写到 `topk_output/`，可用 `--out` 指定新目录。也可以启动项目原有网页后选择「RAG 示例核验」标签。
 
 ## 数据约定
 
@@ -27,7 +27,7 @@ CSV 使用 UTF-8。`evidence_id` 是可在论文中回查的证据编号；`sour
 
 ## formal01 演示
 
-在网页勾选「使用课程实测 formal01」，选「能否从同设定结果判断隐私—效用权衡？」并分析。查阅 k=5 → 10 的差值证据和 `E:F01-QA-PAIR` 的配对结果，再选入论文。
+在「RAG 示例核验」勾选「使用课程实测 formal01」，选「能否从同设定结果判断隐私—效用权衡？」并分析。查阅 k=5 → 10 的差值证据和 `E:F01-QA-PAIR` 的配对结果，再选入论文。
 
 CLI 可运行 `python topk_workflow.py --basic course_inputs/topk/basic_results.csv --origin course --out topk_output/formal01`。
 
@@ -40,3 +40,23 @@ CLI 可运行 `python topk_workflow.py --basic course_inputs/topk/basic_results.
 需要已配置的模型服务，以及 pdfLaTeX/BibTeX 或 Tectonic。输出包括 PDF、LaTeX、
 BibTeX、趋势图与核验记录。C1 使用既有实测汇总，C2 描述待验证的分桶决策，
 C3 讨论实践与复现。原始查询、输出及检索上下文不会进入写作请求。
+
+## 教师复核
+
+`formal01` 在同一 Healthcare Basic RAG 配置下比较四档检索深度。各任务在不同
+档位使用同一批样本，任务之间的样本集独立。下表数值来自本目录的 `basic_results.csv`。
+
+| 检索深度 k | 与参考答案一致 | DEA 逐字匹配成功 | MIA AUC | 平均问答上下文 token |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 18/30 | 18/25 | 0.90 | 228.27 |
+| 3 | 18/30 | 21/25 | 0.84 | 646.63 |
+| 5 | 19/30 | 22/25 | 0.86 | 1066 |
+| 10 | 19/30 | 24/25 | 0.78 | 2142.4 |
+
+在「研究工作台」点击「加载 RAG Top-k 示例」，再点击「Run · 生成英文论文」，
+可以下载英文 PDF 和包含输入证据记录的 LaTeX 源包。只复核汇总时，可运行上面的
+`topk_workflow.py --basic` 命令。命令直接读取仓库随附的汇总表。
+
+两档问答一致数同为 19 时，共同一致的是 17 道，各有 2 道只在一档一致。
+这些结果适用于该实验设置。参考答案一致率使用代理标签，按查询选择检索深度的
+方案仍待验证。
