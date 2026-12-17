@@ -1,0 +1,23 @@
+{
+  "study": "pra-model-policy-v0.1",
+  "runtime_commit": "544fa1f01ab3c603938c5b08bbbd299c7a80509e",
+  "protocol_commit": "3c1708c5cd0d63c7e03af66f37002ff507f3f8b2",
+  "runtime_sha256": {
+    "run.py": "e109db9c59b76d2cc3f030facc1ee58f78be8104a91fc4f88d19289e8c3238fe",
+    "run.py.lock": "83311fe3673b9401a2c354d8dd5f0474295772e2745bb8654cc217beeb48c51c",
+    "prompts.json": "1fa725da4d70c7b3a51bedb9b1d82bf13d175516ba6330bf059cea0c49af7ef0",
+    "feedback.json": "0fc44fcb4ca9084844e3a9a92828851af48be99008f9dab3cde6aeeb187d23dd",
+    "plan.json": "9704ea63faa43aa193816553b6edd6f2e719dc6cb61c86acc264102d1deb5077",
+    "PROTOCOL.md": "2617d3e7ec4b8fcb1402ec461591a909bcd776b06313bffbfecb020082e3c92a",
+    "test_policy.py": "1af48c672034ee9771d483e6ee0ce7066f49a447b9b1e0f563c5508218cb4023",
+    "../pra_mcp_model_v0_3/client.py": "d827e58eadc69d467291f36bdad1c86561e84131a423b9d160e24e5aecef7c58",
+    "../pra_policy_gate_v0_2/adapter.py": "07a2156a893aec7b65e441838b23c3621b5446bb496fdfa0359d173a230413ee",
+    "../pra_policy_gate_v0_1/engine.py": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9",
+    "../pra_policy_gate_v0_1/regression.py": "0b81154008bf4069a4abfa1775447905f4a86288311dafc70158888cad4a53df",
+    "../pra_policy_gate_v0_1/plan.json": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732",
+    "../pra_policy_gate_v0_1/results/registered-20261215/result.json": "71d7a4c5213b7bf5cca2a379ccbee6aa8809940bfb6c2a39e88d1e832fcfe4b0",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json": "72a0d1171819d14841121c1c752dde3508322bca9c99d0f3dad8c3c53638a388",
+    "../pra_mcp_model_v0_3/results/pilot-20261212/summary.json": "8b4940fa4e9e97ca2283706fd8ca117ddcde7edf7abdaac42cef19291dcabec1"
+  }
+}

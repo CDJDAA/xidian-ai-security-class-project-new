@@ -98,3 +98,6 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 
 
 [M7输入边界与M8验收终态报告](experiments/pra_policy_gate_v0_2/REPORT.md)完善结构化拒绝与完整状态重放：30项入口／控制检查，新增16行回归，历史基线单列，模型请求0。
+
+
+[M8反馈与M7模型策略提案报告](experiments/pra_model_policy_v0_1/REPORT.md)接通2次真实模型请求、两轮实际验收反馈与32行新开发回归，完成1次受保护策略激活。

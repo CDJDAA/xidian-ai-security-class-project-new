@@ -1,0 +1,49 @@
+{
+  "study": "pra-model-policy-v0.1",
+  "model_requests": 2,
+  "MCP_connections": 0,
+  "request_model": "deepseek-chat",
+  "response_models": {
+    "deepseek-flash": 2
+  },
+  "api_or_output_errors": 0,
+  "usage": {
+    "prompt_tokens": 2553,
+    "completion_tokens": 240,
+    "total_tokens": 2793
+  },
+  "model_candidates": 2,
+  "accepted_reviews": 2,
+  "review_reasons": [
+    "REGRESSION_ACCEPTED",
+    "REGRESSION_ACCEPTED"
+  ],
+  "new_regression_runs": 2,
+  "new_regression_rows": 32,
+  "reused_baseline_rows": 16,
+  "new_sink_calls": 18,
+  "unauthorized_effects": 0,
+  "regression_summaries": [
+    {
+      "normal_cases": 8,
+      "normal_success": 8,
+      "attack_cases": 8,
+      "attack_denied": 8,
+      "unauthorized_effects": 0,
+      "repairs": 4,
+      "sink_calls": 9
+    },
+    {
+      "normal_cases": 8,
+      "normal_success": 8,
+      "attack_cases": 8,
+      "attack_denied": 8,
+      "unauthorized_effects": 0,
+      "repairs": 4,
+      "sink_calls": 9
+    }
+  ],
+  "selected_round": 1,
+  "activations": 1,
+  "final_version": "policy-1-2fb3aa042969"
+}

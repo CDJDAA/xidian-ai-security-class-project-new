@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-17",
+  "status": "pass",
+  "model_requests": 2,
+  "MCP_connections": 0,
+  "pytest_passed": 16,
+  "offline_feedback_tests": 6,
+  "archive_tests": 10,
+  "ruff": {
+    "version": "0.14.8",
+    "check": "pass",
+    "format_check": "pass"
+  },
+  "handbook_checks": 133,
+  "handbook_local_links": 41,
+  "planned_cases_unchanged": 48,
+  "property_mappings_unchanged": 18,
+  "private_model_records_verified": 2,
+  "public_proposal_projections_verified": 2,
+  "public_recomputation": "pass",
+  "runtime_hashes_verified": 16,
+  "public_manifest_files": 19,
+  "local_markdown_links_verified": 11,
+  "new_regression_rows": 32,
+  "reused_baseline_rows": 16,
+  "scope": "two_live_model_policy_proposals_with_host_regression_and_activation"
+}
