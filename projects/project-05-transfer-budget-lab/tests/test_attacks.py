@@ -159,6 +159,20 @@ class AttackTests(unittest.TestCase):
                 transform=lambda value, rng: value[..., :1],
             )
 
+    def test_di_sim_sia_transforms_respect_budget_and_bounds(self):
+        alpha = (8 / 255) / 10
+        for kind in ("di", "sim", "sia"):
+            with self.subTest(kind=kind):
+                cfg = AttackConfig(
+                    f"bsr_{kind}", "bsr", 4, 2, 8 / 255, alpha,
+                    transform_kind=kind,
+                )
+                adv, m = run_attack(self.model, self.x, self.y, cfg, 11)
+                self.assertEqual(m["gradient_evaluations_per_image"], 8)
+                self.assertLessEqual((adv - self.x).abs().max().item(), cfg.epsilon + 1e-6)
+                self.assertGreaterEqual(adv.min().item(), 0.0)
+                self.assertLessEqual(adv.max().item(), 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

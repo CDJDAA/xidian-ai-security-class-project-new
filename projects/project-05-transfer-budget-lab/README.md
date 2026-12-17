@@ -4,6 +4,29 @@
 
 本系统使用 `transfer_budget_lab` 包，运行时不加载 AI-Scientist，也不调用模型 API。生成攻击需要 NVIDIA GPU 和可用的 CUDA PyTorch；查看计划及分析已有结果不需要 GPU。
 
+## 课程评测版的增量与验证范围
+
+本目录合入了课程发布包的公开基线、两种输入防御和样本索引。新包的使用范围见 [LICENSE](LICENSE)，第三方声明见 [NOTICE.md](NOTICE.md)。本包未附 AdaBudget 核心、扩展实验执行脚本或论文的完整预测文件。
+
+| 入口 | 支持范围 |
+| --- | --- |
+| `python -m transfer_budget_lab.run` | 仍使用三个核心 CIFAR-10 模型，每次最多两个目标，生成 MI-FGSM 和 BSR 计划。四个配置都使用探索集。 |
+| `transfer_budget_lab.attacks` 与 `defenses` | 另有 DI、SIM、SIA 变换与 JPEG-75、4 位量化封装。标准运行器不会自动遍历这些组合。 |
+| `transfer_budget_lab.extra_assets` | 通过 `load_any_cifar_model` 读取核心及扩展模型，加载前核对源码和权重的完整 SHA-256。 |
+| `examples/completed_run/` | 原有探索预测，仅对应历史运行。新配置和索引不含新预测。 |
+
+可从本目录执行以下离线检查。课程仓库的 `data/cifar-10-python/cifar-10-batches-py/` 与标准解压布局 `data/cifar-10-batches-py/` 均可用，后者优先。
+
+```bash
+python scripts/check-package.py
+python -m transfer_budget_lab.assets --offline
+python scripts/check-selections.py
+```
+
+索引检查读取 CIFAR-10 标签，核对探索集与确认集的唯一性、交集和类别分布。Imagenette 仅检查清单路径和类别计数。原有 `new800` 属于探索集，确认集另见 `selections/cifar10_confirm_v2.json`。
+
+四个可选模型为 ResNet56、VGG16-BN、ShuffleNetV2 和 RepVGG-A0。首次执行 `python scripts/prepare_extra_assets.py --download` 从固定上游版本获取缺少的资产，此后省略 `--download` 可离线校验。扩展权重和缓存不随 Git 提交。`check-package.py --assets` 专用于另行提供的原始压缩资产包，仓库解压版使用上述离线检查。
+
 ## 包里有什么
 
 ```text

@@ -166,9 +166,11 @@ def positive_integer(value, name):
 
 
 def attack_config(method):
-    return AttackConfig(**{key: method[key] for key in (
-        "name", "method", "steps", "views", "epsilon", "alpha", "decay", "blocks", "rotation_degrees"
-    )})
+    fields = (
+        "name", "method", "steps", "views", "epsilon", "alpha",
+        "decay", "blocks", "rotation_degrees", "transform_kind",
+    )
+    return AttackConfig(**{key: method[key] for key in fields if key in method})
 
 
 

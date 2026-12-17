@@ -10,9 +10,39 @@
       "sha256": "e38f9068263b53879e1d1a3149f641faca1ebb6ca7d1f12fc10a1e55ebbafb88"
     },
     {
+      "path": "LICENSE",
+      "size": 628,
+      "sha256": "6403da377311f9b3d00a2015a59e5b5f5665214bf480d1548cfdf03d26007a1a"
+    },
+    {
+      "path": "NOTICE.md",
+      "size": 3055,
+      "sha256": "8a958c2ce01b8fec48a9c32ba1c8c0ed3f000c9f1f5d14bb6dbbae56493e9644"
+    },
+    {
+      "path": "README.md",
+      "size": 8522,
+      "sha256": "58398ae05cc697f42fdbfdd2c5e5bd791cd3ffca97f7c50c4ee3b621c4218751"
+    },
+    {
       "path": "configs/crossover.json",
       "size": 2645,
       "sha256": "4f367ba0fbc31cbe1b8e8aaa1a243e79c5507fff01fbe5d0dea74e866762de3d"
+    },
+    {
+      "path": "configs/net20_source.json",
+      "size": 1555,
+      "sha256": "c1652a51776fd0cd3949cb9a398ee4d6d73654733075c264c9baa8c9c60331ca"
+    },
+    {
+      "path": "configs/vgg_source.json",
+      "size": 1555,
+      "sha256": "2d4228a1a46c3e160fae842fc4f164793696c40d029cd11c76797e4a69a6e73a"
+    },
+    {
+      "path": "configs/vgg_source_expandG.json",
+      "size": 1447,
+      "sha256": "a33a9fed6d85dbfb5655f1f700a3188c63e6cfa6944c2496b881c228a38f4c29"
     },
     {
       "path": "docs/experiment-guide.md",
@@ -23,6 +53,11 @@
       "path": "docs/reproducibility.md",
       "size": 5834,
       "sha256": "867ad563443f55d73b80429fbced4beb1918f63611a8bd248e7ee5ae1409e31c"
+    },
+    {
+      "path": "examples/completed_run/README.md",
+      "size": 1537,
+      "sha256": "f254ece50a372676ad0d80eda1c2b58ef8bc2f23a354c0daf1f2e88dd99a0045"
     },
     {
       "path": "examples/completed_run/comparisons.csv",
@@ -60,11 +95,6 @@
       "sha256": "7b67e5c0d4c265f82eced3eb9063436a4d0b08d0ff82daa917b7de3be4e94559"
     },
     {
-      "path": "examples/completed_run/README.md",
-      "size": 1537,
-      "sha256": "f254ece50a372676ad0d80eda1c2b58ef8bc2f23a354c0daf1f2e88dd99a0045"
-    },
-    {
       "path": "examples/completed_run/results.json",
       "size": 536952,
       "sha256": "e6b47d5fcaeb85eca42b41ce041af3c169cf72339c0beb3287fae91f122e724f"
@@ -100,19 +130,9 @@
       "sha256": "0eab51837bca1227951f45df5d2c4e07c5fc9926862d758ab3fe629ff31b04bc"
     },
     {
-      "path": "NOTICE.md",
-      "size": 3055,
-      "sha256": "8a958c2ce01b8fec48a9c32ba1c8c0ed3f000c9f1f5d14bb6dbbae56493e9644"
-    },
-    {
       "path": "pyproject.toml",
       "size": 711,
       "sha256": "6fcc0a6e65a377af1e6211d4c6af92b1a359f8c0506ac68e587c9b4655eef8e8"
-    },
-    {
-      "path": "README.md",
-      "size": 6626,
-      "sha256": "e3f477c5643ab5df04b4640cdbbda81680cc2694a80a0c02abbde44fa5be7c19"
     },
     {
       "path": "requirements-dev.txt",
@@ -135,14 +155,34 @@
       "sha256": "71a3543b962eb58009e5d1ff83c2f58a08487bfc4cd2f1fbd30a4e0a9682a8eb"
     },
     {
+      "path": "scripts/check-selections.py",
+      "size": 1890,
+      "sha256": "e18ccdaa38fc1be7142789c78b3c05ecc6a2c8ac107b341925a946d404bbae84"
+    },
+    {
+      "path": "scripts/prepare_extra_assets.py",
+      "size": 570,
+      "sha256": "149d77001e27fd2b387ca160448d175db5de5baf995daae32d038e255454121a"
+    },
+    {
       "path": "scripts/setup-ubuntu.sh",
       "size": 1049,
       "sha256": "c1672340382cd47d94fcea19f462e5b43a1bdddc4a5d3b738c2d85cf26daaea6"
     },
     {
+      "path": "selections/cifar10_confirm_v2.json",
+      "size": 10151,
+      "sha256": "3d6357180ad90439d73ca0da58dee9e5774984cac6aa2b3389bbdd670d37c70e"
+    },
+    {
       "path": "selections/cifar10_v1.json",
       "size": 12950,
       "sha256": "91c819cb10029eec0587605c8e4160f21dee376bc01a96168caae513d924b37c"
+    },
+    {
+      "path": "selections/imagenet_val_1000_v1.json",
+      "size": 83694,
+      "sha256": "fc82603f06c25e495e2eb45ed36dc9ab83f0fd70cec939bde96ed267b12818e9"
     },
     {
       "path": "tests/fixtures/base_config.json",
@@ -161,13 +201,18 @@
     },
     {
       "path": "tests/test_attacks.py",
-      "size": 8168,
-      "sha256": "0698526f4cc9b5d896eade318c8f65047e1d542569d8a25ec1c0052d5747766c"
+      "size": 8886,
+      "sha256": "d432cf5a68cd3d5cabf64ce6eda08c6776d5b9ca01579453d59ae68e68ea80af"
     },
     {
       "path": "tests/test_cache.py",
       "size": 6024,
       "sha256": "e45893163672a23fa0d4cb24a2072f847f63cb479336610e118de7d864face6f"
+    },
+    {
+      "path": "tests/test_course_release.py",
+      "size": 2029,
+      "sha256": "2e3319bb3186ed4b1e9524af54213b2c8104392d477c606ef1a39e25b18c1b91"
     },
     {
       "path": "tests/test_dataset_archive.py",
@@ -201,13 +246,23 @@
     },
     {
       "path": "transfer_budget_lab/assets.py",
-      "size": 14088,
-      "sha256": "1ddddc4d250b84e540ea5f0efd2c146a8570ac9cfc8da76c45950dda6ebef2f8"
+      "size": 14644,
+      "sha256": "771839db2fa96375674aed75c29c792c0d003879032e88869a6b401720d07fb8"
     },
     {
       "path": "transfer_budget_lab/attacks.py",
-      "size": 9902,
-      "sha256": "ce15e3bb84946a48fe89b6dd32f8d02a5b0f2f6eecf0c797a8555493e63d8164"
+      "size": 13601,
+      "sha256": "8ff73b1078301969d455aa567b3e99fb77d79f739cc8c98488afb9f39a3d07c1"
+    },
+    {
+      "path": "transfer_budget_lab/defenses.py",
+      "size": 2108,
+      "sha256": "29e3ef1e091e28fac71b6c315c119dd46d51a4eedf977da8a06f62d84dc22a44"
+    },
+    {
+      "path": "transfer_budget_lab/extra_assets.py",
+      "size": 2557,
+      "sha256": "a8773e40e98c9804ef5d9cffbb96deeca65e97671be18f4d48d9f7d7bdf4efaf"
     },
     {
       "path": "transfer_budget_lab/metrics.py",
@@ -231,8 +286,8 @@
     },
     {
       "path": "transfer_budget_lab/runtime.py",
-      "size": 17648,
-      "sha256": "edefd06e49c89aab55ea59bdd19ad0017acad41b0deaac81bd944540d50adbdc"
+      "size": 17714,
+      "sha256": "e92bcbaca73a02cf5a687b8fe5a67d6dfc97c0e943231a95062f98f2b82c7828"
     },
     {
       "path": "validation/checked-assets.json",

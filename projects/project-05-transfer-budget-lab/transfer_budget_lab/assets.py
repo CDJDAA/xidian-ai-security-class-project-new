@@ -1,6 +1,6 @@
 """Pinned CIFAR model assets and verified online/offline preparation.
 
-No torch.hub repository entrypoint is executed. Only the three reviewed model
+No torch.hub repository entrypoint is executed. Only pinned model
 definitions are imported after checking their full source SHA256. The cached
 upstream files retain their copyright notices and accompanying BSD license.
 """
@@ -102,8 +102,9 @@ def _source_directory(root: Path) -> Path:
     return _cache(root) / f"pytorch-cifar-models-{MODEL_COMMIT}"
 
 
-def _asset_metadata(name: str, root: Path) -> dict:
-    spec = MODEL_SPECS[name]
+def _asset_metadata(name: str, root: Path, *, specs=None, hashes=None) -> dict:
+    spec = (MODEL_SPECS if specs is None else specs)[name]
+    hashes = SOURCE_HASHES if hashes is None else hashes
     weight_path = _cache(root) / "weights" / spec["weight_url"].rsplit("/", 1)[1]
     source_path = _source_directory(root) / spec["source"]
     return {
@@ -111,7 +112,7 @@ def _asset_metadata(name: str, root: Path) -> dict:
         **spec,
         "weight_relative_path": str(weight_path.relative_to(Path(root).resolve())),
         "weight_sha256": _fetch_checked(spec["weight_url"], weight_path, spec["expected_weight_sha256"], False),
-        "source_sha256": _fetch_checked("", source_path, SOURCE_HASHES[spec["source"]], False),
+        "source_sha256": _fetch_checked("", source_path, hashes[spec["source"]], False),
         "code_repository": MODEL_REPO,
         "code_commit": MODEL_COMMIT,
         "license": "BSD-3-Clause; upstream source retains its notices",
@@ -217,7 +218,7 @@ def prepare_assets(root: Path, download: bool = True) -> dict:
     _fetch_checked(PREPROCESSING_URL, _cache(root) / "cifar10.conf", PREPROCESSING_SHA256, download)
 
     _ensure_dataset(root, download)
-    data_dir = root / "data" / CIFAR10.base_folder
+    data_dir = _cifar_root(root) / CIFAR10.base_folder
     dataset_hashes = {
         path.name: {"sha256": sha256_file(path), "bytes": path.stat().st_size}
         for path in sorted(data_dir.iterdir()) if path.is_file()
@@ -237,7 +238,7 @@ def prepare_assets(root: Path, download: bool = True) -> dict:
             "official_archive_md5": CIFAR10.tgz_md5,
             "archive_sha256": sha256_file(root / "data" / CIFAR10.filename) if (root / "data" / CIFAR10.filename).is_file() else None,
             "expected_archive_sha256": DATASET_SHA256,
-            "relative_path": "data/" + CIFAR10.base_folder,
+            "relative_path": data_dir.relative_to(root).as_posix(),
             "files": dataset_hashes,
             "loader": "torchvision.datasets.CIFAR10; ToTensor only",
         },
@@ -267,7 +268,11 @@ def load_model(name: str, root: Path, device: str | torch.device = "cpu") -> nn.
         raise ValueError(f"Unknown registered model {name!r}; available: {sorted(MODEL_SPECS)}")
     root = Path(root).resolve()
     metadata = _asset_metadata(name, root)
-    source_path = _source_directory(root) / MODEL_SPECS[name]["source"]
+    return _load_verified_model(name, root, device, metadata)
+
+
+def _load_verified_model(name, root, device, metadata):
+    source_path = _source_directory(root) / metadata["source"]
     module_name = f"budgetlab_{source_path.stem}_{MODEL_COMMIT}"
     if module_name not in sys.modules:
         module_spec = importlib.util.spec_from_file_location(module_name, source_path)
@@ -286,8 +291,17 @@ def load_model(name: str, root: Path, device: str | torch.device = "cpu") -> nn.
     return wrapped
 
 
+def _cifar_root(root: Path) -> Path:
+    """Prefer the standard extraction, then the course archive's extra directory."""
+    data = Path(root).resolve() / "data"
+    nested = data / "cifar-10-python"
+    if not (data / CIFAR10.base_folder).is_dir() and (nested / CIFAR10.base_folder).is_dir():
+        return nested
+    return data
+
+
 def load_cifar(root: Path, train: bool, download: bool = False) -> CIFAR10:
-    return CIFAR10(root=str(Path(root).resolve() / "data"), train=train, transform=ToTensor(), download=download)
+    return CIFAR10(root=str(_cifar_root(root)), train=train, transform=ToTensor(), download=download)
 
 
 if __name__ == "__main__":
