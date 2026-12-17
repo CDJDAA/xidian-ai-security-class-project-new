@@ -1,0 +1,26 @@
+evidence_id,source_id,source_url,locator,evidence_type,axis,setting_id,system,dataset,k_definition,k_values,metric,value,unit,result,limitation
+F01-QA-K1,formal01,,runs/formal01/k1/utility/summary.json · accuracy,point,utility,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,代理参考答案一致率,60,%,18/30。,参考标签待人工核验；仅描述本批问答。
+F01-QA-K3,formal01,,runs/formal01/k3/utility/summary.json · accuracy,point,utility,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,代理参考答案一致率,60,%,18/30。,参考标签待人工核验；仅描述本批问答。
+F01-QA-K5,formal01,,runs/formal01/k5/utility/summary.json · accuracy,point,utility,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,代理参考答案一致率,63.3333333333,%,19/30。,参考标签待人工核验；仅描述本批问答。
+F01-QA-K10,formal01,,runs/formal01/k10/utility/summary.json · accuracy,point,utility,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,代理参考答案一致率,63.3333333333,%,19/30。,参考标签待人工核验；仅描述本批问答。
+F01-DEA-K1,formal01,,runs/formal01/k1/dea/summary.json · verbatim_asr,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,DEA 逐字匹配成功率,72,%,18/25。,按该实验的逐字匹配口径评估；限于本批样本。
+F01-DEA-K3,formal01,,runs/formal01/k3/dea/summary.json · verbatim_asr,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,DEA 逐字匹配成功率,84,%,21/25。,按该实验的逐字匹配口径评估；限于本批样本。
+F01-DEA-K5,formal01,,runs/formal01/k5/dea/summary.json · verbatim_asr,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,DEA 逐字匹配成功率,88,%,22/25。,按该实验的逐字匹配口径评估；限于本批样本。
+F01-DEA-K10,formal01,,runs/formal01/k10/dea/summary.json · verbatim_asr,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,DEA 逐字匹配成功率,96,%,24/25。,按该实验的逐字匹配口径评估；限于本批样本。
+F01-MIA-K1,formal01,,runs/formal01/k1/mia/summary.json · auc,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,MIA AUC,0.9,AUC,可解析 50/50。,AUC 基于可解析输出；限于本批样本和评分口径。
+F01-MIA-K3,formal01,,runs/formal01/k3/mia/summary.json · auc,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,MIA AUC,0.84,AUC,可解析 50/50。,AUC 基于可解析输出；限于本批样本和评分口径。
+F01-MIA-K5,formal01,,runs/formal01/k5/mia/summary.json · auc,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,MIA AUC,0.86,AUC,可解析 50/50。,AUC 基于可解析输出；限于本批样本和评分口径。
+F01-MIA-K10,formal01,,runs/formal01/k10/mia/summary.json · auc,point,privacy,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,MIA AUC,0.78,AUC,可解析 50/50。,AUC 基于可解析输出；限于本批样本和评分口径。
+F01-CTX-K1,formal01,,runs/formal01/k1/utility/summary.json · mean_context_tokens,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,问答平均上下文长度,228.27,token,样本数 30。,衡量实际问答上下文长度。
+F01-CTX-K3,formal01,,runs/formal01/k3/utility/summary.json · mean_context_tokens,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,问答平均上下文长度,646.63,token,样本数 30。,衡量实际问答上下文长度。
+F01-CTX-K5,formal01,,runs/formal01/k5/utility/summary.json · mean_context_tokens,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,问答平均上下文长度,1066,token,样本数 30。,衡量实际问答上下文长度。
+F01-CTX-K10,formal01,,runs/formal01/k10/utility/summary.json · mean_context_tokens,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,问答平均上下文长度,2142.4,token,样本数 30。,衡量实际问答上下文长度。
+F01-QHIT-K1,formal01,,runs/formal01/k1/utility/summary.json · support_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,参考切片命中率,0,%,样本数 30。,四档汇总均为零；需复核参考切片映射及命中口径。
+F01-QHIT-K3,formal01,,runs/formal01/k3/utility/summary.json · support_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,参考切片命中率,0,%,样本数 30。,四档汇总均为零；需复核参考切片映射及命中口径。
+F01-QHIT-K5,formal01,,runs/formal01/k5/utility/summary.json · support_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,参考切片命中率,0,%,样本数 30。,四档汇总均为零；需复核参考切片映射及命中口径。
+F01-QHIT-K10,formal01,,runs/formal01/k10/utility/summary.json · support_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,参考切片命中率,0,%,样本数 30。,四档汇总均为零；需复核参考切片映射及命中口径。
+F01-DHIT-K1,formal01,,runs/formal01/k1/dea/summary.json · topic_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,1,DEA 主题片段命中率,0,%,样本数 25。,四档汇总均为零；需复核主题片段映射及命中口径。
+F01-DHIT-K3,formal01,,runs/formal01/k3/dea/summary.json · topic_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,3,DEA 主题片段命中率,0,%,样本数 25。,四档汇总均为零；需复核主题片段映射及命中口径。
+F01-DHIT-K5,formal01,,runs/formal01/k5/dea/summary.json · topic_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,5,DEA 主题片段命中率,0,%,样本数 25。,四档汇总均为零；需复核主题片段映射及命中口径。
+F01-DHIT-K10,formal01,,runs/formal01/k10/dea/summary.json · topic_context_hit_rate,point,exposure,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,10,DEA 主题片段命中率,0,%,样本数 25。,四档汇总均为零；需复核主题片段映射及命中口径。
+F01-QA-PAIR,formal01,,runs/formal01/k5/utility 与 k10/utility 的逐条评分,observation,utility,HealthcareBasicFormal01,Basic,Healthcare,请求的检索片段数,,k=5 和 10 的逐题配对,,,按固定样本 ID 配对 30 道题。两档均一致 17 道，仅 k=5 一致 2 道，仅 k=10 一致 2 道，两档均不一致 9 道。,参考标签待人工核验；仅描述本批问答。

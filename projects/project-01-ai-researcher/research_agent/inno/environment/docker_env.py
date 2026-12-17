@@ -39,8 +39,10 @@ class DockerEnv:
         self.communication_port = config.communication_port
         
     def init_container(self):
-        container_check_command = ["docker", "ps", "-a", "--filter", f"name={self.container_name}", "--format", "{{.Names}}"]
+        container_check_command = ["docker", "ps", "-a", "--filter", f"name=^/{self.container_name}$", "--format", "{{.Names}}"]
         existing_container = subprocess.run(container_check_command, capture_output=True, text=True)
+        if existing_container.returncode:
+            raise RuntimeError(f"Docker is unavailable: {existing_container.stderr.strip()}")
         os.makedirs(self.local_workplace, exist_ok=True)
         
         if self.setup_package is not None:
@@ -70,26 +72,22 @@ class DockerEnv:
                 print(f"Successfully created and switched to new branch: {new_branch_name}")
 
         if existing_container.stdout.strip() == self.container_name:
-            # check if the container is running
-            running_check_command = ["docker", "ps", "--filter", f"name={self.container_name}", "--format", "{{.Names}}"]
-            running_container = subprocess.run(running_check_command, capture_output=True, text=True)
+            state = subprocess.run(
+                ["docker", "inspect", "--format", "{{.State.Running}}", self.container_name],
+                capture_output=True, text=True, check=True,
+            )
+            if state.stdout.strip() != "true":
+                subprocess.run(["docker", "start", self.container_name],
+                               capture_output=True, text=True, check=True)
+            self.wait_for_container_ready(timeout=60)
+            return
 
-            if running_container.stdout.strip() == self.container_name:
-                print(f"Container '{self.container_name}' is already running. Skipping creation.")
-                return  # container is already running, skip creation
-            else:
-                # container exists but is not running, start it
-                start_command = ["docker", "start", self.container_name]
-                subprocess.run(start_command)
-                print(f"Container '{self.container_name}' has been started.")
-                return
-        
         # if the container does not exist, create and start a new container
         gpu_cmd = ["--gpus", GPUS] if GPUS else []
         docker_command = [
             "docker", "run", "-d", "--platform", PLATFORM, "--userns=host",] + gpu_cmd + ["--name", self.container_name, 
             "--user", "root", "-v", f"{self.local_workplace}:{self.docker_workplace}",
-            "-w", f"{self.docker_workplace}", "-p", f"{self.communication_port}:8000", 
+            "-w", f"{self.docker_workplace}", "-p", f"127.0.0.1:{self.communication_port}:8000",
             "--restart", "unless-stopped", BASE_IMAGES
         ]
         print(docker_command)
@@ -116,11 +114,11 @@ class DockerEnv:
                 # 额外检查 tcp_server 是否运行
                 try:
                     port_info = check_container_ports(self.container_name)
-                    assert port_info and (port_info[0] == port_info[1])
+                    if not port_info or port_info[1] != 8000:
+                        raise RuntimeError("Expected a published port for container port 8000")
                     available_port = port_info[0]
                     self.communication_port = available_port
                     result = self.run_command('ps aux')
-                    print("result", result)
                     if "tcp_server.py" in result['result']:
                         return True
                 except Exception as e:
@@ -221,35 +219,19 @@ def with_env(env: DockerEnv):
     return decorator
 
 def check_container_ports(container_name: str):
-    """
-    check if the container has port mapping
-    return format:
-    - if the container exists and has port mapping: '0.0.0.0:12345->12345/tcp'
-    - if the container does not exist or does not have port mapping: None
-    """
-    # use docker ps to check the container and get the port information
-    container_check_command = [
-        "docker", "ps", "-a",
-        "--filter", f"name={container_name}",
-        "--format", "{{.Ports}}"
-    ]
-    
-    result = subprocess.run(container_check_command, capture_output=True, text=True)
-    ports_info = result.stdout.strip()
-    
-    if not ports_info:
+    """Return the published host port and container port for the execution service."""
+    result = subprocess.run(
+        ["docker", "port", container_name, "8000/tcp"],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
         return None
-        
-    # only process the mapped ports
-    for mapping in ports_info.split(','):
-        mapping = mapping.strip()
-        if '->' in mapping:
-            # parse '0.0.0.0:12345->12345/tcp' to (12345, 12345)
-            host_part, container_part = mapping.split('->')
-            host_port = host_part.split(':')[1]  # get '12345' from '0.0.0.0:12345'
-            container_port = container_part.split('/')[0]  # get '12345' from '12345/tcp'
-            return (int(host_port), int(container_port))  # convert to integers
+    for mapping in result.stdout.splitlines():
+        host, separator, port = mapping.rpartition(":")
+        if separator and port.isdigit():
+            return int(port), 8000
     return None
+
 
 def check_container_exist(container_name: str):
     container_check_command = [

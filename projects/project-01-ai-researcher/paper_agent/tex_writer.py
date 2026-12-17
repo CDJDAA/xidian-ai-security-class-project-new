@@ -1,111 +1,55 @@
-import os
+"""Compile the upstream paper agent's LaTeX projects."""
+from pathlib import Path
+import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 
-
-
-# def compile_latex_project(project_dir, main_tex_file):
-#     """
-#     编译包含多个文件的LaTeX项目
-    
-#     Args:
-#         project_dir (str): 项目目录的路径
-#         main_tex_file (str): 主tex文件的名称
-#     """
-#     try:
-#         # 切换到项目目录
-#         original_dir = os.getcwd()
-#         os.chdir(project_dir)
-        
-#         # 获取主文件的完整路径
-#         main_file_path = os.path.join(project_dir, main_tex_file)
-        
-#         print(f"开始编译: {main_file_path}")
-        
-#         # 运行编译命令两次(处理目录和引用)
-#         for i in range(2):
-#             result = subprocess.run(
-#                 ['pdflatex', '-interaction=nonstopmode', main_tex_file],
-#                 capture_output=True,
-#                 text=True
-#             )
-            
-#             if result.returncode != 0:
-#                 print(f"编译错误:\n{result.stderr}")
-#                 print(f"编译错误:\n{result.stdout}")
-#                 return False
-        
-#         # 检查PDF是否生成
-#         pdf_file = os.path.splitext(main_tex_file)[0] + '.pdf'
-#         if os.path.exists(pdf_file):
-#             print(f"PDF生成成功: {os.path.join(project_dir, pdf_file)}")
-#             return True
-#         else:
-#             print("PDF生成失败")
-#             return False
-            
-#     except Exception as e:
-#         print(f"发生错误: {str(e)}")
-#         return False
-        
-#     finally:
-#         # 恢复原始工作目录
-#         os.chdir(original_dir)
-
-# import os
-# import subprocess
-
-def run_and_print(args):
-    result = subprocess.run(args, capture_output=True, text=True)
-    print(f"[命令] {' '.join(args)}")
-    print(result.stdout)
-    print(result.stderr)
-    return result
 
 def compile_latex_project(project_dir, main_tex_file):
-    try:
-        original_dir = os.getcwd()
-        os.chdir(project_dir)
-        
-        print(f"开始编译: {main_tex_file}")
-        
-        # 第一次 pdflatex
-        result1 = subprocess.run(['pdflatex', '-interaction=nonstopmode', main_tex_file], capture_output=True, text=True)
-        # print(result1.stdout)
-        # print(result1.stderr)
-        
-        # bibtex（如果有引用）
-        base_name = os.path.splitext(main_tex_file)[0]
-        if os.path.exists(base_name + ".aux"):
-            subprocess.run(['bibtex', base_name], capture_output=True, text=True)
-        
-        # 再运行两次 pdflatex
-        result2 = subprocess.run(['pdflatex', '-interaction=nonstopmode', main_tex_file], capture_output=True, text=True)
-        result3 = subprocess.run(['pdflatex', '-interaction=nonstopmode', main_tex_file], capture_output=True, text=True)
-        # print(result2.stdout)
-        # print(result2.stderr)
-        # print()
-        # print(result3.stdout)
-        # print(result3.stderr)
-        
-        # 检查PDF
-        pdf_file = base_name + '.pdf'
-        if os.path.exists(pdf_file):
-            print(f"✅ PDF生成成功: {os.path.join(project_dir, pdf_file)}")
-            return True
-        else:
-            print("❌ PDF生成失败")
-            return False
-            
-    except Exception as e:
-        print(f"发生错误: {str(e)}")
-        return False
-        
-    finally:
-        os.chdir(original_dir)
+    project = Path(project_dir).resolve()
+    main = Path(main_tex_file)
+    if main.name != main_tex_file or main.suffix != ".tex":
+        raise ValueError("Specify the name of a .tex file in the project directory.")
+    log = []
+    pdf = project / main.with_suffix(".pdf")
 
-# 使用示例
-# # project_directory = "/data2/tjb/writing_part/paper_agent/tex_project"
-# # main_file = "main.tex"
-# project_directory = "./paper_agent/final_paper"
-# main_file = "iclr2025_conference.tex"
-# compile_latex_project(project_directory, main_file)
+    def run(args, cwd, *, record=True):
+        result = subprocess.run(args, cwd=cwd, capture_output=True, text=True,
+                                errors="replace", timeout=180)
+        if record:
+            log.append(result.stdout + result.stderr)
+        if result.returncode:
+            raise RuntimeError(f"{Path(args[0]).name} exited with code {result.returncode}")
+        return result.stdout.strip()
+
+    try:
+        if shutil.which("pdflatex"):
+            command = ["pdflatex", "-no-shell-escape", "-halt-on-error",
+                       "-interaction=nonstopmode", main.name]
+            run(command, project)
+            aux = project / main.with_suffix(".aux")
+            if aux.exists() and r"\bibdata" in aux.read_text(encoding="utf-8", errors="replace"):
+                run(["bibtex", main.stem], project)
+            for _ in range(2):
+                run(command, project)
+        elif engine := shutil.which("tectonic"):
+            run([engine, "--untrusted", "--keep-logs", main.name], project)
+        elif engine := shutil.which("tectonic.exe"):
+            windows_temp = run(["cmd.exe", "/d", "/c", "echo %TEMP%"], Path("/mnt/c"), record=False)
+            wsl_temp = run(["wslpath", "-u", windows_temp], project, record=False)
+            with TemporaryDirectory(prefix="airesearcher-", dir=wsl_temp) as temporary:
+                stage = Path(temporary)
+                shutil.copytree(project, stage, dirs_exist_ok=True,
+                                ignore=shutil.ignore_patterns("paper.pdf", "compile.log"))
+                windows_main = run(["wslpath", "-w", str(stage / main)], project, record=False)
+                run([engine, "--untrusted", "--keep-logs", windows_main], stage)
+                shutil.copy2(stage / pdf.name, pdf)
+        else:
+            raise RuntimeError("Install pdfLaTeX and BibTeX, or Tectonic.")
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        log.append(str(error))
+        (project / "compile.log").write_text("\n".join(log), encoding="utf-8")
+        return False
+
+    (project / "compile.log").write_text("\n".join(log), encoding="utf-8")
+    return pdf.is_file() and pdf.stat().st_size > 0

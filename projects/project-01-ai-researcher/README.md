@@ -4,6 +4,18 @@ AI-Researcher 将参考文献、研究想法、代码实验与论文写作串联
 
 [课程任务](COURSE.md) · [课程总说明](../../README.md) · [上游原始 README](README.original.md) · [上游仓库](https://github.com/HKUDS/AI-Researcher)
 
+## 课程专用模式：RAG Top-k 证据分析
+
+```bash
+python topk_workflow.py
+```
+
+这条流程仅用 Python 标准库，不使用 API、Docker 或新实验。默认读 [课程输入包](course_inputs/topk/README.md)，输出到 `topk_output/`：证据矩阵、Top-k 分析报告、可用的效用差值图，以及 Markdown / LaTeX 论文初稿。用 `--brief`、`--literature` 替换输入，必要时用 `--basic` 加入获准的 Basic-only 汇总表。
+
+按原方法启动网页，进入「Top-k 证据分析」选项卡：选择研究问题 → 问文献并生成计划 → 导入或分析已有证据 → 查看证据行和计算 → 勾选入稿内容并导出。`claim_audit.json` 保留完整核验记录，包含未选入论文的演示数据；论文和论文用图不含模拟结果。
+
+命令行可用 `--origin course` 标记本课程实测、`--origin prior` 标记获准使用的既有结果（默认）、`--origin simulated` 标记模拟演示。`--pdf` 需要 XeLaTeX 和 `ctex`；未安装时仍可使用 `paper.md` 和 `paper.tex`。
+
 ## 1. 使用前准备
 
 - 推荐 Linux，或 Windows 下的 WSL2/Linux 环境；准备 Python 3.11、uv 和已启动的 Docker。
@@ -82,3 +94,19 @@ python web_ai_researcher.py
 ## 6. 课程交付与版本
 
 在个人分支提交改动，报告写清输入、配置（不含密钥）、运行步骤、实验结果与局限。分支和 PR 流程见课程总说明。本课程源码整理时的上游版本为 `f9a6f8480860c193afff600eeffe3defcee8a978`。本次依据源码整理文档，未安装依赖或完成运行验证；本版上游根目录无独立 LICENSE，使用与分发前核实授权。
+
+## 通用研究工作台
+
+启动网页后打开「研究工作台」。填写 Prompt（研究问题、实验设置与指标定义）和
+Reference（每行一条参考文献），上传你已有的 UTF-8 汇总 CSV，再点 Run。
+必填列为 `condition,metric,value`，可选列为 `unit,n`。例如：
+
+```csv
+condition,metric,value,unit,n
+Baseline,Accuracy,71,%,100
+New method,Accuracy,74,%,100
+```
+
+「加载 RAG Top-k 示例」会填入 formal01 的材料，再使用同一个 Run。写作阶段会将
+Prompt、参考文献和汇总指标交给已配置的模型。PDF 与源包包含按输入生成的结果表
+和证据记录。流程使用已有结果，不调用实验执行容器。
