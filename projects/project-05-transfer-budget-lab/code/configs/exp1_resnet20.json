@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "stage": "exploratory_sweep",
+  "dataset": "CIFAR10",
+  "selection_source": "selections/cifar10_v1.json",
+  "selection_sha256": "91c819cb10029eec0587605c8e4160f21dee376bc01a96168caae513d924b37c",
+  "sample_count": 1000,
+  "source_model": "cifar10_resnet20",
+  "target_models": [
+    "cifar10_mobilenetv2_x1_0",
+    "cifar10_vgg11_bn"
+  ],
+  "epsilon": 0.03137254901960784,
+  "gradient_budgets": [
+    20,
+    40,
+    80
+  ],
+  "include_mi": false,
+  "views": [
+    2,
+    4
+  ],
+  "mi_step_rules": [
+    "fixed",
+    "epsilon_over_steps"
+  ],
+  "bsr_step_rules": [
+    "fixed"
+  ],
+  "adabudget_modes": [
+    "global",
+    "sample"
+  ],
+  "adabudget_views": [
+    2
+  ],
+  "adabudget_step_rules": [
+    "fixed"
+  ],
+  "adabudget_warmup_ratio": 0.3,
+  "adabudget_margin_kappa": 0.0,
+  "bsr_seeds": [
+    42,
+    142,
+    242
+  ],
+  "batch_size": 20,
+  "momentum_decay": 1.0,
+  "blocks": 2,
+  "rotation_degrees": 10.0,
+  "fixed_step_denominator": 10,
+  "bootstrap_seed": 20261117,
+  "bootstrap_replicates": 10000,
+  "clean_accuracy_floor": 0.85,
+  "notes": {
+    "purpose": "Exp 1 incremental validation on ResNet20 source: BSR fixed-step control + AdaBudget-Global + AdaBudget-Sample (reuses Exp 0 MI and BSR-scaled runs at G=20,40,80)"
+  }
+}

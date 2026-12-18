@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TransferBudget-Lab | 等预算图像对抗迁移评测与机理诊断平台</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elev: #111827;
+    --card: #162033;
+    --card-2: #1c2940;
+    --border: #26354d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --primary: #14b8a6;
+    --primary-dark: #0d9488;
+    --accent: #38bdf8;
+    --danger: #f43f5e;
+    --warn: #f59e0b;
+    --ok: #10b981;
+    --purple: #a78bfa;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.5; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #132238 60%, #0f292e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #14b8a6, #38bdf8);
+    display: grid; place-items: center; font-weight: 800; color: #062026; font-size: 16px;
+    box-shadow: 0 4px 16px rgba(20, 184, 166, 0.35);
+  }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.2px; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .hw-pill {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px;
+  }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .badge.ok { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); color: #6ee7b7; }
+  .badge.warn { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #fcd34d; }
+  .badge.danger { border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.14); color: #fda4af; }
+  .badge.info { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #7dd3fc; }
+
+  nav.tabs {
+    display: flex; gap: 6px; padding: 12px 24px 0; border-bottom: 1px solid var(--border);
+    background: var(--bg-elev); overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent; color: var(--muted); border: none; padding: 10px 18px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer; border-bottom: 2.5px solid transparent;
+    transition: all 0.15s; white-space: nowrap; border-radius: 8px 8px 0 0;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: rgba(20,184,166,0.08); }
+
+  main { max-width: 1520px; margin: 0 auto; padding: 20px 24px 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .grid-2-sidebar { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1120px) {
+    .grid-2-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+  }
+  .card h2, .card h3 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card p.sub { margin: -6px 0 12px; font-size: 12.5px; color: var(--muted); }
+
+  label.field { display: block; margin-bottom: 11px; }
+  label.field span.lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  select, input[type="number"], input[type="text"] {
+    width: 100%; background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--primary); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  .btn {
+    border: none; border-radius: 9px; padding: 10px 16px; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #042024; }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: wait; transform: none; }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+  .btn-block { width: 100%; }
+
+  .sample-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .sample-item {
+    border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer;
+    background: var(--bg-elev); text-align: center; padding: 3px; transition: border-color 0.15s;
+  }
+  .sample-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; display: block; }
+  .sample-item span { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .sample-item.selected { border-color: var(--primary); background: rgba(20,184,166,0.14); }
+  .sample-item.selected span { color: #5eead4; font-weight: 700; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .kpi {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi .k-val { font-size: 19px; font-weight: 800; margin-top: 2px; font-family: var(--mono); }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); }
+
+  .vis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .vis-grid { grid-template-columns: repeat(2, 1fr); } }
+  .vis-box {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
+  }
+  .vis-box img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; image-rendering: auto; background: #000; }
+  .vis-box .v-title { font-size: 12px; font-weight: 700; margin-top: 6px; }
+  .vis-box .v-sub { font-size: 11px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-weight: 700; font-size: 11.5px; background: rgba(255,255,255,0.02); position: sticky; top: 0; }
+  tr:hover td { background: rgba(255,255,255,0.025); }
+  .num { text-align: right; font-family: var(--mono); }
+  .best-cell { color: #5eead4; font-weight: 800; }
+
+  .pill-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pill {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: rgba(20,184,166,0.16); color: #5eead4; border-color: var(--primary); }
+
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  svg.chart { width: 100%; height: auto; display: block; font-family: var(--sans); }
+  .code-box {
+    background: #060a14; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: var(--mono); font-size: 11.5px; color: #cbd5e1;
+    overflow: auto; max-height: 360px; white-space: pre;
+  }
+  .upload-zone {
+    border: 1.5px dashed var(--border); border-radius: 8px; padding: 8px 10px;
+    text-align: center; font-size: 12px; color: var(--muted); cursor: pointer; margin-bottom: 12px;
+  }
+  .upload-zone:hover { border-color: var(--primary); color: var(--text); }
+  .check-row { display: flex; gap: 14px; font-size: 12.5px; margin: 6px 0 12px; }
+  .check-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .callout {
+    border-left: 3px solid var(--primary); background: rgba(20,184,166,0.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 12.5px; margin-bottom: 12px;
+  }
+  .callout.warn { border-left-color: var(--warn); background: rgba(245,158,11,0.1); }
+  .table-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig-card { background: #fff; border-radius: 10px; padding: 10px; color: #0f172a; }
+  .fig-card img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .fig-card .fc-cap { font-size: 12px; font-weight: 700; margin-top: 6px; text-align: center; }
+  .spinner {
+    display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(4,32,36,0.3);
+    border-top-color: #042024; border-radius: 50%; animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">TB</div>
+    <div>
+      <h1>TransferBudget-Lab</h1>
+      <small>等梯度预算 (G = T × M × K) 图像对抗迁移评测、实时沙盒与机理诊断系统</small>
+    </div>
+  </div>
+  <div class="hw-pill" id="hwStatus">
+    <span class="badge info">连接后端中...</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="sandbox">🎯 1. 单图实时攻防沙盒</button>
+  <button class="tab-btn" data-tab="benchmarks">📊 2. 基准帕累托与论文看板</button>
+  <button class="tab-btn" data-tab="diagnosis">🔬 3. 机理诊断实验室</button>
+  <button class="tab-btn" data-tab="console">🧭 4. 智能预算顾问与系统控制台</button>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: LIVE SANDBOX ==================== -->
+  <section id="tab-sandbox" class="tab-panel active">
+    <div class="grid-2-sidebar">
+      <div class="card">
+        <h2>攻防实验参数配置</h2>
+        <div class="pill-group" id="sbDatasetPills">
+          <button class="pill active" data-ds="imagenet">Imagenette-10 (224×224, 千类模型)</button>
+          <button class="pill" data-ds="cifar10">CIFAR-10 (32×32)</button>
+        </div>
+
+        <span style="display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;">
+          内置分层测试样本（点击选择，或下方上传自定义图片）
+        </span>
+        <div class="sample-grid" id="sbSampleGrid"></div>
+
+        <label class="upload-zone" id="sbUploadZone">
+          📁 点击上传本地图片 (JPG / PNG) 进行实时对抗测试
+          <input type="file" id="sbFileInput" accept="image/*" style="display:none" />
+        </label>
+        <div id="sbUploadBadge" style="display:none;margin:-6px 0 10px;font-size:11.5px;color:#5eead4;"></div>
+
+        <label class="field">
+          <span class="lbl">白盒代理模型 (Surrogate)</span>
+          <select id="sbSource"></select>
+        </label>
+
+        <label class="field">
+          <span class="lbl">主攻击方法 (Primary Method)</span>
+          <select id="sbMethod">
+            <option value="adabudget_v2_m1m2" selected>AdaBudget-V2 (M1→M2 + Norm-Cosine Λ=2.0) ★</option>
+            <option value="adabudget_v2_hybrid">AdaBudget-V2 (Hybrid + Damped Momentum)</option>
+            <option value="adabudget_v1">AdaBudget-v1 (Sample-Adaptive BSR)</option>
+            <option value="bsr_scaled">BSR (M=2, scaled α=ε/T)</option>
+            <option value="bsr_fixed">BSR (M=2, fixed α=ε/10)</option>
+            <option value="di_m1">DI-FGSM (M=1, fixed)</option>
+            <option value="sim_m2">SIM (M=2, fixed)</option>
+            <option value="sia_m2">SIA (M=2, fixed)</option>
+            <option value="mi_fixed">MI-FGSM (fixed α=ε/10)</option>
+            <option value="mi_scaled">MI-FGSM (scaled α=ε/T)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="lbl">同预算对比基线 (Side-by-Side Compare)</span>
+          <select id="sbCompare">
+            <option value="bsr_scaled" selected>对比 BSR (M=2, scaled) — 同预算 G</option>
+            <option value="mi_fixed">对比 MI-FGSM (fixed) — 同预算 G</option>
+            <option value="bsr_fixed">对比 BSR (M=2, fixed) — 同预算 G</option>
+            <option value="none">不对比（仅运行主方法，速度翻倍）</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="lbl"><span>总梯度评估预算 G = T × M</span><strong id="sbBudgetVal" style="color:#5eead4">40</strong></span>
+          <input type="range" id="sbBudget" min="10" max="80" step="10" value="40" />
+        </label>
+
+        <label class="field">
+          <span class="lbl"><span>L∞ 扰动上限 ε (/255)</span><strong id="sbEpsVal" style="color:#5eead4">16/255</strong></span>
+          <input type="range" id="sbEps" min="4" max="24" step="4" value="16" />
+        </label>
+
+        <span style="display:block;font-size:12px;color:var(--muted);font-weight:600;">附加输入净化防御评测</span>
+        <div class="check-row">
+          <label><input type="checkbox" id="sbDefJpeg" checked /> JPEG-75 压缩</label>
+          <label><input type="checkbox" id="sbDefBit4" checked /> BitDepth-4bit 量化</label>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="sbRunBtn">⚡ 执行等预算实时对抗攻击</button>
+        <div id="sbError" style="color:#fda4af;font-size:12px;margin-top:8px;"></div>
+      </div>
+
+      <div id="sbResultArea">
+        <div class="card">
+          <h2>实时攻防可视化与黑盒跨架构迁移结果</h2>
+          <div class="callout">
+            点击左侧 <strong>「⚡ 执行等预算实时对抗攻击」</strong>，系统将在 GPU 上严格消耗 <code>G</code> 次反向传播梯度评估，实时生成对抗样本、扰动放大热力图、代理输入梯度显著图，并跨 <strong>CNN / Modern CNN / ViT / Swin / JPEG-75 / BitDepth-4bit</strong> 即时评测黑盒迁移效果。
+          </div>
+          <div id="sbOutputBody" style="color:var(--muted);font-size:13px;padding:24px 0;text-align:center;">
+            尚未执行单图攻击。选择任意示例图片并点击运行即可开始演示。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: BENCHMARKS & PARETO ==================== -->
+  <section id="tab-benchmarks" class="tab-panel">
+    <div class="pill-group" id="bmDatasetPills">
+      <button class="pill active" data-view="r50">Imagenette-10 ResNet-50 (N=1,000)</button>
+      <button class="pill" data-view="v16">Imagenette-10 VGG-16-BN (N=1,000)</button>
+      <button class="pill" data-view="cifar">CIFAR-10 7模型矩阵 (N=1,000)</button>
+      <button class="pill" data-view="heldout">Held-Out 95% CI 确认集 (Exp 5)</button>
+      <button class="pill" data-view="ens3d">三维预算 K=1 vs K=2 (Exp 6)</button>
+      <button class="pill" data-view="paper">📄 论文 300-DPI 图表 & LaTeX</button>
+    </div>
+    <div id="bmContent"></div>
+  </section>
+
+  <!-- ==================== TAB 3: MECHANISM DIAGNOSIS ==================== -->
+  <section id="tab-diagnosis" class="tab-panel">
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card">
+        <h3>机理 1：代理白盒优化不足</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          在 VGG11-BN → ResNet20 (G=200) 上，BSR 的条件迁移率 <strong>89.56% > MI 89.07%</strong>，但因每步消耗 M=2 视图导致步数减半、白盒 ASR 在 G=20 仅 <strong>74.82%</strong>，整体黑盒迁移暴跌 21.4 pp。
+        </p>
+      </div>
+      <div class="card">
+        <h3>机理 2：L∞ 边界饱和塌陷</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          传统缩放步长 α=ε/T（总路径乘数 Λ=1.0）与 BSR 视图正交梯度（余弦仅 <strong>0.07–0.15</strong>）叠加，使边界饱和率锁死在 <strong>33.6%–41.6%</strong>；而固定大步长虽拉高饱和率却引发 CNN 过拟合与 ViT -8.2 pp 退化。
+        </p>
+      </div>
+      <div class="card">
+        <h3>解法：AdaBudget-V2 双分支 + Λ=2.0</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:0;">
+          以 <strong>b=2 微轮</strong>按样本在线切换利用（单视图）与多样化（多视图），配合<strong>路径长度归一化余弦步长 (∑α=2ε)</strong>：低 G 保证触达边界，高 G 退火避免高频振荡，ImageNet ResNet-50 全预算第一且更快。
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>
+        <span>Exp 0 机理分解与边界饱和诊断</span>
+        <select id="diagPairSelect" style="width:280px;">
+          <option value="cifar10_vgg11_bn|cifar10_resnet20">VGG11-BN → ResNet20 (BSR 塌陷典型)</option>
+          <option value="cifar10_vgg11_bn|cifar10_mobilenetv2_x1_0">VGG11-BN → MobileNetV2</option>
+          <option value="cifar10_resnet20|cifar10_vgg11_bn">ResNet20 → VGG11-BN (MI 过拟合典型)</option>
+          <option value="cifar10_resnet20|cifar10_mobilenetv2_x1_0">ResNet20 → MobileNetV2 (交叉反转)</option>
+        </select>
+      </h2>
+      <div class="grid-2">
+        <div class="chart-wrap" id="diagDecompChart"></div>
+        <div class="chart-wrap" id="diagSatChart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Exp 2 在线过程动力学（g = 2 … 80 逐梯度监测）</span>
+        <select id="dynSrcSelect" style="width:240px;">
+          <option value="cifar10_vgg11_bn">代理：VGG11-BN</option>
+          <option value="cifar10_resnet20">代理：ResNet20</option>
+        </select>
+      </h2>
+      <div class="grid-2">
+        <div class="chart-wrap" id="dynSwitchChart"></div>
+        <div class="chart-wrap" id="dynCosChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: ADVISOR & CONSOLE ==================== -->
+  <section id="tab-console" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🧭 智能等预算攻击策略顾问 (Budget Advisor)</h2>
+        <p class="sub">基于 Exp 0–Exp 8 实证规律，为给定预算、代理与黑盒目标画像推荐最优等预算策略与超参数。</p>
+        <div class="grid-2">
+          <label class="field">
+            <span class="lbl">数据集域</span>
+            <select id="advDataset">
+              <option value="imagenet">Imagenette-10 (224×224, 千类模型)</option>
+              <option value="cifar10">CIFAR-10 (32×32)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="lbl">白盒代理模型</span>
+            <select id="advSurrogate">
+              <option value="resnet50">ResNet-50 (ImageNet)</option>
+              <option value="vgg16_bn">VGG-16-BN (ImageNet)</option>
+              <option value="cifar10_resnet20">ResNet20 (CIFAR-10)</option>
+              <option value="cifar10_vgg11_bn">VGG11-BN (CIFAR-10)</option>
+              <option value="cifar10_mobilenetv2_x1_0">MobileNetV2 (CIFAR-10)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="lbl">目标黑盒画像</span>
+            <select id="advProfile">
+              <option value="mixed">混合异构 (CNN + ViT + Swin)</option>
+              <option value="cnn">纯 CNN 目标族</option>
+              <option value="vit">Transformer / ViT 优先</option>
+              <option value="defended">含输入净化防御 (JPEG/BitDepth)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="lbl">梯度评估预算 G</span>
+            <input type="number" id="advBudget" value="40" min="10" max="200" step="10" />
+          </label>
+          <label class="field">
+            <span class="lbl">扰动上限 ε (/255)</span>
+            <input type="number" id="advEps" value="16" min="2" max="32" step="2" />
+          </label>
+          <label class="field">
+            <span class="lbl">代理模型数量 K</span>
+            <select id="advK">
+              <option value="1">K = 1 (单代理)</option>
+              <option value="2">K = 2 (双代理集成)</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="advRunBtn">生成最优等预算方案</button>
+        <div id="advOutput" style="margin-top:14px;"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <h2>🛡️ 离线本地资产与权重完整性状态</h2>
+          <div id="assetStatusBody" style="font-size:12.5px;color:var(--muted);">加载资产清单中...</div>
+        </div>
+
+        <div class="card">
+          <h2>⚙️ 批量实验调度与预算审计控制台</h2>
+          <p class="sub">直接调用 <code>transfer_budget_lab.run</code> 预览 <code>--plan</code> 预算审计或在后台运行标准配置。</p>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <select id="jobConfigSelect" style="flex:1;min-width:180px;"></select>
+            <button class="btn btn-ghost btn-sm" id="jobPlanBtn">🔍 预览预算 (--plan)</button>
+            <button class="btn btn-primary btn-sm" id="jobStartBtn">▶ 后台执行</button>
+          </div>
+          <div id="jobMeta" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
+          <div class="code-box" id="jobLogBox" style="min-height:140px;max-height:240px;">选择配置文件并点击「预览预算 (--plan)」查看精确梯度预算校验清单。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ==================== Global State ====================
+const STATE = {
+  status: null,
+  sbDataset: "imagenet",
+  sbSampleId: null,
+  sbUploadBase64: null,
+  benchmarks: null,
+  diagnosis: null,
+  bmView: "r50",
+  pollTimer: null,
+};
+
+const METHOD_LABELS = {
+  adabudget_v2_m1m2: "AdaBudget-V2 (M1→M2)",
+  adabudget_v2_hybrid: "AdaBudget-V2 (Hybrid)",
+  adabudget_v1: "AdaBudget-v1 (BSR)",
+  bsr_scaled: "BSR (M=2, scaled)",
+  bsr_fixed: "BSR (M=2, fixed)",
+  di_m1: "DI-FGSM (M=1)",
+  sim_m2: "SIM (M=2)",
+  sia_m2: "SIA (M=2)",
+  mi_fixed: "MI-FGSM (fixed)",
+  mi_scaled: "MI-FGSM (scaled)",
+};
+
+const PALETTE = {
+  "MI-fixed": "#818cf8",
+  "MI-scaled": "#94a3b8",
+  "DI-M1-fixed": "#2dd4bf",
+  "SIM-M2-fixed": "#a78bfa",
+  "SIA-M2-fixed": "#c084fc",
+  "BSR-M2-scaled": "#fb923c",
+  "BSR-M2-fixed": "#f87171",
+  "AdaBudget-BSR": "#f43f5e",
+  "AdaBudget-V2-M1M2": "#14b8a6",
+  "AdaBudget-V2-Hybrid": "#38bdf8",
+};
+
+async function apiGet(url) {
+  const res = await fetch(url);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+async function apiPost(url, payload) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+
+// ==================== Tab Navigation ====================
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    document.getElementById(`tab-${target}`).classList.add("active");
+    if (target === "benchmarks" && !STATE.benchmarks) loadBenchmarks();
+    if (target === "diagnosis" && !STATE.diagnosis) loadDiagnosis();
+    if (target === "console") loadAssets();
+  });
+});
+
+// ==================== Boot Initialization ====================
+async function initApp() {
+  try {
+    STATE.status = await apiGet("/api/status");
+    const s = STATE.status;
+    const hw = document.getElementById("hwStatus");
+    hw.innerHTML = `
+      <span class="badge ${s.has_torch ? "ok" : "warn"}">${s.has_torch ? "● GPU/PyTorch 就绪" : "● 只读看板模式 (无 Torch)"}</span>
+      <span class="badge info">${esc(s.gpu_name)}${s.vram_gb ? ` (${s.vram_gb} GB)` : ""}</span>
+      <span class="badge">ImageNet: ${s.imagenet_models.length} 模型</span>
+      <span class="badge">CIFAR-10: ${s.cifar_models.length} 模型</span>
+    `;
+    populateSourceSelect();
+    await loadSamples("imagenet");
+  } catch (e) {
+    document.getElementById("hwStatus").innerHTML = `<span class="badge danger">后端未连接: ${esc(e.message)}</span>`;
+  }
+}
+
+function populateSourceSelect() {
+  const sel = document.getElementById("sbSource");
+  const list = STATE.sbDataset === "imagenet"
+    ? (STATE.status?.imagenet_models || ["resnet50", "vgg16_bn"])
+    : (STATE.status?.cifar_models || ["cifar10_resnet20", "cifar10_vgg11_bn", "cifar10_mobilenetv2_x1_0"]);
+  sel.innerHTML = list.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+  const epsSlider = document.getElementById("sbEps");
+  epsSlider.value = STATE.sbDataset === "imagenet" ? "16" : "8";
+  document.getElementById("sbEpsVal").textContent = `${epsSlider.value}/255`;
+}
+
+async function loadSamples(ds) {
+  const grid = document.getElementById("sbSampleGrid");
+  grid.innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">加载样本缩略图中...</div>`;
+  try {
+    const res = await apiGet(`/api/samples?dataset=${ds}`);
+    if (!res.samples.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">无本地缩略图（请确认在 WSL2 .venv 中运行或上传图片）</div>`;
+      return;
+    }
+    STATE.sbSampleId = res.samples[0].id;
+    STATE.sbUploadBase64 = null;
+    document.getElementById("sbUploadBadge").style.display = "none";
+    grid.innerHTML = res.samples.map((s, i) => `
+      <div class="sample-item ${i===0 ? "selected" : ""}" data-id="${esc(s.id)}" title="${esc(s.label_name)}">
+        <img src="${s.preview}" alt="${esc(s.label_name)}" />
+        <span>${esc(s.label_name.split(" ")[0])}</span>
+      </div>
+    `).join("");
+    grid.querySelectorAll(".sample-item").forEach(el => {
+      el.addEventListener("click", () => {
+        grid.querySelectorAll(".sample-item").forEach(x => x.classList.remove("selected"));
+        el.classList.add("selected");
+        STATE.sbSampleId = el.dataset.id;
+        STATE.sbUploadBase64 = null;
+        document.getElementById("sbUploadBadge").style.display = "none";
+      });
+    });
+  } catch (e) {
+    grid.innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:#fda4af;">加载失败: ${esc(e.message)}</div>`;
+  }
+}
+
+document.querySelectorAll("#sbDatasetPills .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll("#sbDatasetPills .pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    STATE.sbDataset = p.dataset.ds;
+    populateSourceSelect();
+    loadSamples(STATE.sbDataset);
+  });
+});
+
+document.getElementById("sbBudget").addEventListener("input", e => {
+  document.getElementById("sbBudgetVal").textContent = e.target.value;
+});
+document.getElementById("sbEps").addEventListener("input", e => {
+  document.getElementById("sbEpsVal").textContent = `${e.target.value}/255`;
+});
+
+document.getElementById("sbFileInput").addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    STATE.sbUploadBase64 = reader.result;
+    document.querySelectorAll(".sample-item").forEach(x => x.classList.remove("selected"));
+    const b = document.getElementById("sbUploadBadge");
+    b.style.display = "block";
+    b.textContent = `✓ 已选择自定义图片：${file.name}`;
+  };
+  reader.readAsDataURL(file);
+});
+
+// ==================== Tab 1: Live Attack Runner ====================
+document.getElementById("sbRunBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("sbRunBtn");
+  const errEl = document.getElementById("sbError");
+  errEl.textContent = "";
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> GPU 实时生成与黑盒评测中...`;
+  const defenses = [];
+  if (document.getElementById("sbDefJpeg").checked) defenses.push("jpeg75");
+  if (document.getElementById("sbDefBit4").checked) defenses.push("bitdepth4");
+
+  try {
+    const payload = {
+      dataset: STATE.sbDataset,
+      sample_id: STATE.sbSampleId,
+      image_base64: STATE.sbUploadBase64,
+      source_model: document.getElementById("sbSource").value,
+      method: document.getElementById("sbMethod").value,
+      compare_method: document.getElementById("sbCompare").value,
+      budget: Number(document.getElementById("sbBudget").value),
+      epsilon_255: Number(document.getElementById("sbEps").value),
+      defenses,
+    };
+    const res = await apiPost("/api/attack", payload);
+    renderAttackResult(res);
+  } catch (e) {
+    errEl.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = "⚡ 执行等预算实时对抗攻击";
+  }
+});
+
+function renderAttackResult(res) {
+  const p = res.primary;
+  const s = res.secondary;
+  const pa = p.audit;
+  const pName = METHOD_LABELS[p.method] || p.method;
+  const sName = s ? (METHOD_LABELS[s.method] || s.method) : "";
+
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div>
+        <span class="badge info">真值标签: ${esc(p.true_label)} (#${p.true_label_id})</span>
+        <span class="badge ok">预算守恒审计: G = ${pa.gradient_evaluations} / ${pa.requested_budget} ${pa.budget_exact ? "✓" : "✗"}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">代理模型: <strong>${esc(p.source_model)}</strong></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="k-lbl">黑盒攻破 (主方法)</div>
+        <div class="k-val" style="color:#5eead4">${pa.bb_fooled_count} / ${pa.bb_total_count}</div>
+        <div class="k-sub">${s ? `对比基线: ${s.audit.bb_fooled_count} / ${s.audit.bb_total_count}` : pName}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">防御穿透 (JPEG/Bit4)</div>
+        <div class="k-val" style="color:#38bdf8">${pa.def_fooled_count} / ${pa.def_total_count}</div>
+        <div class="k-sub">${s ? `对比基线: ${s.audit.def_fooled_count} / ${s.audit.def_total_count}` : "输入净化防御"}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">L∞ 边界饱和率</div>
+        <div class="k-val" style="color:#fbbf24">${pa.boundary_sat_pct}%</div>
+        <div class="k-sub">${s ? `对比基线: ${s.audit.boundary_sat_pct}%` : `均值 |δ|/ε = ${pa.mean_delta_ratio_pct}%`}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">生成延迟 / L2 范数</div>
+        <div class="k-val">${pa.latency_ms} ms</div>
+        <div class="k-sub">L∞=${pa.linf_255}/255 | L2=${pa.l2_norm}</div>
+      </div>
+    </div>
+
+    <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:#5eead4;">主方法可视化：${esc(pName)}</div>
+    <div class="vis-grid">
+      <div class="vis-box"><img src="${p.images.original}" /><div class="v-title">原始干净图像</div><div class="v-sub">Clean Input</div></div>
+      <div class="vis-box"><img src="${p.images.adversarial}" /><div class="v-title">对抗样本 (ε=${pa.eps_255}/255)</div><div class="v-sub">L∞=${pa.linf_255}/255</div></div>
+      <div class="vis-box"><img src="${p.images.perturbation}" /><div class="v-title">扰动幅值热力图</div><div class="v-sub">|δ|/ε (亮=贴近边界)</div></div>
+      <div class="vis-box"><img src="${p.images.saliency}" /><div class="v-title">代理输入梯度显著图</div><div class="v-sub">|∇x L(f(x), y)|</div></div>
+    </div>
+  `;
+
+  if (s) {
+    html += `
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:#fb923c;">同预算对比基线：${esc(sName)} (G=${s.audit.gradient_evaluations}, 耗时 ${s.audit.latency_ms} ms, 边界饱和 ${s.audit.boundary_sat_pct}%)</div>
+      <div class="vis-grid" style="grid-template-columns:repeat(2,1fr);max-width:520px;">
+        <div class="vis-box"><img src="${s.images.adversarial}" /><div class="v-title">基线对抗样本</div><div class="v-sub">${esc(sName)}</div></div>
+        <div class="vis-box"><img src="${s.images.perturbation}" /><div class="v-title">基线扰动热力图</div><div class="v-sub">饱和率 ${s.audit.boundary_sat_pct}%</div></div>
+      </div>
+    `;
+  }
+
+  // Predictions comparison table
+  html += `
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>目标模型</th>
+            <th>架构 / 防御</th>
+            <th>干净预测 (置信度)</th>
+            <th>${esc(pName)} 预测</th>
+            <th>状态</th>
+            ${s ? `<th>${esc(sName)} 预测</th><th>对比状态</th>` : ""}
+          </tr>
+        </thead>
+        <tbody>
+  `;
+  p.predictions.forEach((row, idx) => {
+    const sRow = s ? s.predictions[idx] : null;
+    const defTag = row.defense === "none" ? (row.is_source ? `<span class="badge warn">白盒代理</span>` : `<span class="badge">${esc(row.arch)}</span>`)
+      : `<span class="badge info">${esc(row.defense.toUpperCase())}</span>`;
+    html += `
+      <tr>
+        <td><strong>${esc(row.model)}</strong></td>
+        <td>${defTag}</td>
+        <td>${esc(row.clean_label)} <span style="color:var(--muted)">(${row.clean_conf}%)</span></td>
+        <td>${esc(row.adv_label)} <span style="color:var(--muted)">(${row.adv_conf}%)</span></td>
+        <td><span class="badge ${row.fooled ? "danger" : "ok"}">${row.fooled ? "攻破 FOOLED" : "稳健 SAFE"}</span></td>
+        ${sRow ? `
+          <td>${esc(sRow.adv_label)} <span style="color:var(--muted)">(${sRow.adv_conf}%)</span></td>
+          <td><span class="badge ${sRow.fooled ? "danger" : "ok"}">${sRow.fooled ? "攻破 FOOLED" : "稳健 SAFE"}</span></td>
+        ` : ""}
+      </tr>
+    `;
+  });
+  html += `</tbody></table></div>`;
+  document.getElementById("sbOutputBody").style.textAlign = "left";
+  document.getElementById("sbOutputBody").style.padding = "0";
+  document.getElementById("sbOutputBody").innerHTML = html;
+}
+
+// ==================== Lightweight Pure-SVG Chart Engine ====================
+function renderLineChartSVG({ title, xLabel, yLabel, series, width = 560, height = 270, xTicks = null, yMin = null, yMax = null }) {
+  const pad = { l: 48, r: 18, t: 30, b: 42 };
+  const allPts = series.flatMap(s => s.points);
+  if (!allPts.length) return `<div style="padding:20px;color:var(--muted);">暂无数据</div>`;
+  const xs = allPts.map(p => p[0]);
+  const ys = allPts.map(p => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const loY = yMin !== null ? yMin : Math.max(0, Math.floor((Math.min(...ys) - 4) / 5) * 5);
+  const hiY = yMax !== null ? yMax : Math.min(100, Math.ceil((Math.max(...ys) + 4) / 5) * 5);
+  const spanX = Math.max(maxX - minX, 1e-6);
+  const spanY = Math.max(hiY - loY, 1e-6);
+
+  const sx = x => pad.l + ((x - minX) / spanX) * (width - pad.l - pad.r);
+  const sy = y => pad.t + (1 - (y - loY) / spanY) * (height - pad.t - pad.b);
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = loY + (spanY * i) / 4;
+    const py = sy(v);
+    grid += `<line x1="${pad.l}" y1="${py}" x2="${width - pad.r}" y2="${py}" stroke="#26354d" stroke-dasharray="3,3" />`;
+    grid += `<text x="${pad.l - 6}" y="${py + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${v.toFixed(0)}</text>`;
+  }
+  const xt = xTicks || Array.from(new Set(xs)).sort((a, b) => a - b);
+  const stepX = Math.max(1, Math.ceil(xt.length / 6));
+  xt.forEach((v, i) => {
+    if (i % stepX !== 0 && i !== xt.length - 1) return;
+    const px = sx(v);
+    grid += `<text x="${px}" y="${height - pad.b + 15}" fill="#94a3b8" font-size="10" text-anchor="middle">${Number(v).toFixed(v % 1 ? 1 : 0)}</text>`;
+  });
+
+  let paths = "";
+  series.forEach(s => {
+    const pts = [...s.points].sort((a, b) => a[0] - b[0]);
+    const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+    paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.bold ? 2.8 : 1.8}" stroke-dasharray="${s.dash || ""}" />`;
+    pts.forEach(p => {
+      paths += `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="${s.bold ? 4 : 3}" fill="${s.color}"><title>${esc(s.name)} (${p[0]}): ${p[1].toFixed(2)}%</title></circle>`;
+    });
+  });
+
+  const legend = series.map(s => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:11px;color:#cbd5e1;"><i style="display:inline-block;width:10px;height:3px;background:${s.color};"></i>${esc(s.name)}</span>`).join("");
+
+  return `
+    <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:10px;">
+      <svg class="chart" viewBox="0 0 ${width} ${height}">
+        <text x="${pad.l}" y="18" fill="#e2e8f0" font-size="12.5" font-weight="700">${esc(title)}</text>
+        ${grid}
+        <line x1="${pad.l}" y1="${height - pad.b}" x2="${width - pad.r}" y2="${height - pad.b}" stroke="#475569" />
+        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${height - pad.b}" stroke="#475569" />
+        ${paths}
+        <text x="${(pad.l + width - pad.r) / 2}" y="${height - 6}" fill="#94a3b8" font-size="10.5" text-anchor="middle">${esc(xLabel)}</text>
+        <text x="14" y="${(pad.t + height - pad.b) / 2}" fill="#94a3b8" font-size="10.5" text-anchor="middle" transform="rotate(-90 14 ${(pad.t + height - pad.b) / 2})">${esc(yLabel)}</text>
+      </svg>
+      <div style="margin-top:4px;line-height:1.6;">${legend}</div>
+    </div>
+  `;
+}
+
+function renderGroupedBarSVG({ title, categories, groups, width = 560, height = 270, yMax = 100 }) {
+  const pad = { l: 44, r: 16, t: 30, b: 44 };
+  const plotW = width - pad.l - pad.r;
+  const plotH = height - pad.t - pad.b;
+  const sy = v => pad.t + (1 - v / yMax) * plotH;
+
+  let grid = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax * i) / 4;
+    const py = sy(v);
+    grid += `<line x1="${pad.l}" y1="${py}" x2="${width - pad.r}" y2="${py}" stroke="#26354d" stroke-dasharray="3,3" />`;
+    grid += `<text x="${pad.l - 6}" y="${py + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${v.toFixed(0)}%</text>`;
+  }
+
+  let bars = "";
+  const slotW = plotW / categories.length;
+  const barW = Math.min(22, (slotW * 0.78) / groups.length);
+  categories.forEach((cat, ci) => {
+    const cx = pad.l + slotW * (ci + 0.5);
+    grid += `<text x="${cx}" y="${height - pad.b + 16}" fill="#cbd5e1" font-size="10" text-anchor="middle">${esc(cat)}</text>`;
+    groups.forEach((g, gi) => {
+      const val = g.values[ci] || 0;
+      const bx = cx - (groups.length * barW) / 2 + gi * barW;
+      const by = sy(val);
+      const bh = Math.max(1, height - pad.b - by);
+      bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${g.color}"><title>${esc(cat)} | ${esc(g.name)}: ${val.toFixed(2)}%</title></rect>`;
+    });
+  });
+
+  const legend = groups.map(g => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#cbd5e1;"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${g.color};"></i>${esc(g.name)}</span>`).join("");
+
+  return `
+    <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:10px;">
+      <svg class="chart" viewBox="0 0 ${width} ${height}">
+        <text x="${pad.l}" y="18" fill="#e2e8f0" font-size="12.5" font-weight="700">${esc(title)}</text>
+        ${grid}
+        <line x1="${pad.l}" y1="${height - pad.b}" x2="${width - pad.r}" y2="${height - pad.b}" stroke="#475569" />
+        ${bars}
+      </svg>
+      <div style="margin-top:4px;">${legend}</div>
+    </div>
+  `;
+}
+
+// ==================== Tab 2: Benchmarks & Pareto ====================
+async function loadBenchmarks() {
+  document.getElementById("bmContent").innerHTML = `<div class="card">加载实证数据 CSV 中...</div>`;
+  try {
+    STATE.benchmarks = await apiGet("/api/benchmarks");
+    renderBenchmarkView(STATE.bmView);
+  } catch (e) {
+    document.getElementById("bmContent").innerHTML = `<div class="card" style="color:#fda4af;">加载失败: ${esc(e.message)}</div>`;
+  }
+}
+
+document.querySelectorAll("#bmDatasetPills .pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll("#bmDatasetPills .pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    STATE.bmView = p.dataset.view;
+    if (STATE.benchmarks) renderBenchmarkView(STATE.bmView);
+  });
+});
+
+function renderBenchmarkView(view) {
+  const B = STATE.benchmarks;
+  const container = document.getElementById("bmContent");
+
+  if (view === "r50" || view === "v16") {
+    const rows = view === "r50" ? B.imagenet_resnet50 : B.imagenet_vgg16_bn;
+    const title = view === "r50" ? "Imagenette-10 千类模型代理：ResNet-50" : "Imagenette-10 千类模型代理：VGG-16-BN";
+    const keyMethods = view === "r50"
+      ? ["MI-fixed", "DI-M1-fixed", "SIM-M2-fixed", "BSR-M2-scaled", "BSR-M2-fixed", "AdaBudget-V2-Hybrid", "AdaBudget-V2-M1M2"]
+      : ["MI-fixed", "SIM-M2-fixed", "BSR-M2-scaled", "BSR-M2-fixed", "AdaBudget-V2-M1M2", "AdaBudget-V2-Hybrid"];
+
+    const budgetSeries = keyMethods.map(m => ({
+      name: m,
+      color: PALETTE[m] || "#94a3b8",
+      bold: m.includes("V2"),
+      points: rows.filter(r => r.method === m).map(r => [Number(r.gradient_budget), Number(r.bb_all_mean) * 100]),
+    }));
+
+    const r80 = rows.filter(r => Number(r.gradient_budget) === 80 && keyMethods.includes(r.method));
+    const barHtml = renderGroupedBarSVG({
+      title: `${title} (G=80): CNN vs ViT/Swin vs 防御迁移`,
+      categories: r80.map(r => r.method.replace("AdaBudget-", "Ada-").replace("-fixed", "-fix").replace("-scaled", "-sca")),
+      groups: [
+        { name: "CNN 均分", color: "#38bdf8", values: r80.map(r => Number(r.bb_cnn_mean) * 100) },
+        { name: "ViT / Swin 均分", color: "#fb923c", values: r80.map(r => Number(r.bb_vit_mean) * 100) },
+        { name: "输入防御均分", color: "#10b981", values: r80.map(r => Number(r.defense_mean) * 100) },
+      ],
+    });
+
+    // Find best bb_all_mean per G
+    const bestByG = {};
+    [20, 40, 80].forEach(g => {
+      bestByG[g] = Math.max(...rows.filter(r => Number(r.gradient_budget) === g).map(r => Number(r.bb_all_mean)));
+    });
+
+    const tblRows = rows.map(r => {
+      const g = Number(r.gradient_budget);
+      const isBest = Math.abs(Number(r.bb_all_mean) - bestByG[g]) < 1e-9;
+      return `<tr>
+        <td class="num">${g}</td>
+        <td><strong>${esc(r.method)}</strong></td>
+        <td class="num">${(Number(r.source_asr)*100).toFixed(1)}%</td>
+        <td class="num ${isBest ? "best-cell" : ""}">${(Number(r.bb_all_mean)*100).toFixed(2)}%</td>
+        <td class="num">${(Number(r.bb_cnn_mean)*100).toFixed(2)}%</td>
+        <td class="num">${(Number(r.bb_vit_mean)*100).toFixed(2)}%</td>
+        <td class="num">${(Number(r.defense_mean)*100).toFixed(2)}%</td>
+        <td class="num">${(Number(r.asr_vit_b_16)*100).toFixed(1)}%</td>
+        <td class="num">${(Number(r.asr_swin_t)*100).toFixed(1)}%</td>
+        <td class="num">${(Number(r.asr_convnext_tiny)*100).toFixed(1)}%</td>
+        <td class="num">${Number(r.mean_attack_seconds).toFixed(0)}s</td>
+      </tr>`;
+    }).join("");
+
+    container.innerHTML = `
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">${renderLineChartSVG({ title: `${title}: 等预算黑盒均分曲线`, xLabel: "梯度预算 G", yLabel: "黑盒 ASR (%)", series: budgetSeries, xTicks: [20, 40, 80] })}</div>
+        <div class="card">${barHtml}</div>
+      </div>
+      <div class="card">
+        <h2>${title} 完整评测表（N=1,000, ε=16/255）</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th class="num">G</th><th>方法</th><th class="num">白盒</th><th class="num">全黑盒均分</th>
+              <th class="num">CNN 均分</th><th class="num">ViT/Swin</th><th class="num">防御均分</th>
+              <th class="num">ViT-B/16</th><th class="num">Swin-T</th><th class="num">ConvNeXt</th><th class="num">耗时</th>
+            </tr></thead>
+            <tbody>${tblRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (view === "cifar") {
+    const rows = B.cifar_matrix;
+    const proxies = ["cifar10_resnet20", "cifar10_vgg11_bn", "cifar10_mobilenetv2_x1_0"];
+    const models = ["cifar10_resnet20","cifar10_resnet56","cifar10_vgg11_bn","cifar10_vgg16_bn","cifar10_mobilenetv2_x1_0","cifar10_shufflenetv2_x1_0","cifar10_repvgg_a0"];
+    const methods = ["MI-fixed","DI-M1-fixed","SIM-M2-fixed","SIA-M2-fixed","BSR-M2-scaled","BSR-M2-fixed","AdaBudget-BSR","AdaBudget-V2-M1M2","AdaBudget-V2-Hybrid"];
+    const lut = {};
+    rows.forEach(r => { lut[`${r.source_model}|${r.target_eval}|${r.method}|${r.gradient_budget}`] = Number(r.asr) * 100; });
+
+    const meanBB = (src, m, g) => {
+      const tgts = models.filter(t => t !== src);
+      const vals = tgts.map(t => lut[`${src}|${t}|${m}|${g}`]).filter(v => Number.isFinite(v));
+      return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : NaN;
+    };
+
+    const bestCol = {};
+    proxies.forEach(p => [20,40,80].forEach(g => {
+      bestCol[`${p}|${g}`] = Math.max(...methods.map(m => meanBB(p, m, g)).filter(Number.isFinite));
+    }));
+
+    const trs = methods.map(m => {
+      const cells = [];
+      proxies.forEach(p => [20,40,80].forEach(g => {
+        const v = meanBB(p, m, g);
+        const isBest = Math.abs(v - bestCol[`${p}|${g}`]) < 1e-4;
+        cells.push(`<td class="num ${isBest ? "best-cell" : ""}">${Number.isFinite(v) ? v.toFixed(2) + "%" : "--"}</td>`);
+      }));
+      return `<tr><td><strong>${esc(m)}</strong></td>${cells.join("")}</tr>`;
+    }).join("");
+
+    container.innerHTML = `
+      <div class="card">
+        <h2>CIFAR-10 多架构迁移矩阵总览（3 代理 × 6 黑盒目标均分, 3 种子平均）</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th class="num">RN20 G=20</th><th class="num">RN20 G=40</th><th class="num">RN20 G=80</th>
+                <th class="num">VGG11 G=20</th><th class="num">VGG11 G=40</th><th class="num">VGG11 G=80</th>
+                <th class="num">MBV2 G=20</th><th class="num">MBV2 G=40</th><th class="num">MBV2 G=80</th>
+              </tr>
+            </thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (view === "heldout") {
+    const rows = B.heldout_ci.filter(r => r.method_a === "AdaBudget-BSR");
+    const sigCount = rows.filter(r => r.ci_excludes_zero === "True").length;
+    const vsScaled = rows.filter(r => r.method_b === "BSR-M2-scaled");
+    const trs = rows.map(r => `<tr>
+      <td>${esc(r.source_model.replace("cifar10_",""))}</td>
+      <td>${esc(r.target_model.replace("cifar10_",""))}</td>
+      <td class="num">${r.gradient_budget}</td>
+      <td>vs ${esc(r.method_b)}</td>
+      <td class="num">${(Number(r.asr_a)*100).toFixed(2)}%</td>
+      <td class="num">${(Number(r.asr_b)*100).toFixed(2)}%</td>
+      <td class="num best-cell">${(Number(r.diff_a_minus_b)*100 >= 0 ? "+" : "")}${(Number(r.diff_a_minus_b)*100).toFixed(2)} pp</td>
+      <td class="num">[${(Number(r.ci95_lower)*100).toFixed(2)}, ${(Number(r.ci95_upper)*100).toFixed(2)}]</td>
+      <td><span class="badge ${r.ci_excludes_zero === "True" ? "ok" : "warn"}">${r.ci_excludes_zero === "True" ? "显著 ✓" : "正向"}</span></td>
+    </tr>`).join("");
+
+    container.innerHTML = `
+      <div class="kpi-row">
+        <div class="kpi"><div class="k-lbl">独立确认集规模</div><div class="k-val">1,000 张</div><div class="k-sub">严格零交集分层抽样</div></div>
+        <div class="kpi"><div class="k-lbl">vs BSR-scaled 显著胜出</div><div class="k-val" style="color:#5eead4">${vsScaled.filter(r=>r.ci_excludes_zero==="True").length} / ${vsScaled.length}</div><div class="k-sub">10,000 次 Bootstrap 95% CI</div></div>
+        <div class="kpi"><div class="k-lbl">全部对比显著胜率</div><div class="k-val" style="color:#38bdf8">${sigCount} / ${rows.length}</div><div class="k-sub">无一负向退化</div></div>
+      </div>
+      <div class="card">
+        <h2>Exp 5 独立未观察确认集配对 Bootstrap 显著性检验</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>代理</th><th>黑盒目标</th><th class="num">G</th><th>对比基线</th><th class="num">AdaBudget</th><th class="num">基线</th><th class="num">Δ (pp)</th><th class="num">95% CI (pp)</th><th>结论</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (view === "ens3d") {
+    const rows = B.ensemble_3d;
+    const methods = Array.from(new Set(rows.map(r => r.method)));
+    const cols = ["#14b8a6", "#f43f5e", "#818cf8", "#fb923c", "#f87171", "#38bdf8"];
+    const series = methods.map((m, i) => ({
+      name: m, color: cols[i % cols.length], bold: m.includes("K=1"),
+      points: rows.filter(r => r.method === m).map(r => [Number(r.gradient_budget), Number(r.mean_target_asr) * 100]),
+    }));
+    const trs = rows.map(r => `<tr>
+      <td class="num">${r.gradient_budget}</td>
+      <td><strong>${esc(r.method)}</strong></td>
+      <td class="num best-cell">${(Number(r.mean_target_asr)*100).toFixed(2)}%</td>
+      <td class="num">${(Number(r.jpeg75_asr)*100).toFixed(2)}%</td>
+      <td class="num">${Number(r.mean_attack_seconds).toFixed(1)}s</td>
+    </tr>`).join("");
+    container.innerHTML = `
+      <div class="grid-2">
+        <div class="card">${renderLineChartSVG({ title: "Exp 6: 三维等预算 G = T × M × K (K=1 vs K=2)", xLabel: "总梯度预算 G", yLabel: "5 目标黑盒均分 (%)", series, xTicks: [20, 40, 80] })}</div>
+        <div class="card">
+          <h2>三维等预算评测明细</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th class="num">G</th><th>配置</th><th class="num">黑盒均分</th><th class="num">JPEG-75</th><th class="num">耗时</th></tr></thead>
+              <tbody>${trs}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (view === "paper") {
+    const tKeys = Object.keys(B.latex_tables || {});
+    const figHtml = (B.paper_figures || []).length
+      ? `<div class="grid-3" style="margin-bottom:18px;">${B.paper_figures.map(f => `
+          <div class="fig-card">
+            <img src="/api/paper_figures/${encodeURIComponent(f)}" alt="${esc(f)}" />
+            <div class="fc-cap">${esc(f)}</div>
+          </div>`).join("")}</div>`
+      : `<div class="callout warn">尚未检测到论文 PNG 图表，请在 WSL2 终端运行一次 <code>python scripts/generate_paper_assets.py</code>（约 5 秒），刷新即可在此直接预览全部 6 张 300-DPI 论文图！</div>`;
+
+    const tabBlocks = tKeys.map(k => `
+      <div class="card" style="margin-bottom:14px;">
+        <h3><span>${esc(k)}.tex</span><button class="btn btn-ghost btn-sm" onclick="copyLatex('${esc(k)}')">📋 复制 LaTeX</button></h3>
+        <div class="code-box" id="tex_${esc(k)}">${esc(B.latex_tables[k])}</div>
+      </div>`).join("");
+
+    container.innerHTML = figHtml + tabBlocks;
+  }
+}
+
+window.copyLatex = function(k) {
+  const txt = STATE.benchmarks?.latex_tables?.[k] || "";
+  navigator.clipboard?.writeText(txt).then(() => alert(`已复制 ${k}.tex 到剪贴板！`));
+};
+
+// ==================== Tab 3: Mechanism Diagnosis ====================
+async function loadDiagnosis() {
+  try {
+    STATE.diagnosis = await apiGet("/api/diagnosis");
+    renderDiagPair();
+    renderDynSrc();
+  } catch (e) {
+    document.getElementById("diagDecompChart").innerHTML = `<div style="color:#fda4af;">加载失败: ${esc(e.message)}</div>`;
+  }
+}
+
+document.getElementById("diagPairSelect").addEventListener("change", renderDiagPair);
+document.getElementById("dynSrcSelect").addEventListener("change", renderDynSrc);
+
+function renderDiagPair() {
+  if (!STATE.diagnosis) return;
+  const [src, tgt] = document.getElementById("diagPairSelect").value.split("|");
+  const rows = STATE.diagnosis.diagnosis.filter(r => r.source_model === src && r.target_model === tgt);
+  const byFam = {};
+  rows.forEach(r => {
+    const g = Number(r.gradient_budget);
+    byFam[r.family] = byFam[r.family] || {};
+    byFam[r.family][g] = r;
+  });
+
+  const getPts = (fam, field) => Object.entries(byFam[fam] || {}).map(([g, r]) => [Number(g), Number(r[field]) * 100]).filter(p => Number.isFinite(p[1]));
+
+  document.getElementById("diagDecompChart").innerHTML = renderLineChartSVG({
+    title: "ASR 拆解：整体黑盒 vs 白盒优化度 vs 条件迁移率",
+    xLabel: "梯度预算 G", yLabel: "比例 (%)",
+    series: [
+      { name: "BSR-M2 条件迁移 P(tgt|src)", color: "#14b8a6", bold: true, points: getPts("BSR (M=2, scaled)", "cond_transfer_given_src_fail") },
+      { name: "BSR-M2 代理白盒 source_asr", color: "#f43f5e", dash: "5,3", points: getPts("BSR (M=2, scaled)", "source_asr") },
+      { name: "BSR-M2 整体黑盒 ASR", color: "#fb923c", bold: true, points: getPts("BSR (M=2, scaled)", "target_asr") },
+      { name: "MI (fixed) 整体黑盒 ASR", color: "#818cf8", dash: "4,3", points: getPts("MI (fixed eps/10)", "target_asr") },
+    ],
+  });
+
+  const gs = [20, 40, 80, 160, 200].filter(g => byFam["BSR (M=2, scaled)"]?.[g]?.eps_boundary_sat_rate);
+  document.getElementById("diagSatChart").innerHTML = renderGroupedBarSVG({
+    title: "L∞ 边界饱和率塌陷 (|δ| ≥ 0.95ε 像素占比)",
+    categories: gs.map(g => `G=${g}`),
+    groups: [
+      { name: "MI (fixed ε/10)", color: "#818cf8", values: gs.map(g => Number(byFam["MI (fixed eps/10)"]?.[g]?.eps_boundary_sat_rate || 0) * 100) },
+      { name: "MI (scaled ε/T)", color: "#64748b", values: gs.map(g => Number(byFam["MI (scaled eps/T)"]?.[g]?.eps_boundary_sat_rate || 0) * 100) },
+      { name: "BSR (scaled ε/T)", color: "#fb923c", values: gs.map(g => Number(byFam["BSR (M=2, scaled)"]?.[g]?.eps_boundary_sat_rate || 0) * 100) },
+    ],
+  });
+}
+
+function renderDynSrc() {
+  if (!STATE.diagnosis) return;
+  const src = document.getElementById("dynSrcSelect").value;
+  const rows = STATE.diagnosis.dynamics.filter(r => r.source_model === src);
+  const dedup = (meth, field) => {
+    const m = {};
+    rows.filter(r => r.method === meth && r[field] !== "").forEach(r => { m[Number(r.g)] = Number(r[field]); });
+    return Object.entries(m).map(([g, v]) => [Number(g), v]);
+  };
+
+  document.getElementById("dynSwitchChart").innerHTML = renderLineChartSVG({
+    title: "AdaBudget 自适应切入分支 B 占比 vs 白盒收敛速度",
+    xLabel: "已消耗梯度评估次数 g", yLabel: "比例 (%)",
+    yMin: 0, yMax: 105,
+    series: [
+      { name: "AdaBudget 分支 B 切换占比", color: "#14b8a6", bold: true, points: dedup("adabudget_sample", "diversify_fraction").map(p => [p[0], p[1] * 100]) },
+      { name: "AdaBudget 白盒 source_asr", color: "#38bdf8", dash: "4,3", points: dedup("adabudget_sample", "source_asr").map(p => [p[0], p[1] * 100]) },
+      { name: "BSR-scaled 白盒 source_asr", color: "#fb923c", bold: true, points: dedup("bsr_m2_scaled", "source_asr").map(p => [p[0], p[1] * 100]) },
+    ],
+  });
+
+  document.getElementById("dynCosChart").innerHTML = renderLineChartSVG({
+    title: "多视图 BSR 梯度余弦相似度（正交漂移量化）",
+    xLabel: "已消耗梯度评估次数 g", yLabel: "余弦相似度 × 100",
+    yMin: 0, yMax: 25,
+    series: [
+      { name: "BSR-scaled 视图梯度余弦 (%)", color: "#fb923c", bold: true, points: dedup("bsr_m2_scaled", "view_grad_cos").map(p => [p[0], p[1] * 100]) },
+      { name: "BSR-fixed 视图梯度余弦 (%)", color: "#f87171", points: dedup("bsr_m2_fixed", "view_grad_cos").map(p => [p[0], p[1] * 100]) },
+      { name: "AdaBudget 分支B视图余弦 (%)", color: "#14b8a6", dash: "4,3", points: dedup("adabudget_sample", "view_grad_cos").map(p => [p[0], p[1] * 100]) },
+    ],
+  });
+}
+
+// ==================== Tab 4: Advisor, Assets & Console ====================
+document.getElementById("advRunBtn").addEventListener("click", async () => {
+  const res = await apiPost("/api/advisor", {
+    dataset: document.getElementById("advDataset").value,
+    surrogate: document.getElementById("advSurrogate").value,
+    target_profile: document.getElementById("advProfile").value,
+    budget: Number(document.getElementById("advBudget").value),
+    epsilon_255: Number(document.getElementById("advEps").value),
+    ensemble_k: Number(document.getElementById("advK").value),
+  });
+  const warnHtml = (res.warnings || []).map(w => `<div class="callout warn">⚠️ ${esc(w)}</div>`).join("");
+  const ratHtml = (res.rationale || []).map(r => `<li style="margin-bottom:4px;">${esc(r)}</li>`).join("");
+  const p = res.parameters;
+  document.getElementById("advOutput").innerHTML = `
+    ${warnHtml}
+    <div class="callout">
+      <div style="font-size:11.5px;color:var(--muted);">推荐最优等预算策略</div>
+      <div style="font-size:16px;font-weight:800;color:#5eead4;margin:2px 0 6px;">${esc(res.recommended_name)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <span class="badge">G = ${p.budget_G}</span>
+        <span class="badge">微轮 b = ${p.micro_round_b}</span>
+        <span class="badge">轮数 R = ${p.rounds_R}</span>
+        <span class="badge">Λ = ${p.path_multiplier_Lambda}</span>
+        <span class="badge">κ = ${p.margin_kappa}</span>
+        <span class="badge">推荐 K = ${p.recommended_K}</span>
+      </div>
+      <ul style="margin:6px 0 8px 18px;padding:0;font-size:12.5px;">${ratHtml}</ul>
+      <div class="code-box" style="padding:8px 10px;">${esc(res.cli_command)}</div>
+    </div>
+  `;
+});
+
+async function loadAssets() {
+  try {
+    const a = await apiGet("/api/assets");
+    const cRows = a.cifar_models.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.tier)}</td><td class="num">${m.size_mb} MB</td><td><span class="badge ${m.ready ? "ok" : "danger"}">${m.ready ? "SHA256 ✓" : "缺失"}</span></td></tr>`).join("");
+    const iRows = a.imagenet_models.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.arch)}</td><td class="num">${m.size_mb} MB</td><td><span class="badge ${m.ready ? "ok" : "danger"}">${m.ready ? "就绪 ✓" : "缺失"}</span></td></tr>`).join("");
+    document.getElementById("assetStatusBody").innerHTML = `
+      <div style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge ${a.datasets.imagenet_ready ? "ok" : "danger"}">ImageNet-1K Val: ${a.datasets.imagenet_ready ? "就绪" : "缺失"}</span>
+        <span class="badge ${a.datasets.cifar10_ready ? "ok" : "danger"}">CIFAR-10 Test: ${a.datasets.cifar10_ready ? "就绪" : "缺失"}</span>
+        <span class="badge info">已归档报告: ${a.reports.length} 组</span>
+      </div>
+      <div class="table-scroll" style="max-height:220px;">
+        <table>
+          <thead><tr><th>本地模型权重</th><th>类型</th><th class="num">体积</th><th>校验</th></tr></thead>
+          <tbody>${iRows}${cRows}</tbody>
+        </table>
+      </div>
+    `;
+    const sel = document.getElementById("jobConfigSelect");
+    if (!sel.options.length) {
+      sel.innerHTML = a.configs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    }
+  } catch (e) {
+    document.getElementById("assetStatusBody").textContent = "加载失败: " + e.message;
+  }
+}
+
+document.getElementById("jobPlanBtn").addEventListener("click", async () => {
+  const cfg = document.getElementById("jobConfigSelect").value;
+  document.getElementById("jobLogBox").textContent = "正在运行 --plan 预算守恒预检...";
+  try {
+    const res = await apiPost("/api/jobs/plan", { config: cfg });
+    document.getElementById("jobMeta").textContent = `命令: ${res.command} (退出码 ${res.returncode})`;
+    document.getElementById("jobLogBox").textContent = res.stdout || res.stderr || "(无输出)";
+  } catch (e) {
+    document.getElementById("jobLogBox").textContent = "错误: " + e.message;
+  }
+});
+
+document.getElementById("jobStartBtn").addEventListener("click", async () => {
+  const cfg = document.getElementById("jobConfigSelect").value;
+  if (!confirm(`确定在后台执行批量配置 ${cfg} 吗？（若为大规模运行将消耗 GPU）`)) return;
+  try {
+    const res = await apiPost("/api/jobs/start", { config: cfg });
+    const jobId = res.job_id;
+    document.getElementById("jobMeta").textContent = `任务 #${jobId} 运行中...`;
+    clearInterval(STATE.pollTimer);
+    STATE.pollTimer = setInterval(async () => {
+      try {
+        const j = await apiGet(`/api/jobs/${jobId}`);
+        document.getElementById("jobMeta").textContent = `任务 #${jobId} | 状态: ${j.status}`;
+        document.getElementById("jobLogBox").textContent = j.output || "(等待日志输出...)";
+        if (j.status !== "running") clearInterval(STATE.pollTimer);
+      } catch { clearInterval(STATE.pollTimer); }
+    }, 1500);
+  } catch (e) {
+    document.getElementById("jobLogBox").textContent = "启动失败: " + e.message;
+  }
+});
+
+initApp();
+</script>
+</body>
+</html>
