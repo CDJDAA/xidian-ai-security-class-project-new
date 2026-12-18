@@ -23,13 +23,6 @@ class CodeTreeMemory(Memory):
             directory (str): 要添加的代码文件所在的目录路径
         """
         tree_sitter_parent_dir = os.path.dirname(os.getcwd())
-        # Build Tree sitter Parser object
-        Language.build_library(
-            f"{tree_sitter_parent_dir}/my-languages.so",
-            [
-                f"{tree_sitter_parent_dir}/tree-sitter-python",
-            ],
-        )
         parser = CodeParser(
             language="python",
             node_types=["class_definition", "function_definition"],

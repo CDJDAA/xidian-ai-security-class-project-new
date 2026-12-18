@@ -40,7 +40,7 @@ class Memory:
             self.embedder = lambda x: [i.embedding for i in openai_client.embeddings.create(input=x, model=embedding_model).data]
         else:
             # self.embedder = embedding_functions.DefaultEmbeddingFunction()
-            self.embedder = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+            self.embedder = embedding_functions.SentenceTransformerEmbeddingFunction(model_name=os.getenv("LOCAL_EMBEDDING_MODEL", "all-MiniLM-L6-v2"))
 
     def add_query(
             self,

@@ -15,17 +15,51 @@ AI-Researcher 将参考文献、研究想法、代码实验与论文写作串联
 
 ## 2. 安装依赖
 
+推荐在 Python 3.11 的独立环境中安装完整宿主机依赖。
+
 ```bash
-cd projects/project-01-ai-researcher
-uv venv --python 3.11
-source .venv/bin/activate
-uv pip install -e .
-playwright install
-docker version
-docker pull tjbtech1/airesearcher:v1
+conda activate ai-security-p01
+python -m pip install -r requirements-full.txt
+python -m playwright install --with-deps chromium
+python scripts/prepare_models.py
 ```
 
-`docker version` 应能显示服务端信息。无法拉取镜像时，可按 [Dockerfile](docker/Dockerfile) 自行构建：`docker build -t tjbtech1/airesearcher:v1 ./docker`。模型生成的实验代码会执行，应使用上游容器环境并限制实验范围。
+`requirements-full.txt` 包含原项目声明的 Python 依赖及已检查的兼容版本。
+宿主机使用 CPU 版 PyTorch 处理文档和向量，Docker 实验环境使用 CUDA 版 PyTorch。
+浏览器二进制与 Playwright 版本配套，升级 Playwright 后需重新安装 Chromium。
+
+先安装并启动 Docker Engine，配置 NVIDIA Container Toolkit，再构建实验镜像。
+
+```bash
+docker build -f docker/Dockerfile.torch -t ai-researcher-local:cu116 docker
+docker build -f docker/Dockerfile.full -t ai-researcher-local:full docker
+```
+
+本机已存在兼容的 `ai-researcher-local:cu116` 时可以复用。
+将本地 `.env` 的 `BASE_IMAGES` 设为 `ai-researcher-local:full`。
+完整镜像包含 Python 3.10、PyTorch 1.13.1/CUDA 11.6、编译工具、
+Git、PyG、OCR、FFmpeg 和文档处理工具。GPU 需要宿主机驱动和容器运行时支持。
+
+`bash scripts/install_dependencies.sh` 可按上述顺序安装宿主机依赖、下载模型、
+构建镜像并执行预检。脚本使用当前 Python 环境，并通过 sudo 安装系统软件。
+Docker Engine 和 NVIDIA 运行时需要预先配置。
+
+```bash
+python check_environment.py --full
+```
+
+完整预检会实际验证本地向量检索、OCR、PDF/HTML/DOCX/PPTX 解析、
+媒体解码、代码解析、GPU 和两个科研入口的初始化。使用临时文件和容器，
+在首次模型调用前结束。
+
+模型权重存放于用户缓存目录，准备脚本在本地 `.env` 中记录
+`LOCAL_EMBEDDING_MODEL` 和 `DOCLING_ARTIFACTS_PATH`。
+可使用 `HF_ENDPOINT` 配置 Hugging Face 兼容下载地址，OCR 镜像下载会核对官方校验值。
+
+仅启动网页和离线论文核对时，可以安装
+`python -m pip install -r requirements-web.txt -r requirements-review.txt`，
+选择 **Matched-Budget Paper Review (Offline)**。此模式使用四个环境和已有论文资料，
+忽略 Prompt 与 Reference，无需 Docker 或模型服务。
 
 ## 3. 配置模型与实验
 
@@ -34,6 +68,8 @@ docker pull tjbtech1/airesearcher:v1
 ```bash
 cp .env.template .env
 ```
+
+公开仓库检索可匿名使用 GitHub API。空值或模板凭据不会发送认证头，凭据返回 401 时自动匿名重试。GitHub 代码搜索、私有仓库和写入操作仍需要有效凭据，匿名访问也受 GitHub 频率限制。
 
 编辑 `.env`，重点检查以下字段：
 
@@ -61,7 +97,7 @@ python web_ai_researcher.py
 
 1. 在界面检查环境设置，确认模型、容器和任务配置。
 2. 选择已有的小规模示例，或输入研究想法及参考论文。
-3. 选择详细想法模式或基于参考文献的构思模式，启动任务。
+3. 选择详细想法模式或基于参考文献的构思模式，启动任务。网页任务自动重新执行已有缓存阶段，不显示终端选择菜单；直接在交互式命令行运行时保留原来的缓存确认菜单。
 4. 观察终端与界面的阶段日志；先验证一个任务，再增加实验规模。
 5. 检查代码、实验记录与论文内容，不以生成成功代替结果正确。
 

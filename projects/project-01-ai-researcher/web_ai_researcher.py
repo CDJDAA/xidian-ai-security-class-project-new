@@ -1,4 +1,5 @@
-from main_ai_researcher import main_ai_researcher
+from main_ai_researcher import OFFLINE_REVIEW, main_ai_researcher
+from html import escape
 import os
 import gradio as gr
 import time
@@ -454,6 +455,7 @@ def get_latest_logs(max_lines=500, state=None, queue_source=None, last_index=0):
 
 # Dictionary containing module descriptions
 MODULE_DESCRIPTIONS = {
+    OFFLINE_REVIEW: "使用现有论文、题录和实验数据运行四阶段离线核对，报告显示在 Conversation Record。此模式忽略 Prompt 和 Reference，无需 Docker 或 API。",
     "Detailed Idea Description": "At this level, users provide comprehensive descriptions of their specific research ideas. The system processes these detailed inputs to develop implementation strategies based on the user's explicit requirements. Examples 1-2 are the templates of this mode.",
     "Reference-Based Ideation": "This simpler level involves users submitting reference papers without a specific idea in mind. The user query typically follows the format: "'"I have some reference papers, please come up with an innovative idea and implement it with these papers."'" The system then analyzes the provided references to generate and develop novel research concepts. Examples 3-4 are the templates of this mode.",
     "Paper Generation Agent": "Once all research and experimental work is finished, employ this agent for paper generation",
@@ -519,14 +521,14 @@ def run_ai_researcher(question: str, reference: str, example_module: str) -> Tup
     global CURRENT_PROCESS
 
     # 验证输入
-    if not validate_input(question):
+    if example_module != OFFLINE_REVIEW and not validate_input(question):
         logging.warning("User submitted invalid input")
         return ("Please enter a valid question", "0", "❌ Error: Invalid input question")
 
     try:
         # 确保环境变量已加载
         load_dotenv(find_dotenv(), override=True)
-        logging.info(f"Processing question: '{question}', using module: {example_module}")
+        logging.info("Running mode: %s", example_module)
 
         # 检查模块是否在MODULE_DESCRIPTIONS中
         if example_module not in MODULE_DESCRIPTIONS:
@@ -545,7 +547,7 @@ def run_ai_researcher(question: str, reference: str, example_module: str) -> Tup
             answer = main_ai_researcher(question, reference, example_module)
             logging.info("Sucessully Runing AI Researcher")
         except Exception as e:
-            logging.error(f"Error occurred while running Researcher: {str(e)}")
+            logging.exception("Error occurred while running Researcher")
             return (
                 f"Error occurred while running Researcher: {str(e)}",
                 "0",
@@ -1014,7 +1016,8 @@ def create_ui():
             filtered_logs = filter_empty_conversations(logs2)
 
             # 根据状态设置不同的指示器
-            if "错误" in status:
+            status = escape(status)
+            if "错误" in status or "❌" in status:
                 status_with_indicator = (
                     f"<span class='status-indicator status-error'></span> {status}"
                 )
@@ -1023,7 +1026,9 @@ def create_ui():
                     f"<span class='status-indicator status-success'></span> {status}"
                 )
 
-            yield token_count, status_with_indicator, filtered_logs, scroll_script, updated_index
+            if module_name == OFFLINE_REVIEW and "❌" not in status:
+                filtered_logs = [(OFFLINE_REVIEW, answer)]
+            yield state, status_with_indicator, filtered_logs, scroll_script, updated_index
             # yield token_count, status_with_indicator, logs2
         else:
             logs2, updated_index = get_latest_logs(500, state, LOG_QUEUE, last_index)

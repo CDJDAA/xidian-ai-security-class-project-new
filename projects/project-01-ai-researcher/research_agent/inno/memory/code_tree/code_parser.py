@@ -22,13 +22,10 @@ class CodeParser:
     def __init__(self, language: str, node_types: list[str], path_to_object_file: str):
         self.node_types = node_types
         self.language = language
-        try:
-            self.parser = tree_sitter.Parser()
-            self.parser.set_language(
-                tree_sitter.Language(f"{path_to_object_file}/my-languages.so", language)
-            )
-        except Exception as e:
-            logger.exception("failed to build %s parser: ", e)
+        import tree_sitter_python
+        if language != "python":
+            raise ValueError(f"Unsupported code language: {language}")
+        self.parser = tree_sitter.Parser(Language(tree_sitter_python.language()))
 
     def parse_file(self, content: str, filename: str):
         """

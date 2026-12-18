@@ -1,4 +1,5 @@
 import requests
+from research_agent.inno.tools.github_requests import public_repository_search
 from typing import Optional, List, Dict
 from research_agent.inno.tools.github_client import GitHubSearcher
 from research_agent.inno.registry import register_tool
@@ -46,12 +47,7 @@ def search_github_repos(context_variables, query, limit=5):
         encoded_query = quote(date_query)
         url = f'https://api.github.com/search/repositories?q={encoded_query}&per_page={per_page}&page={page}'
 
-        headers = {
-            'Authorization': f'token {GITHUB_AI_TOKEN}',
-            'Accept': 'application/vnd.github.v3+json'
-        }
-
-        response = requests.get(url, headers=headers)
+        response = public_repository_search(url)
 
         if response.status_code == 200:
             items = response.json().get('items', [])

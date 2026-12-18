@@ -1,0 +1,19 @@
+-r requirements-agent.txt
+-e .
+--extra-index-url https://download.pytorch.org/whl/cpu
+docling>=2.20,<2.30
+sentence-transformers>=3,<4
+transformers>=4.45,<4.50
+numpy>=1.26,<2
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+moviepy>=1.0.3,<2
+youtube-transcript-api>=0.6,<1
+PyPDF2>=3,<4
+tree-sitter-python==0.23.6
+docling-ibm-models==3.4.0
+pyarrow==19.0.1
+datasets>=3.3,<3.6
+pandas>=2.2,<2.3
+scipy>=1.12,<1.14
+scikit-learn>=1.5,<1.7
