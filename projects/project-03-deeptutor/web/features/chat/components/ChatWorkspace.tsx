@@ -326,6 +326,7 @@ export default function ChatWorkspace({
   const resourceReuse = useResourceReusePolicy(state.sessionKey || "draft", state.messages[0]?.id);
   const [knowledgeBases, setKnowledgeBases] = useState<KnowledgeBase[]>([]);
   const [knowledgeBasesLoaded, setKnowledgeBasesLoaded] = useState(false);
+  const defaultKbSeededSessionRef = useRef<string | null>(null);
   const availableKbNames = useMemo(
     () => new Set(knowledgeBases.map(knowledgeBaseRef)),
     [knowledgeBases],
@@ -1304,6 +1305,35 @@ export default function ChatWorkspace({
   useEffect(() => {
     void refreshKnowledgeBases();
   }, [refreshKnowledgeBases]);
+
+  // Seed every available knowledge base once for each new, empty chat draft.
+  // Existing sessions keep their saved scope, and a deliberate deselection
+  // stays in effect for the rest of that draft.
+  useEffect(() => {
+    if (!knowledgeBasesLoaded) return;
+    // On a routed session, wait until its persisted preferences have loaded.
+    if (sessionIdParam && state.sessionId !== sessionIdParam) return;
+    if (defaultKbSeededSessionRef.current === state.sessionKey) return;
+
+    const selected = state.knowledgeBases;
+    const defaultKnowledgeBases = knowledgeBases.filter(
+      (kb) => kb.metadata?.type !== "subagent",
+    );
+    if (defaultKnowledgeBases.length === 0) return;
+
+    defaultKbSeededSessionRef.current = state.sessionKey;
+    if (selected.length === 0) {
+      setKBs(defaultKnowledgeBases.map(knowledgeBaseRef));
+    }
+  }, [
+    knowledgeBases,
+    knowledgeBasesLoaded,
+    setKBs,
+    state.knowledgeBases,
+    state.sessionId,
+    state.sessionKey,
+    sessionIdParam,
+  ]);
 
   // A physical KB delete does not cascade into persisted session preferences.
   // Reconcile only after a successful fetch: an empty result then means every

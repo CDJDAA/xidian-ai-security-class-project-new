@@ -54,6 +54,20 @@ deeptutor start --dev
 
 本版本配置保存在运行主目录下的 `data/user/settings/`，**不会读取项目根目录的 `.env`**。每次从同一目录启动可避免误以为配置丢失；如使用 `DEEPTUTOR_HOME` 或 `start --home`，保持运行目录一致。
 
+### 本机论文演示
+
+本课程工作区已将 `/home/dev/ai/current/paperandppts/` 中的 9 篇论文复制到 `materials/papers/`，并创建好 `cvpr-papers` 知识库。向量化使用本机缓存的 MiniLM 模型，通过 `scripts/local_embedding_server.py` 提供本地嵌入接口，不需要额外的嵌入 API Key。该脚本默认使用 `/home/dev/.cache/ai-researcher/models/minilm`，可用 `DEEPTUTOR_EMBEDDING_MODEL_PATH` 指定其他 SentenceTransformers 模型目录。
+
+新建空白网页聊天时会自动附加当前所有可用知识库。聊天输入框附近的知识库选择器可检查或调整本会话选中的知识库。命令行测试可显式传入 `--kb cvpr-papers --tool rag`。
+
+当前测试服务使用 `ai-security-p03` 运行 DeepTutor，使用 `ai-security-p01` 运行 MiniLM 服务。若嵌入服务停止，在项目目录另开终端运行：
+
+```bash
+conda run -n ai-security-p01 python scripts/local_embedding_server.py
+```
+
+使用知识库时保持该终端运行。网页地址为 **http://localhost:3782**。知识库和模型设置位于被 Git 忽略的 `data/` 目录中，删除或重置该目录后需要重新配置和索引。
+
 ## 4. 完成一次最小演示
 
 1. 在对话中询问一个熟悉的问题，例如“解释什么是对抗样本”，核验答案。
@@ -89,4 +103,4 @@ deeptutor kb list
 | 配置突然为空 | 检查本次启动目录与 `DEEPTUTOR_HOME` 是否变化 |
 | 文档入库失败 | 检查解析和嵌入模型配置，先用小型纯文本资料排查 |
 
-更多安装方案和可选扩展见原始 README。作业提交要求见 COURSE.md；本课程源码整理时的上游版本为 `f07029cfcf2c8dfccdb671cdfc343db8334f5741`。本次文档依据当前源码编写，未安装或启动服务验证。
+更多安装方案和可选扩展见原始 README。作业提交要求见 COURSE.md；本课程源码整理时的上游版本为 `f07029cfcf2c8dfccdb671cdfc343db8334f5741`。本机论文演示已在 `ai-security-p03` 和 `ai-security-p01` 环境中启动并验证知识库检索与对话。其他机器仍需按前文安装依赖、配置模型并准备嵌入服务。
