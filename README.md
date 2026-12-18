@@ -13,6 +13,8 @@
 | 03 | DeepTutor（HKUDS） | 智能辅导、知识问答与学习代理 | [README](projects/project-03-deeptutor/README.md) | [COURSE](projects/project-03-deeptutor/COURSE.md) |
 | 04 | Intelligence Gathering | 多源采集、内容分析、知识库归档与研究想法生成 | [README](projects/project-04-Intelligence%20Gathering/README.md) | [COURSE](projects/project-04-Intelligence%20Gathering/COURSE.md) |
 
+[等梯度预算评测流程](research/matched-budget/README.md) 介绍如何使用项目 04、03、02、01 整理文献、核对项目 05 实验结果并审阅双语稿。
+
 ## 目录结构
 
 ```text

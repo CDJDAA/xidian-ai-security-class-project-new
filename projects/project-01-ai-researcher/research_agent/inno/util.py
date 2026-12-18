@@ -1,4 +1,6 @@
 import inspect
+import sys
+import threading
 from datetime import datetime
 import socket
 import json
@@ -77,6 +79,19 @@ def print_markdown(md_path: str, console: Optional[Console] = None):
     console.print(Markdown(md_content))
 
 def single_select_menu(options, message: str = ""):
+    # Web callbacks run in worker threads and cannot receive terminal input.
+    # Refresh cached work there so an earlier research task is never replayed
+    # silently. Preserve the existing menu for an interactive CLI.
+    interactive = (
+        threading.current_thread() is threading.main_thread()
+        and getattr(sys.stdin, "isatty", lambda: False)()
+        and getattr(sys.stdout, "isatty", lambda: False)()
+    )
+    if not interactive:
+        if "No" not in options:
+            raise RuntimeError("This operation requires an interactive choice.")
+        debug_print(True, message + " Non-interactive run: recomputing.")
+        return "No"
     questions = [
         inquirer.List(
             'choice',

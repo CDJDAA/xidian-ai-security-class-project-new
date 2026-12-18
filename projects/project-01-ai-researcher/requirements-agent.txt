@@ -1,0 +1,20 @@
+# Web research entry points. Full optional features still use setup.cfg.
+-r requirements-web.txt
+-r requirements-review.txt
+browsergym-core==0.13.0
+playwright==1.39.0
+chromadb==0.6.3
+posthog<4
+websockets>=10,<13
+mammoth
+markdownify
+pdfminer.six
+python-pptx
+puremagic
+beautifulsoup4
+pathvalidate==3.2.1
+tree_sitter==0.23.1
+networkx
+html2text
+pydub
+uvicorn==0.34.0

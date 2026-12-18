@@ -1,0 +1,34 @@
+ARG TORCH_RUNTIME=ai-researcher-local:cu116
+ARG BASE_OS=ubuntu:22.04
+FROM ${TORCH_RUNTIME} AS torch_runtime
+FROM ${BASE_OS}
+ARG UBUNTU_MIRROR=https://archive.ubuntu.com/ubuntu
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 ANONYMIZED_TELEMETRY=False
+COPY --from=torch_runtime /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+RUN sed -i -E "s#https?://([a-z]+\\.)?(archive|security).ubuntu.com/ubuntu/?#${UBUNTU_MIRROR}/#g" /etc/apt/sources.list \
+    && apt-get -o Acquire::Languages=none -o Acquire::Retries=3 -o Acquire::https::Timeout=20 update \
+    && apt-get -o Acquire::Languages=none -o Acquire::Retries=3 -o Acquire::https::Timeout=20 install -y --no-install-recommends \
+       python3 python3-pip python3-dev build-essential git curl wget ca-certificates \
+       unzip zip rsync jq less vim tree tmux file lsof net-tools iputils-ping dnsutils \
+       supervisor ffmpeg poppler-utils tesseract-ocr tesseract-ocr-eng antiword unrtf catdoc \
+       wkhtmltopdf xvfb x11vnc tigervnc-tools xauth dbus fonts-liberation \
+       libgl1 libglib2.0-0 libgomp1 libnss3 libnspr4 libasound2 libgbm1 \
+       libatk-bridge2.0-0 libgtk-3-0 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=torch_runtime /usr/local/lib/python3.10/dist-packages /usr/local/lib/python3.10/dist-packages
+ENV PYTHONPATH=/usr/local/lib/python3.10/dist-packages
+RUN ln -s /usr/bin/python3 /usr/local/bin/python
+COPY requirements-full.txt /app/requirements-full.txt
+RUN python -m pip install --no-cache-dir --timeout 30 --retries 3 -r /app/requirements-full.txt
+RUN python -m pip install --no-cache-dir --no-index \
+    --find-links https://data.pyg.org/whl/torch-1.13.0+cu116.html \
+    pyg-lib==0.2.0+pt113cu116 torch-scatter==2.1.1+pt113cu116 \
+    torch-sparse==0.6.17+pt113cu116 torch-cluster==1.6.1+pt113cu116 \
+    torch-spline-conv==1.2.2+pt113cu116
+COPY tcp_server.py /app/tcp_server.py
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+WORKDIR /workplace
+EXPOSE 8000
+ENV XDG_SESSION_TYPE=x11
+CMD ["/app/entrypoint.sh"]

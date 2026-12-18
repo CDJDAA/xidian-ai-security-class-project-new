@@ -8,6 +8,8 @@ import anthropic
 import backoff
 import openai
 
+DEEPSEEK_MODELS = ("deepseek-coder-v2-0724", "deepseek-flash", "deepseek-v4-pro")
+
 MAX_NUM_TOKENS = 4096
 
 AVAILABLE_LLMS = [
@@ -31,7 +33,7 @@ AVAILABLE_LLMS = [
     "o3-mini",
     "o3-mini-2025-01-31",
     # DeepSeek Models
-    "deepseek-coder-v2-0724",
+    *DEEPSEEK_MODELS,
     "deepcoder-14b",
     # Llama 3 models
     "llama3.1-405b",
@@ -83,7 +85,6 @@ AVAILABLE_LLMS = [
         anthropic.RateLimitError,
     ),
 )
-@track_token_usage
 def get_batch_responses_from_llm(
     prompt,
     client,
@@ -133,23 +134,16 @@ def get_batch_responses_from_llm(
         new_msg_history = [
             new_msg_history + [{"role": "assistant", "content": c}] for c in content
         ]
-    elif model == "deepseek-coder-v2-0724":
-        new_msg_history = msg_history + [{"role": "user", "content": msg}]
-        response = client.chat.completions.create(
-            model="deepseek-coder",
-            messages=[
-                {"role": "system", "content": system_message},
-                *new_msg_history,
-            ],
-            temperature=temperature,
-            max_tokens=MAX_NUM_TOKENS,
-            n=n_responses,
-            stop=None,
-        )
-        content = [r.message.content for r in response.choices]
-        new_msg_history = [
-            new_msg_history + [{"role": "assistant", "content": c}] for c in content
-        ]
+    elif model in DEEPSEEK_MODELS:
+        # DeepSeek returns a single choice per request.
+        content, new_msg_history = [], []
+        for _ in range(n_responses):
+            text, history = get_response_from_llm(
+                msg, client, model, system_message,
+                msg_history=msg_history, temperature=temperature,
+            )
+            content.append(text)
+            new_msg_history.append(history)
     elif model == "llama-3-1-405b-instruct":
         new_msg_history = msg_history + [{"role": "user", "content": msg}]
         response = client.chat.completions.create(
@@ -346,10 +340,10 @@ def get_response_from_llm(
         )
         content = response.choices[0].message.content
         new_msg_history = new_msg_history + [{"role": "assistant", "content": content}]
-    elif model == "deepseek-coder-v2-0724":
+    elif model in DEEPSEEK_MODELS:
         new_msg_history = msg_history + [{"role": "user", "content": msg}]
         response = client.chat.completions.create(
-            model="deepseek-coder",
+            model="deepseek-coder" if model == DEEPSEEK_MODELS[0] else model,
             messages=[
                 {"role": "system", "content": system_message},
                 *new_msg_history,
@@ -501,7 +495,11 @@ def create_client(model) -> tuple[Any, str]:
     elif "o1" in model or "o3" in model:
         print(f"Using OpenAI API with model {model}.")
         return openai.OpenAI(), model
-    elif model == "deepseek-coder-v2-0724":
+    elif model in DEEPSEEK_MODELS:
+        from pathlib import Path
+        from dotenv import load_dotenv
+
+        load_dotenv(Path(__file__).resolve().parents[1] / ".env")
         print(f"Using OpenAI API with {model}.")
         return (
             openai.OpenAI(

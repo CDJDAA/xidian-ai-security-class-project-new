@@ -2,6 +2,8 @@
 
 本项目从研究主题生成想法，再通过实验树搜索执行实验，并可生成论文与审阅结果。建议先完成“生成一个研究想法”，再尝试完整实验。
 
+匹配梯度预算主题的短 idea 和可在本项目目录内复跑的最小实验见 [quick-pilot](reports/quick-pilot/README.md)。
+
 [课程任务](COURSE.md) · [课程总说明](../../README.md) · [上游原始 README](README.original.md) · [许可证](LICENSE)
 
 ## 1. 环境要求

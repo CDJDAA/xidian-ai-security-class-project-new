@@ -1,10 +1,11 @@
 import os
 import os.path as osp
 import subprocess
-from constant import BASE_IMAGES, AI_USER, GITHUB_AI_TOKEN, GPUS, PLATFORM
+from research_agent.constant import BASE_IMAGES, AI_USER, GITHUB_AI_TOKEN, GPUS, PLATFORM
 import time
 import socket
 import json
+import re
 from pathlib import Path
 import shutil
 wd = Path(__file__).parent.resolve()
@@ -39,7 +40,7 @@ class DockerEnv:
         self.communication_port = config.communication_port
         
     def init_container(self):
-        container_check_command = ["docker", "ps", "-a", "--filter", f"name={self.container_name}", "--format", "{{.Names}}"]
+        container_check_command = ["docker", "ps", "-a", "--filter", f"name=^/{re.escape(self.container_name)}$", "--format", "{{.Names}}"]
         existing_container = subprocess.run(container_check_command, capture_output=True, text=True)
         os.makedirs(self.local_workplace, exist_ok=True)
         
@@ -71,25 +72,25 @@ class DockerEnv:
 
         if existing_container.stdout.strip() == self.container_name:
             # check if the container is running
-            running_check_command = ["docker", "ps", "--filter", f"name={self.container_name}", "--format", "{{.Names}}"]
+            running_check_command = ["docker", "ps", "--filter", f"name=^/{re.escape(self.container_name)}$", "--format", "{{.Names}}"]
             running_container = subprocess.run(running_check_command, capture_output=True, text=True)
 
             if running_container.stdout.strip() == self.container_name:
                 print(f"Container '{self.container_name}' is already running. Skipping creation.")
-                return  # container is already running, skip creation
+                return self.wait_for_container_ready()
             else:
                 # container exists but is not running, start it
                 start_command = ["docker", "start", self.container_name]
-                subprocess.run(start_command)
+                subprocess.run(start_command, check=True)
                 print(f"Container '{self.container_name}' has been started.")
-                return
+                return self.wait_for_container_ready()
         
         # if the container does not exist, create and start a new container
         gpu_cmd = ["--gpus", GPUS] if GPUS else []
         docker_command = [
             "docker", "run", "-d", "--platform", PLATFORM, "--userns=host",] + gpu_cmd + ["--name", self.container_name, 
             "--user", "root", "-v", f"{self.local_workplace}:{self.docker_workplace}",
-            "-w", f"{self.docker_workplace}", "-p", f"{self.communication_port}:8000", 
+            "-w", f"{self.docker_workplace}", "-p", f"127.0.0.1:{self.communication_port}:8000",
             "--restart", "unless-stopped", BASE_IMAGES
         ]
         print(docker_command)
@@ -116,9 +117,8 @@ class DockerEnv:
                 # 额外检查 tcp_server 是否运行
                 try:
                     port_info = check_container_ports(self.container_name)
-                    assert port_info and (port_info[0] == port_info[1])
-                    available_port = port_info[0]
-                    self.communication_port = available_port
+                    if port_info != (self.communication_port, 8000):
+                        raise RuntimeError(f"Unexpected port mapping: {port_info}")
                     result = self.run_command('ps aux')
                     print("result", result)
                     if "tcp_server.py" in result['result']:
@@ -230,7 +230,7 @@ def check_container_ports(container_name: str):
     # use docker ps to check the container and get the port information
     container_check_command = [
         "docker", "ps", "-a",
-        "--filter", f"name={container_name}",
+        "--filter", f"name=^/{re.escape(container_name)}$",
         "--format", "{{.Ports}}"
     ]
     
@@ -254,7 +254,7 @@ def check_container_ports(container_name: str):
 def check_container_exist(container_name: str):
     container_check_command = [
         "docker", "ps", "-a",
-        "--filter", f"name={container_name}",
+        "--filter", f"name=^/{re.escape(container_name)}$",
         "--format", "{{.Names}}"
     ]
     result = subprocess.run(container_check_command, capture_output=True, text=True)
@@ -263,7 +263,7 @@ def check_container_exist(container_name: str):
 def check_container_running(container_name: str):
     container_check_command = [
         "docker", "ps",
-        "--filter", f"name={container_name}",
+        "--filter", f"name=^/{re.escape(container_name)}$",
         "--format", "{{.Names}}"
     ]
     result = subprocess.run(container_check_command, capture_output=True, text=True)
