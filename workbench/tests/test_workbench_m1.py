@@ -107,6 +107,48 @@ def complete_index(store, snapshot, fake):
     return store.task("p", task["task_id"])
 
 
+@pytest.mark.asyncio
+async def test_local_knowledge_start_and_index_guard(store, snapshot, monkeypatch):
+    from types import SimpleNamespace
+    from workbench.backend.services import knowledge_services as services
+
+    fake = Fake03()
+    fake.python = "project03-python"
+    fake.contract = dict(fake.contract, endpoint="http://127.0.0.1:11434/api/embed")
+    app = create_app(store.root, adapter=fake)
+    calls = []
+    states = {"Ollama": "stopped", "DeepTutor": "stopped"}
+
+    def launch(args, **kwargs):
+        calls.append((args, kwargs["env"]))
+        return SimpleNamespace(poll=lambda: None)
+
+    monkeypatch.setattr(services.KnowledgeServices, "probe", staticmethod(
+        lambda url, model, ollama: states["Ollama" if model else "DeepTutor"]))
+    monkeypatch.setattr(services.shutil, "which", lambda name: "local-ollama")
+    monkeypatch.setattr(services.subprocess, "Popen", launch)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://testserver/api/workbench/") as client:
+        url = "knowledge-services/start"
+        assert (await client.post(url)).status_code == 403
+        client.headers["X-Workbench-Action"] = "1"
+        assert not (await client.get("knowledge-services")).json()["ready"] and not calls
+        task = dict(task_type="index_snapshot", kb_version=1, approved_manifest_hash=snapshot["approved_manifest_hash"],
+                    idempotency_key="local-index")
+        assert (await client.post("projects/p/tasks", json=task)).status_code == 503
+        assert not store.tasks("p")
+        for _ in range(2):
+            assert all(s["state"] == "starting" for s in (await client.post(url)).json()["services"])
+        assert len(calls) == 2
+        assert calls[0][0] == ["local-ollama", "serve"] and calls[0][1]["OLLAMA_HOST"] == "127.0.0.1:11434"
+        assert calls[1][0] == ["project03-python", "-m", "deeptutor_cli.main", "serve", "--host", "127.0.0.1", "--port", "8001"]
+        states.update(Ollama="missing_model", DeepTutor="ready")
+        assert not (await client.post(url)).json()["ready"] and len(calls) == 2
+        states["Ollama"] = "ready"
+        assert (await client.post(url)).json()["ready"] and len(calls) == 2
+        assert (await client.post("projects/p/tasks", json=task)).status_code == 200
+        assert not fake.calls
+
+
 def test_only_five_approved_documents_reach_snapshot(store, snapshot):
     assert len(snapshot["files"]) == 5
     assert {d["document_id"] for d in snapshot["documents"]} == {f"doc{i}" for i in range(5)}

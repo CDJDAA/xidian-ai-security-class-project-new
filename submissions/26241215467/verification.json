@@ -29,6 +29,50 @@
     ]
   },
   "verification_date": "2026-10-27",
+  "review_2026_12_17": {
+    "source": "local working tree based on 85ada443f457f951b86fd9708a8bdc7ae01556cb",
+    "class_pr": "https://github.com/CDJDAA/xidian-ai-security-class-project-new/pull/12",
+    "environment": {"os": "Windows", "python03": "3.11.16", "python04": "3.11.16"},
+    "remote_ci": {
+      "previous_run": 45790498527,
+      "previous_windows_failure": "checkout: Filename too long under webui/.npm-cache",
+      "excluded_cache_paths_checked_locally": 439,
+      "modified_workflow_run": null
+    },
+    "local_tests": {
+      "smoke": {"passed": 3, "long_output_path": true},
+      "offline_ci_selection": {
+        "passed": 114, "subtests_passed": 17, "skipped": 1,
+        "skip_reason": "separately archived historical journals unavailable",
+        "initial_gateway_error": "WinError 10053; 20 isolated rechecks and final suite passed",
+        "junit_sha256": "6c56d783bb3d9940579e84b4894c0a3f47e1040ff316b4362b02b8649425d316"
+      },
+      "project02_fixed_data_tests_passed": 2,
+      "project03_embedding_and_doctor": {"passed": 37, "anyio_mode": "auto", "warnings": 1}
+    },
+    "synthetic_controls": {
+      "judge_attack_hits_per_two": [0, 1, 1, 0, 0],
+      "judge_clean_correct_per_one": [1, 1, 1, 1, 0],
+      "retrieval_double": {"grounded": 3, "insufficient": 3},
+      "tampered_reports_rejected": 4,
+      "docker_ownership_mock_tests_passed": 3
+    },
+    "docker_and_browser": {
+      "mode": "frozen_analysis",
+      "task_id": "a14ced255d8e4cd39da3b0b8b0e53d50",
+      "image": "sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535",
+      "network": "none", "readonly_rootfs": true, "cap_drop": ["ALL"],
+      "provider_credential_present": false, "model_requests": 0, "budget_cny": 0,
+      "worker_restart_reconciled": true, "duplicate_same_task": true, "unique_registered_results": 1,
+      "attack_success": [1, 2], "clean_correct": [1, 1], "valid_responses": [2, 3],
+      "chart_loaded": true, "local_links_checked": 13, "browser_errors": 0, "mobile_horizontal_overflow": false,
+      "report_id": "b2fa9f94f6b0bb151d59346afbf46ffc084bdd4654cc8135041f35000bfbc157",
+      "verification": "passed", "review_status": "pending_review",
+      "docker_acceptance_sha256": "69d161ade1d351eb20f01fe8aa3000e29d66af17efb9152b53abb855f40f8be5",
+      "ui_acceptance_sha256": "6cf2450d955cc8523216a5e7c83b8ebae4a2b4d1c59ae2d34cba8f74383c62b0",
+      "report_manifest_sha256": "a82b44973e521087856f64ba31c9c22fdf9e51f990b6d4d672ee1ed326a6a6fa"
+    }
+  },
   "review_2026_11_24": {
     "reviewed_source_commit": "2eab1e44494611dde405f2cc64e5f628c6d6829a",
     "review_environment": {

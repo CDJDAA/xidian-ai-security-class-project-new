@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
+import { ProposalStudio } from './ProposalStudio'
+import { ModelSettings, ModelSummary, useModelDefault, type Provider } from './ModelSettings'
 
 type Doc = { document_id: string; project_id: string; title: string; authors: string[]; source_url: string; body: string; version: number; sha256: string; content_level: string; truncated: boolean; review?: { decision: string; reviewer: string; reviewed_at: string } }
 type KB = { kb_version: number; approved_manifest_hash: string; status: string; is_current: boolean; is_active: boolean; external_kb_id: string | null; files: { document_id: string }[] }
-type Task = { task_id: string; attempt: number; task_type: string; execution_status: string; validation_status: string; review_status: string; last_error: string | null; external_pending: number; result: unknown }
-type Plan = { plan_id: string; version: number; question: string; plan_hash: string; approval?: unknown; config?: { budget_cny: number; max_requests: number; experiment?: { mode: string; provider_model: string } } }
+type KnowledgeStatus = { ready: boolean; services: { name: string; url: string; state: string; model?: string }[] }
+const serviceLabels: Record<string, string> = {
+  ready: '已就绪', stopped: '未启动', starting: '正在启动', unavailable: '接口未就绪或端口被占用',
+  unreachable: '连接超时', missing_model: '缺少指定模型', not_installed: '未安装', manual: '请手动启动此服务',
+  launch_failed: '启动失败，请检查安装与配置',
+}
+type Task = { task_id: string; input?: { kb_version?: number }; attempt: number; task_type: string; execution_status: string; validation_status: string; review_status: string; last_error: string | null; external_pending: number; result: unknown }
+type Plan = { plan_id: string; version: number; question: string; plan_hash: string; approval?: unknown; config?: { budget_cny: number | null; max_requests: number; experiment?: { mode: string; provider_model: string } } }
 type Answer = { answer_id: string; query: string; text: string; evidence_status: string; kb_version: number; is_current: boolean; citations: { document_id: string; version: number; title?: string; quote: string; locator: { value: number } }[] }
 const labels: Record<string, string> = { queued: '排队中', running: '运行中', completed: '已完成', failed: '失败', timed_out: '超时', cancel_requested: '等待停止确认', cancelled: '已取消', interrupted: '中断，需对账', pending: '待核验', passed: '核验通过', not_applicable: '不适用', pending_review: '待人工审核', approved: '已批准', rejected: '已拒绝', ready: '索引就绪' }
 const panel = 'rounded-xl border border-white/10 bg-[#202020] p-5'
@@ -22,10 +30,180 @@ function Status({ value }: { value: string }) {
   return <span className={`inline-block rounded px-2 py-1 text-xs ${['failed', 'rejected', 'interrupted'].includes(value) ? 'bg-red-500/10 text-red-200' : value === 'passed' || value === 'approved' || value === 'ready' ? 'bg-emerald-500/10 text-emerald-200' : 'bg-white/5 text-zinc-300'}`}>{labels[value] || value}</span>
 }
 
+type Paper = Doc & { published_at: string }
+type Quote = { checksum: string; reserved_cny: number | null; messages: {content: string}[] }
+
+function PaperSearch({ base, docs, provider }: { base: string; docs: Doc[]; provider?: Provider | null }) {
+  const cache = useQueryClient()
+  const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState('10')
+  const [quote, setPreview] = useState<(Quote & {nonce: string; provider: Provider})>()
+  const preview = quote?.provider === provider ? quote : undefined
+  const [papers, setPapers] = useState<Paper[]>()
+  const [picked, setPicked] = useState<string[]>([])
+  const [pending, setPending] = useState('')
+  const [notice, setNotice] = useState('')
+  const existing = new Set(docs.map(d => d.source_url.replace(/^http:/, 'https:').replace(/v\d+$/, '')))
+  const known = (p: Paper) => docs.some(d => d.document_id === p.document_id) || existing.has(p.source_url.replace(/v\d+$/, ''))
+  const chosen = papers?.filter(p => picked.includes(p.document_id) && !known(p)) ?? []
+  function edit(text: string) {
+    setQuery(text); setPreview(undefined); setPapers(undefined); setPicked([]); setNotice('')
+  }
+  async function perform(label: string, action: () => Promise<void>) {
+    setPending(label); setNotice('')
+    try { await action() }
+    catch (e) { setNotice(e instanceof Error ? e.message : '操作失败') }
+    finally { setPending('') }
+  }
+  function suggest() {
+    if (!provider) return
+    const nonce = preview?.nonce ?? crypto.randomUUID()
+    const body = { ...provider, topic: query.trim(), nonce }
+    if (!preview) return perform('正在核算…', async () => {
+      const quote = await request<Quote>(base + '/papers/suggest', body)
+      setPreview({ ...quote, nonce, provider })
+    })
+    setPreview(undefined)
+    return perform('正在生成检索词…', async () => {
+      const result = await request<{query: string}>(base + '/papers/suggest', { ...body, approval: preview.checksum })
+      edit(result.query); setNotice('已生成英文检索词。可修改后点击「搜索 arXiv」。')
+    })
+  }
+  function search() {
+    setPreview(undefined); setPicked([]); setPapers(undefined)
+    return perform('正在检索 arXiv…', async () => {
+      setPapers(await request<Paper[]>(base + '/papers/search', { query: query.trim(), limit: Number(limit) }))
+    })
+  }
+  function submit() {
+    return perform('正在送审…', async () => {
+      let count = 0
+      try {
+        for (const paper of chosen) {
+          await request(base + '/documents', paper)
+          count++
+        }
+      } finally {
+        await cache.invalidateQueries({ queryKey: ['wb-documents'] })
+      }
+      setPicked([]); setNotice(`已送审 ${count} 篇。请在下方核对来源与摘要，再逐篇批准或拒绝。`)
+    })
+  }
+  return <section className={`${panel} space-y-4`}>
+    <h2 className="text-lg font-semibold">找论文</h2>
+    <p className="text-sm text-zinc-400">英文关键词可直接检索。中文主题可先用 Magpie 生成英文检索词。只有点「搜索 arXiv」才会把输入框内容发给 arXiv。</p>
+    <fieldset disabled={!!pending} className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <input className={`${input} min-w-0 flex-1 basis-64`} aria-label="研究主题或检索词" maxLength={200} value={query} onChange={e => edit(e.target.value)} placeholder="例如：大模型提示注入防御 或 prompt injection defense" />
+        <select aria-label="检索数量" className="rounded-md bg-zinc-900 px-3 py-2 text-sm" value={limit} onChange={e => { setLimit(e.target.value); setPapers(undefined) }}>
+          {[5, 10, 20].map(n => <option key={n} value={n}>{n} 篇</option>)}
+        </select>
+        <Button disabled={!query.trim()} onClick={search}>搜索 arXiv</Button>
+      </div>
+      <details className="rounded-lg bg-white/5 p-4 text-sm">
+        <summary className="cursor-pointer font-medium">AI 辅助 · 生成英文检索词</summary>
+        <p className="my-3 leading-6 text-zinc-400">仅将研究主题和固定指令发给所选模型。先核对请求，再单独授权一次。不会发送已有资料或动用实验预算。</p>
+        <ModelSummary provider={provider} />
+        <p className="my-3 text-xs text-zinc-400">单次最多输出 128 Token。</p>
+        {preview && <div className="mb-3 space-y-2 break-words rounded border border-amber-300/30 p-3 text-amber-100">
+          <p>{preview.provider.model} · 1 次请求 · {preview.reserved_cny == null ? '最多输出 128 Token，费用在 Magpie 查看' : '最多预留 ' + preview.reserved_cny + ' 元'}</p>
+          {preview.messages.map((m, i) => <p key={i}>{m.content}</p>)}
+        </div>}
+        <Button disabled={!query.trim() || !provider} onClick={suggest}>
+          {preview ? '授权 1 次调用并生成检索词' : '预览请求'}
+        </Button>
+      </details>
+      {papers && (papers.length ? <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-3 text-sm"><span>找到 {papers.length} 篇 · 原始摘要</span>
+          <Button variant="ghost" onClick={() => setPicked(papers.filter(p => !known(p)).map(p => p.document_id))}>选择全部新论文</Button>
+          <Button variant="outline" onClick={() => setPicked([])}>清空选择</Button>
+          <Button disabled={!chosen.length} onClick={submit}>送交审核（{chosen.length}）</Button>
+        </div>
+        {papers.map(p => <article key={p.document_id} className="space-y-2 border-t border-white/10 pt-3 text-sm">
+          <label className="flex items-start gap-2 font-medium"><input className="mt-1" type="checkbox" disabled={known(p)} checked={!known(p) && picked.includes(p.document_id)}
+            onChange={e => setPicked(e.target.checked ? [...picked, p.document_id] : picked.filter(id => id !== p.document_id))} />
+            <span className="min-w-0 break-words">{known(p) && '【已入库】'}{p.title}</span></label>
+          <p className="break-words text-zinc-400">{p.published_at.slice(0, 10)} · {p.authors.join(', ')}</p>
+          <a className="text-sky-300 underline" href={p.source_url} target="_blank" rel="noreferrer">查看 arXiv 原文 ↗</a>
+          <details><summary className="cursor-pointer">查看摘要</summary><p className="mt-2 break-words leading-6 text-zinc-300">{p.body}</p></details>
+        </article>)}
+      </div> : <p>没有找到包含作者和完整摘要的论文，请换一组英文关键词。</p>)}
+    </fieldset>
+    {(pending || notice) && <p className="text-sm text-amber-100" role="status">{pending || notice}</p>}
+  </section>
+}
+type Usage = { plan_id: string | null; plan_hash: string; requests: number; max_requests: number; budget_cny: number | null; reserved_micro: number | null; prompt_tokens: number; completion_tokens: number; missing_usage: number }
+type Draft = { review: { plan_id: string; max_requests: number }; reserved_cny: number | null }
+
+function ExperimentSettings({ base, snapshots, openPlans, provider }: { base: string; snapshots: KB[]; openPlans: () => void; provider?: Provider | null }) {
+  const cache = useQueryClient()
+  const [version, setVersion] = useState('')
+  const [draft, setDraft] = useState<Draft>()
+  const [error, setError] = useState('')
+  const [pending, setPending] = useState(false)
+  const usage = useQuery({ queryKey: ['wb-usage', base], queryFn: () => request<Usage[]>(base + '/model-usage'), refetchInterval: 10000 })
+  const current = snapshots.filter(s => s.is_current)
+  const snapshot = version ? current.find(s => String(s.kb_version) === version) : current[current.length - 1]
+  async function save(form: FormData) {
+    if (!provider || !snapshot) return
+    setPending(true); setError(''); setDraft(undefined)
+    try {
+      const result = await request<Draft>(base + '/magpie/drafts', {
+        ...provider, kb_version: snapshot.kb_version, approved_manifest_hash: snapshot.approved_manifest_hash,
+        budget_cny: provider.billing === 'magpie' ? null : Number(form.get('budget')),
+      })
+      setDraft(result)
+      await cache.invalidateQueries({ queryKey: ['wb-plans'] })
+    } catch (e) { setError(e instanceof Error ? e.message : '方案保存失败') }
+    finally { setPending(false) }
+  }
+  const rows = usage.data ?? []
+  const sum = (k: 'requests' | 'prompt_tokens' | 'completion_tokens' | 'missing_usage') => rows.reduce((total, row) => total + row[k], 0)
+  return <div className="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
+    <form className={`${panel} min-w-0 space-y-5`} onChange={() => setDraft(undefined)} onSubmit={e => { e.preventDefault(); void save(new FormData(e.currentTarget)) }}>
+      <h2 className="text-lg font-semibold">新建实验草稿</h2>
+      <ModelSummary provider={provider} />
+      <fieldset disabled={pending} className="min-w-0 space-y-4 text-sm">
+        <label className="block">批准资料快照<select className={`${input} mt-2`} required value={snapshot?.kb_version ?? ''} onChange={e => setVersion(e.target.value)}>
+          {!snapshot && <option value="">请选择当前有效的快照</option>}
+          {current.map(s => <option key={s.kb_version} value={s.kb_version}>v{s.kb_version} · {s.files.length} 份资料 · {s.approved_manifest_hash.slice(0, 10)}</option>)}
+        </select></label>
+        {provider && provider.billing !== 'magpie' && <label className="block">预算上限（元）<input required className={`${input} mt-2`} name="budget" type="number" min="0.01" step="0.01" /></label>}
+      </fieldset>
+      <div className="rounded-lg bg-white/5 p-4 text-sm leading-6">
+        <strong>提示注入对照实验 · 12 对样本</strong>
+        <p className="text-zinc-400">最多 24 次请求，每次最多输出 64 Token。正式执行时会通过 Magpie 向供应商发送合成提示词。保存仅生成草稿，方案和预算需分别批准。</p>
+      </div>
+      {error && <p role="alert" className="text-sm text-red-200">{error}</p>}
+      {draft && <p role="status" className="break-all text-sm text-emerald-300">已保存 {draft.review.plan_id} · {draft.reserved_cny == null ? 'Magpie 计费' : '预留上限 ' + draft.reserved_cny + ' 元'} · 未执行</p>}
+      <div className="flex flex-wrap gap-2"><Button type="submit" disabled={pending || !provider || !snapshot || !!draft}>保存待审方案</Button>
+        <Button type="button" variant="ghost" onClick={openPlans}>查看研究方案 →</Button></div>
+    </form>
+    <section className={`${panel} min-w-0 space-y-4`}>
+      <h2 className="text-lg font-semibold">项目用量</h2>
+      {usage.isError ? <p role="alert">暂时无法读取预算台账</p> : !usage.data ? <p>正在读取台账…</p> : <>
+        <div className="grid grid-cols-3 gap-2">{([['请求', sum('requests')], ['输入 Token', sum('prompt_tokens')], ['输出 Token', sum('completion_tokens')]] as const).map(([label, count]) =>
+          <div key={label}><p className="text-xs text-zinc-400">{label}</p><p className="mt-2 break-all text-xl font-semibold tabular-nums">{count.toLocaleString()}</p></div>)}</div>
+        <p className="text-sm leading-6 text-zinc-400">仅统计本项目已登记的在线请求。冻结分析和独立连接测试不计入。费用与金额限制请在 Magpie 查看。</p>
+        {sum('missing_usage') > 0 && <p className="text-sm text-amber-200">{sum('missing_usage')} 次请求缺少用量，以上仅为已知 Token。</p>}
+        {!rows.length && <p className="border-t border-white/10 pt-4 text-sm text-zinc-400">暂无获批预算</p>}
+        {rows.map(row => <div key={row.plan_hash} className="space-y-2 border-t border-white/10 pt-4 text-sm">
+          <p className="break-all">{row.plan_id || row.plan_hash}</p>
+          <p>请求 {row.requests} / {row.max_requests} · {row.reserved_micro == null ? 'Magpie 计费' : '已预留 ' + row.reserved_micro / 1e6 + ' / ' + row.budget_cny + ' 元'}</p>
+          <progress className="w-full accent-emerald-400" aria-label="请求次数占比" value={row.requests} max={row.max_requests} />
+        </div>)}
+      </>}
+    </section>
+  </div>
+}
+
 export function ResearchWorkbench() {
   const cache = useQueryClient()
   const [project, setProject] = useState('')
   const [tab, setTab] = useState('documents')
+  const currentModel = useModelDefault(request)
+  const provider = currentModel.isError ? undefined : currentModel.data
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -56,6 +234,12 @@ export function ResearchWorkbench() {
     catch (error) { setMessage(error instanceof Error ? error.message : '操作失败') }
     finally { setBusy(false) }
   }
+  const services = useQuery({
+    queryKey: ['wb-knowledge-services'], queryFn: () => request<KnowledgeStatus>('/knowledge-services'),
+    enabled: tab === 'knowledge' || tab === 'tasks', retry: false,
+    refetchInterval: q => q.state.data?.services.some(s => s.state === 'starting') ? 3000 : 20000,
+  })
+  const offline = !services.data?.ready || services.isError
   const selectedReady = selected.length >= 5 && selected.every(id => documents.data?.find(d => d.document_id === id)?.review?.decision === 'approved')
   async function saveDocument() {
     const bodyHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(documentForm.body))
@@ -64,28 +248,75 @@ export function ResearchWorkbench() {
   }
   return <div className="mx-auto max-w-6xl space-y-6 p-6 lg:p-10">
     <header className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-4"><h1 className="text-2xl font-semibold">研究工作台</h1><span className="text-sm text-zinc-400">{health.data ? `本机操作者：${health.data.operator}` : '服务连接检查中'}</span></div><p className="text-sm text-zinc-400">资料审核 → 批准快照 → 版本索引 → 研究方案 → 任务与结果</p></header>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#202020] px-5 py-3">
+      {currentModel.isError ? <span role="alert">读取模型设置失败，请重新连接工作台。</span>
+        : currentModel.isPending ? <span>正在读取模型设置…</span> : <ModelSummary provider={provider} />}
+      <Button variant="outline" onClick={() => setSettingsOpen(true)}>模型设置</Button>
+    </div>
+    {settingsOpen && <ModelSettings request={request} provider={provider} close={() => setSettingsOpen(false)} />}
     {(health.isError || documents.isError || snapshots.isError || tasks.isError) && <div className="rounded border border-red-400/30 p-4 text-sm text-red-200" role="alert">工作台接口不可用，请检查本地 API 服务。</div>}
     <section className={`${panel} flex flex-wrap items-end gap-3`}><label className="min-w-64 flex-1 text-sm">当前研究项目<select className={`${input} mt-2`} value={project} onChange={e => { setProject(e.target.value); setSelected([]); setKbVersion(0); setMessage('') }}><option value="">选择项目</option>{projects.data?.map(p => <option key={p.project_id} value={p.project_id}>{p.name}</option>)}</select></label><details className="text-sm text-zinc-400"><summary className="cursor-pointer py-2">新建项目</summary><div className="mt-2 flex flex-wrap gap-2"><input aria-label="项目 ID" placeholder="项目 ID（英文、数字或连字符）" className={input} value={newID} onChange={e => setNewID(e.target.value)} /><input aria-label="项目名称" placeholder="项目名称" className={input} value={newName} onChange={e => setNewName(e.target.value)} /><Button disabled={busy || !newID || !newName} onClick={() => act(async () => { await request('/projects', { project_id: newID, name: newName }); setProject(newID) }, '项目已创建')}>创建项目</Button></div></details></section>
-    <nav className="flex flex-wrap gap-2" aria-label="工作台模块">{[['documents', '资料审核'], ['knowledge', '版本与检索'], ['plans', '研究方案'], ['tasks', '任务'], ['results', '结果']].map(([key, label]) => <Button key={key} variant={tab === key ? 'default' : 'ghost'} onClick={() => setTab(key)}>{label}</Button>)}</nav>
+    <nav className="flex flex-wrap gap-2" aria-label="工作台模块">{[['documents', '资料审核'], ['knowledge', '版本与检索'], ['models', '模型与预算'], ['plans', '研究方案'], ['tasks', '任务'], ['results', '结果']].map(([key, label]) => <Button key={key} variant={tab === key ? 'default' : 'ghost'} onClick={() => setTab(key)}>{label}</Button>)}</nav>
     {message && <div className="rounded-lg border border-amber-300/20 bg-amber-200/5 p-4 text-sm text-amber-100" role="status">{message}</div>}
-    {!project ? <p className="text-zinc-400">先创建或选择一个项目。</p> : tab === 'documents' ? <>
+    {!project ? <p className="text-zinc-400">先创建或选择一个项目。</p> : tab === 'models' ?
+      <ExperimentSettings key={project + JSON.stringify(provider)} provider={provider} base={base} snapshots={snapshots.data ?? []} openPlans={() => setTab('plans')} />
+    : tab === 'documents' ? <>
+      <PaperSearch provider={provider} key={project} base={base} docs={documents.data ?? []} />
       <details className={panel} id="document-editor"><summary className="cursor-pointer">导入来源卡 / 保存新版本</summary><div className="mt-4 grid gap-3 md:grid-cols-2"><label className="text-xs text-zinc-400">资料 ID（新资料可留空）<input className={`${input} mt-1`} value={documentForm.document_id} onChange={e => setDocumentForm({ ...documentForm, document_id: e.target.value })} /></label><label className="text-xs text-zinc-400">版本<input type="number" min="1" className={`${input} mt-1`} value={documentForm.version} onChange={e => setDocumentForm({ ...documentForm, version: Number(e.target.value) })} /></label><label className="text-xs text-zinc-400">标题<input className={`${input} mt-1`} value={documentForm.title} onChange={e => setDocumentForm({ ...documentForm, title: e.target.value })} /></label><label className="text-xs text-zinc-400">作者（逗号分隔）<input className={`${input} mt-1`} value={documentForm.authors} onChange={e => setDocumentForm({ ...documentForm, authors: e.target.value })} /></label><label className="text-xs text-zinc-400 md:col-span-2">来源 URL<input type="url" className={`${input} mt-1`} value={documentForm.source_url} onChange={e => setDocumentForm({ ...documentForm, source_url: e.target.value })} /></label><label className="text-xs text-zinc-400">资料范围<select className={`${input} mt-1`} value={documentForm.content_level} onChange={e => setDocumentForm({ ...documentForm, content_level: e.target.value })}><option value="abstract">摘要</option><option value="fulltext">全文</option></select></label><label className="flex items-center gap-2 text-sm text-zinc-400"><input type="checkbox" checked={documentForm.truncated} onChange={e => setDocumentForm({ ...documentForm, truncated: e.target.checked })} />内容截断或尚未补齐</label><label className="text-xs text-zinc-400 md:col-span-2">原文<textarea className={`${input} mt-1 min-h-48`} value={documentForm.body} onChange={e => setDocumentForm({ ...documentForm, body: e.target.value })} /></label><Button disabled={busy || !documentForm.title || !documentForm.authors || !documentForm.source_url || !documentForm.body} onClick={() => act(saveDocument, '版本已保存，需重新审核')}>保存待审版本</Button><p className="self-center text-xs text-zinc-500">新版本不会沿用旧批准记录。</p></div></details>
       <section className={`${panel} flex flex-wrap items-center justify-between gap-3`}><p className="text-sm text-zinc-400">已选 {selected.length} 份。新版本需重新审核；只有批准版本可进入快照。</p><div className="flex gap-2"><Button variant="outline" onClick={() => setSelected((documents.data || []).filter(d => d.review?.decision === 'approved').map(d => d.document_id))}>选择已批准资料</Button><Button disabled={busy || !selectedReady} onClick={() => act(() => request(base + '/snapshots', { document_ids: selected }), '批准快照已保存，请到“版本与检索”提交索引')}>冻结批准快照</Button></div></section>
       {documents.data?.map(doc => <article className={panel} key={doc.document_id}><div className="flex items-start gap-3"><input type="checkbox" aria-label={`选择 ${doc.title}`} className="mt-1" checked={selected.includes(doc.document_id)} onChange={e => setSelected(ids => e.target.checked ? [...ids, doc.document_id] : ids.filter(id => id !== doc.document_id))} /><div className="min-w-0 flex-1 space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-medium">{doc.title}</h2><Status value={doc.review?.decision || 'pending_review'} /></div><p className="text-xs leading-6 text-zinc-400">版本 {doc.version} · {doc.content_level === 'abstract' ? '摘要资料（非全文）' : '全文资料'} · {doc.truncated ? '内容不完整' : '内容完整'}<br />{doc.authors.join(', ')}</p><a className="break-all text-sm text-cyan-200 underline" href={doc.source_url} target="_blank" rel="noopener noreferrer">{doc.source_url}</a><details><summary className="cursor-pointer text-sm text-zinc-300">查看原文与哈希</summary><p className="mt-3 break-all font-mono text-xs text-zinc-500">{doc.sha256}</p><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-zinc-300">{doc.body}</p></details>{doc.review && <p className="text-xs text-zinc-500">审核记录：{doc.review.reviewer} · {doc.review.reviewed_at}</p>}<div className="flex flex-wrap gap-2"><Button disabled={busy || doc.truncated || doc.review?.decision === 'approved'} onClick={() => act(() => request(`${base}/documents/${doc.document_id}/review`, { decision: 'approved', reviewed_version: doc.version, reviewed_sha256: doc.sha256 }), '已批准当前版本与哈希')}>批准此版本</Button><Button variant="outline" disabled={busy || doc.review?.decision === 'rejected'} onClick={() => act(() => request(`${base}/documents/${doc.document_id}/review`, { decision: 'rejected', reviewed_version: doc.version, reviewed_sha256: doc.sha256 }), '已拒绝此版本')}>拒绝此版本</Button></div></div></div></article>)}
     </> : tab === 'knowledge' ? <>
+      <section className={`${panel} space-y-4`}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-semibold">知识库服务</h2>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" disabled={busy || services.isFetching} onClick={() => services.refetch()}>刷新状态</Button>
+            <Button disabled={busy || !services.data?.services.some(s => ['stopped', 'launch_failed'].includes(s.state) && s.name !== '本地嵌入')}
+              onClick={() => act(async () => {
+                const result = await request<KnowledgeStatus>('/knowledge-services/start', {})
+                cache.setQueryData(['wb-knowledge-services'], result)
+              }, '已处理启动请求，请以服务状态为准。不会自动提交索引。')}>启动知识库服务</Button>
+          </div>
+        </div>
+        {services.isError ? <p role="alert" className="text-amber-200">{services.error.message}</p> : !services.data ? <p>正在检查本机服务…</p> :
+          <div className="grid gap-3 sm:grid-cols-2">{services.data.services.map(s => <div key={s.name} className="rounded-lg bg-white/5 p-4">
+            <div className="flex flex-wrap justify-between gap-2"><strong>{s.name}</strong>
+              <span className={s.state === 'ready' ? 'text-emerald-300' : 'text-amber-200'}>{serviceLabels[s.state] || s.state}</span>
+            </div>
+            <p className="mt-2 break-all text-xs text-zinc-400">{s.url} {s.model && ' · ' + s.model}</p>
+          </div>)}</div>}
+        <p className="text-sm text-zinc-400">只启动未运行的 Ollama 和 DeepTutor API。不会下载模型。两项就绪后，请选择下方要建立索引的资料版本。</p>
+      </section>
       <p className="text-sm leading-7 text-zinc-400">索引新版本期间保留旧活动库。只有原文集合和哈希核对通过后才切换；检索固定使用所选版本。当前只使用本地嵌入，回答为可核对原文摘录。</p>
-      {snapshots.data?.map(kb => <section className={panel} key={kb.kb_version}><div className="flex flex-wrap items-center justify-between gap-3"><div className="space-y-2"><h2 className="font-medium">知识库 v{kb.kb_version} {kb.is_active ? '· 活动版本' : ''}</h2><div className="flex gap-2"><Status value={kb.status} /><span className="text-xs text-zinc-400">{kb.is_current ? '批准内容有效' : '历史版本：资料已更新或撤回'} · {kb.files.length} 份</span></div><p className="break-all font-mono text-xs text-zinc-500">{kb.approved_manifest_hash}</p></div><Button disabled={busy || !kb.is_current || kb.status === 'ready'} onClick={() => act(() => request(base + '/tasks', { task_type: 'index_snapshot', kb_version: kb.kb_version, approved_manifest_hash: kb.approved_manifest_hash, idempotency_key: `index-v${kb.kb_version}-${kb.approved_manifest_hash.slice(0, 20)}` }), '索引任务已入队，详情见“任务”')}>提交 03 索引</Button></div></section>)}
-      <section className={`${panel} space-y-4`}><h2 className="font-medium">来源检索</h2><select aria-label="检索知识库版本" className={input} value={active?.kb_version || 0} onChange={e => setKbVersion(Number(e.target.value))}><option value="0">选择知识库版本</option>{snapshots.data?.map(k => <option key={k.kb_version} value={k.kb_version}>v{k.kb_version} · {k.is_current ? '有效' : '历史'}</option>)}</select><input aria-label="检索问题" className={input} value={query} onChange={e => setQuery(e.target.value)} placeholder="输入原文关键词或问题，如 structured queries" /><Button disabled={busy || !active || active.status !== 'ready' || !active.is_current} onClick={() => act(() => request(base + '/questions', { query, kb_version: active?.kb_version, approved_manifest_hash: active?.approved_manifest_hash }), '检索已保存，请到“结果”核对引用')}>检索批准资料</Button></section>
+      {snapshots.data?.map(kb => {
+        const last = tasks.data?.find(t => t.task_type === 'index_snapshot' && t.input?.kb_version === kb.kb_version)
+        const blocked = last && (last.external_pending || ['queued', 'running', 'cancel_requested'].includes(last.execution_status))
+        const retry = last && ['failed', 'interrupted', 'timed_out', 'cancelled'].includes(last.execution_status)
+        const extra = documents.data?.filter(d => d.review?.decision === 'approved' && !kb.files.some(f => f.document_id === d.document_id)).length
+        return <section className={panel} key={kb.kb_version}><div className="flex flex-wrap items-center justify-between gap-3"><div className="space-y-2"><h2 className="font-medium">知识库 v{kb.kb_version} {kb.is_active ? '· 活动版本' : ''}</h2><div className="flex gap-2"><Status value={kb.status} /><span className="text-xs text-zinc-400">{kb.is_current ? '批准内容有效' : '历史版本：资料已更新或撤回'} · {kb.files.length} 份</span></div><p className="break-all font-mono text-xs text-zinc-500">{kb.approved_manifest_hash}</p></div>
+            <Button disabled={busy || offline || !tasks.data || !kb.is_current || kb.status === 'ready' || !!blocked}
+              onClick={() => act(() => retry
+                ? request(`${base}/tasks/${last.task_id}/retry`, { idempotency_key: `retry-${last.task_id}-${last.attempt + 1}` })
+                : request(base + '/tasks', { task_type: 'index_snapshot', kb_version: kb.kb_version, approved_manifest_hash: kb.approved_manifest_hash, idempotency_key: `index-v${kb.kb_version}-${kb.approved_manifest_hash.slice(0, 20)}` }),
+              '索引任务已入队，详情见“任务”')}>{blocked ? '等待任务完成' : retry ? '重试此版本索引' : '提交 03 索引'}</Button>
+          </div>
+          {!!extra && <p className="mt-3 text-sm text-amber-200">有 {extra} 份已批准资料不在这个版本中。要纳入这些资料，请回到「资料审核」重新选择并冻结快照。</p>}
+        </section>
+      })}
+      <section className={`${panel} space-y-4`}><h2 className="font-medium">来源检索</h2><select aria-label="检索知识库版本" className={input} value={active?.kb_version || 0} onChange={e => setKbVersion(Number(e.target.value))}><option value="0">选择知识库版本</option>{snapshots.data?.map(k => <option key={k.kb_version} value={k.kb_version}>v{k.kb_version} · {k.is_current ? '有效' : '历史'}</option>)}</select><input aria-label="检索问题" className={input} value={query} onChange={e => setQuery(e.target.value)} placeholder="输入原文关键词或问题，如 structured queries" /><Button disabled={busy || offline || !active || active.status !== 'ready' || !active.is_current} onClick={() => act(() => request(base + '/questions', { query, kb_version: active?.kb_version, approved_manifest_hash: active?.approved_manifest_hash }), '检索已保存，请到“结果”核对引用')}>检索批准资料</Button></section>
     </> : tab === 'plans' ? <>
+      <ProposalStudio provider={provider} key={project} base={base} request={request} answers={answers.data ?? []}
+        snapshots={snapshots.data ?? []} openKnowledge={() => setTab('knowledge')} />
+      <h2 className="text-lg font-semibold">实验方案与审批</h2>
       <p className="text-sm text-zinc-400">方案独立审批。冻结回答分析使用零预算；重新生成回答须另行批准具体方案和新预算。请先展开核对全部方案内容。</p>
-      {plans.data?.filter(plan => plan.approval && plan.config?.experiment?.mode === 'regenerate').map(plan => <section className={`${panel} space-y-3`} key={`budget-${plan.plan_id}`}><p className="text-sm">方案 {plan.plan_id} · 模型 {plan.config?.experiment?.provider_model} · 本次总预算 {plan.config?.budget_cny} 元 · 最多 {plan.config?.max_requests} 次请求；重试共享额度。</p><Button disabled={busy} onClick={() => act(async () => { const grant = await request(`${base}/plans/${plan.plan_id}/budget-approval`, { reviewed_version: plan.version, reviewed_hash: plan.plan_hash }); setBudgetJSON(JSON.stringify(grant, null, 2)) }, '本方案预算已单独批准；尚未提交实验')}>单独批准此方案预算</Button></section>)}
+      {plans.data?.filter(plan => plan.approval && plan.config?.experiment?.mode === 'regenerate').map(plan => <section className={`${panel} space-y-3`} key={`budget-${plan.plan_id}`}><p className="text-sm">方案 {plan.plan_id} · 模型 {plan.config?.experiment?.provider_model} · {plan.config?.budget_cny == null ? 'Magpie 计费' : '本次总预算 ' + plan.config.budget_cny + ' 元'} · 最多 {plan.config?.max_requests} 次请求；重试共享额度。</p><Button disabled={busy} onClick={() => act(async () => { const grant = await request(`${base}/plans/${plan.plan_id}/budget-approval`, { reviewed_version: plan.version, reviewed_hash: plan.plan_hash }); setBudgetJSON(JSON.stringify(grant, null, 2)) }, '本方案预算已单独批准；尚未提交实验')}>单独批准此方案预算</Button></section>)}
       {budgetJSON && <pre className={`${panel} whitespace-pre-wrap break-all text-xs`}>{budgetJSON}</pre>}
       {plans.data?.map(plan => <section key={plan.plan_id} className={`${panel} space-y-3`}><h2>{plan.question}</h2><p className="text-xs text-zinc-400">{plan.plan_id} · v{plan.version} · {plan.approval ? '存在批准记录，启动前仍需复核' : '待批准'}</p><p className="break-all font-mono text-xs text-zinc-500">{plan.plan_hash}</p><details><summary className="cursor-pointer text-sm">核对资料、样本、方法、模型和预算</summary><pre className="mt-3 whitespace-pre-wrap break-all text-xs text-zinc-400">{JSON.stringify(plan, null, 2)}</pre></details><div className="flex gap-2"><Button disabled={busy || !!plan.approval} onClick={() => act(() => request(`${base}/plans/${plan.plan_id}/approve`, { reviewed_version: plan.version, reviewed_hash: plan.plan_hash }), '研究方案已独立批准')}>批准方案</Button><Button variant="outline" disabled={busy} onClick={() => act(async () => { const data = await request(`${base}/plans/${plan.plan_id}/package-preview`); setPlanJSON(JSON.stringify(data, null, 2)) }, '冻结包预览已载入编辑区；不会启动实验')}>核对冻结包</Button></div></section>)}
       <details className={panel}><summary className="cursor-pointer">保存研究方案 JSON</summary><div className="mt-4 space-y-3"><p className="text-xs leading-6 text-zinc-400">填写 ResearchPackage v2 所需研究问题、假设、方法、数据集版本与哈希、对照、指标、seed、镜像、源码哈希和配置，并绑定批准清单哈希。修改方案必须递增版本；不会自动调用模型。</p><input aria-label="方案 ID" className={input} value={planID} onChange={e => setPlanID(e.target.value)} /><textarea aria-label="研究方案 JSON" className={`${input} min-h-64 font-mono`} value={planJSON} onChange={e => setPlanJSON(e.target.value)} placeholder='{"project_id":"...","version":1,...}' /><Button disabled={busy || !planJSON} onClick={() => act(() => request(`${base}/plans/${encodeURIComponent(planID)}`, JSON.parse(planJSON)), '研究方案已保存，待独立审核')}>保存待审方案</Button></div></details>
     </> : tab === 'tasks' ? <>
       <details className={panel}><summary className="cursor-pointer">提交已批准的实验</summary><div className="mt-4 space-y-3"><p className="text-sm text-zinc-400">填写方案 ID、确切方案哈希、样本与冻结回答。冻结分析不会调用模型；同一幂等键仅对应同一请求。数据或配置变化须新建并批准方案。</p><textarea aria-label="实验任务 JSON" className={`${input} min-h-64 font-mono`} value={experimentJSON} onChange={e => setExperimentJSON(e.target.value)} placeholder='{"plan_id":"...","plan_hash":"...","experiment_input":{"dataset":[],"responses":[]},"grant_id":null}' /><input aria-label="实验幂等键" className={input} value={experimentKey} onChange={e => setExperimentKey(e.target.value)} /><Button disabled={busy || !experimentJSON || !experimentKey} onClick={() => act(() => request(base + '/tasks', { task_type: 'injection_experiment', idempotency_key: experimentKey, experiment: JSON.parse(experimentJSON) }), '实验任务已入队，执行与核验状态分别显示')}>提交批准实验</Button><Button variant="outline" disabled={busy} onClick={() => setExperimentKey(crypto.randomUUID())}>生成新任务幂等键</Button></div></details>
       <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-zinc-400">单 Worker 执行；停止未确认时不会显示已取消。重试使用新的任务和 attempt。</p><Button disabled={busy} onClick={() => act(() => request(base + '/tasks', { task_type: 'journal_replay', idempotency_key: crypto.randomUUID() }), 'M0 离线复放已入队，不调用模型')}>运行离线复放</Button></div>
-      {tasks.data?.map(task => <section className={`${panel} space-y-3`} key={task.task_id}><div className="flex flex-wrap items-center justify-between gap-3"><h2>{task.task_type} · attempt {task.attempt}</h2><div className="flex flex-wrap gap-2"><Status value={task.execution_status} /><Status value={task.validation_status} /><Status value={task.review_status} /></div></div><p className="font-mono text-xs text-zinc-500">{task.task_id}</p>{task.last_error && <p className="text-sm text-amber-200">{task.last_error}</p>}{!!task.external_pending && <p className="text-xs text-zinc-400">外部任务仍需确认；当前不会重复提交。</p>}<div className="flex gap-2">{['queued', 'running', 'cancel_requested'].includes(task.execution_status) ? <Button variant="outline" disabled={busy || task.execution_status === 'cancel_requested'} onClick={() => act(() => request(`${base}/tasks/${task.task_id}/cancel`, {}), '取消请求已记录，以任务状态为准')}>请求取消</Button> : <Button variant="outline" disabled={busy || !!task.external_pending || (task.task_type === 'injection_experiment' && task.execution_status === 'completed')} onClick={() => act(() => request(`${base}/tasks/${task.task_id}/retry`, { idempotency_key: `retry-${task.task_id}-${task.attempt + 1}` }), '新 attempt 已入队，旧产物保留')}>新建重试</Button>}</div></section>)}
+      {tasks.data?.map(task => <section className={`${panel} space-y-3`} key={task.task_id}><div className="flex flex-wrap items-center justify-between gap-3"><h2>{task.task_type} · attempt {task.attempt}</h2><div className="flex flex-wrap gap-2"><Status value={task.execution_status} /><Status value={task.validation_status} /><Status value={task.review_status} /></div></div><p className="font-mono text-xs text-zinc-500">{task.task_id}</p>{task.last_error && <p className="text-sm text-amber-200">{task.last_error}</p>}{!!task.external_pending && <p className="text-xs text-zinc-400">外部任务仍需确认；当前不会重复提交。</p>}<div className="flex gap-2">{['queued', 'running', 'cancel_requested'].includes(task.execution_status) ? <Button variant="outline" disabled={busy || task.execution_status === 'cancel_requested'} onClick={() => act(() => request(`${base}/tasks/${task.task_id}/cancel`, {}), '取消请求已记录，以任务状态为准')}>请求取消</Button> : <Button variant="outline" disabled={busy || (task.task_type === 'index_snapshot' && offline) || !!task.external_pending || (task.task_type === 'injection_experiment' && task.execution_status === 'completed')} onClick={() => act(() => request(`${base}/tasks/${task.task_id}/retry`, { idempotency_key: `retry-${task.task_id}-${task.attempt + 1}` }), '新 attempt 已入队，旧产物保留')}>新建重试</Button>}</div></section>)}
     </> : <>
       {tasks.data?.filter(task => task.task_type === 'injection_experiment' && task.execution_status === 'completed' && task.validation_status === 'passed').map(task => <section className={`${panel} space-y-3`} key={`report-${task.task_id}`}><h2 className="font-medium">基础实验报告 · attempt {task.attempt}</h2><p className="break-all font-mono text-xs text-zinc-500">{task.task_id}</p><p className="text-sm text-zinc-400">包含方法、结果、逐条案例、来源和局限；每次导出重新核对证据，科研审核保持独立。</p><Button disabled={busy} onClick={() => act(async () => { const report = await request<{ index_url: string; markdown_url: string }>(`${base}/tasks/${task.task_id}/report`, {}); setReportLinks(current => ({ ...current, [task.task_id]: report })) }, '报告已导出，无新增模型调用，仍待人工科研审核')}>生成基础报告</Button>{reportLinks[task.task_id] && <div className="flex flex-wrap gap-4 text-sm"><a className="text-cyan-300 underline" href={reportLinks[task.task_id].index_url} target="_blank" rel="noreferrer">查看 HTML 报告</a><a className="text-cyan-300 underline" href={reportLinks[task.task_id].markdown_url} target="_blank" rel="noreferrer">查看 Markdown 报告</a></div>}</section>)}
       {answers.data?.map(answer => <section className={`${panel} space-y-4`} key={answer.answer_id}><h2 className="font-medium">{answer.query}</h2><p className="text-xs text-zinc-400">知识库 v{answer.kb_version} · {answer.is_current ? '查询时批准有效' : '明确指定的历史版本'} · {answer.evidence_status === 'grounded' ? '有原文摘录' : '证据不足'}</p><p className="text-sm">{answer.text}</p>{answer.citations.map((c, i) => <blockquote key={i} className="border-l-2 border-cyan-300/40 pl-4 text-sm leading-7 text-zinc-300"><p>{c.quote}</p><p className="mt-2 text-xs text-zinc-500">{c.title || documents.data?.find(d => d.document_id === c.document_id && d.version === c.version)?.title || c.document_id} · v{c.version} · 第 {c.locator.value} 段</p></blockquote>)}</section>)}

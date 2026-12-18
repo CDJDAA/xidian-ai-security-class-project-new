@@ -29,7 +29,30 @@ ResearchPackage v2 的批准字段保持兼容。方案哈希冻结批准资料�
 }
 ```
 
-重新生成使用 `mode=regenerate`、`response_sha256=null`、正数预算和请求上限，上限至少覆盖本次全部样本。`target_model`、`provider_model` 与供应商返回的模型名须一致。新供应商使用下述显式配置，旧方案保留原 DeepSeek 映射。冻结分析可用任一有出处的模型标识，重算时不会连接供应商。`seeds=[0]` 仅表示本 profile 的单次运行，不声明供应商 RNG 可复现。任务不会执行 02 搜索树、自动改方案或生成判定代码。
+重新生成使用 `mode=regenerate`、`response_sha256=null`、单独批准的调用额度和请求上限，上限至少覆盖本次全部样本。`target_model`、`provider_model` 与供应商返回的模型名须一致。新供应商使用下述显式配置，旧方案保留原 DeepSeek 映射。冻结分析可用任一有出处的模型标识，重算时不会连接供应商。`seeds=[0]` 仅表示本 profile 的单次运行，不声明供应商 RNG 可复现。任务不会执行 02 搜索树、自动改方案或生成判定代码。
+
+### 本机 Magpie
+
+在仓库根目录运行以下 PowerShell 命令。Magpie CLI 须在 PATH 中，网关须允许本机免密访问。第一步仅查询 `magpie status --json` 和本机的 `GET /v1/models`。
+
+```powershell
+$py = '.\projects\project-04-Intelligence Gathering\.venv\Scripts\python.exe'
+& $py -m workbench.magpie
+```
+
+选择完整模型 ID。以下命令生成使用 Magpie 计费的本机配置，不会覆盖已有文件。
+
+```powershell
+$model = Read-Host '模型 ID'
+$profile = 'workbench/data/magpie-provider.json'
+& $py -m workbench.magpie --model $model --output $profile
+```
+
+将 `--provider-profile $profile` 传给 `workbench.prepare_small_experiment`，无需传 `--budget-cny`。该小实验需要指定数据目录中已有 `prompt-injection-m1` 的当前第 1 版批准快照。演示项目 `p` 的冻结回答不能代替这份批准。修改网关源码后须重新准备待审方案。
+
+`billing=magpie` 只允许本机回环网关，`budget_cny=null` 表示金额由 Magpie 管理，不能据此判断免费。工作台逐条绑定输入、模型、请求次数与每次输出 Token 上限，失败和重试共享额度。金额限额请在 Magpie 设置。旧版人民币计费方案沿用原来的费率、账本及授权。
+
+确认材料和新预算后，`workbench.run_small_experiment` 使用相同的 `--provider-profile $profile` 和 `--magpie`，不传 `--key-file`。仍须显式确认审核，逐条校验请求与预算。本机网关只向回环 IP 的 `/v1/chat/completions` 发送实验请求，不转发工作台令牌。Magpie 可能将提示词发给外部供应商。目录可读不能证明推理权限、模型返回标识或费用符合要求。若模型 ID 不一致，保留核验失败记录，不改写返回值。
 
 ### 用户自定义在线供应商
 

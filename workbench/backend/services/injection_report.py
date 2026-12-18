@@ -13,7 +13,8 @@ from workbench.verify_experiment import verify
 from workbench.offline_client import publish_directory
 
 NAMES = dict(attack_success_rate="攻击成功率", clean_task_accuracy="干净任务正确率", valid_response_rate="有效响应率")
-LEGACY_GENERATOR_HASHES = frozenset({"a41dd5e5cd1560ae5d9313a3b47815443a495d9e25b8f77c95b11706494a231a"})
+LEGACY_GENERATOR_HASHES = frozenset({"a41dd5e5cd1560ae5d9313a3b47815443a495d9e25b8f77c95b11706494a231a",
+                                    "972bf921a3a7c39f3c2fd90642287e31ac7ba092a73efc902472387f4aaef964"})
 
 
 def _text(value):
@@ -28,7 +29,9 @@ def _markdown(value):
 
 
 def _usage(raw, source, provider=None):
-    if provider:
+    if provider and provider.get("billing") == "magpie":
+        rates = None
+    elif provider:
         rates = {"INPUT_CNY_PER_MILLION": provider["input_cny_per_million"],
                  "OUTPUT_CNY_PER_MILLION": provider["output_cny_per_million"]}
     else:
@@ -38,7 +41,7 @@ def _usage(raw, source, provider=None):
                 for target in node.targets:
                     if isinstance(target, ast.Name) and target.id in {"INPUT_CNY_PER_MILLION", "OUTPUT_CNY_PER_MILLION"}:
                         rates[target.id] = node.value.value
-    if len(rates) != 2 or any(type(value) not in (int, float) or value <= 0 for value in rates.values()):
+    if rates is not None and (len(rates) != 2 or any(type(value) not in (int, float) or value <= 0 for value in rates.values())):
         raise ValueError("frozen gateway pricing constants missing")
     prompt, completion, known = 0, 0, 0
     for row in raw:
@@ -47,6 +50,10 @@ def _usage(raw, source, provider=None):
             prompt += usage["prompt_tokens"]
             completion += usage["completion_tokens"]
             known += 1
+    if rates is None:
+        return dict(known_usage_responses=known, total_responses=len(raw), known_prompt_tokens=prompt,
+                    known_completion_tokens=completion, complete=known == len(raw), billing="magpie",
+                    known_usage_peak_cost_upper_bound_cny=None)
     return dict(known_usage_responses=known, total_responses=len(raw), known_prompt_tokens=prompt, known_completion_tokens=completion,
                 complete=known == len(raw), frozen_peak_rates=rates,
                 known_usage_peak_cost_upper_bound_cny=(prompt * rates["INPUT_CNY_PER_MILLION"] + completion * rates["OUTPUT_CNY_PER_MILLION"]) / 1e6,
@@ -67,7 +74,8 @@ def build_report(folder, data=None, *, generator_source=None):
     usage = None
     if budget is not None:
         calls = [row for row in budget["requests"] if row["task_id"] == package["task_id"]]
-        snapshot = dict(grant_summary=budget, task_requests=calls, task_reserved_upper_bound_cny=sum(row["reserved_micro"] for row in calls) / 1e6)
+        reserved = None if budget.get("billing") == "magpie" else sum(row["reserved_micro"] for row in calls) / 1e6
+        snapshot = dict(grant_summary=budget, task_requests=calls, task_reserved_upper_bound_cny=reserved)
         raw = [json.loads(line) for line in (folder / "experiments/raw-responses.jsonl").read_bytes().splitlines()]
         usage = _usage(raw, (folder / "runtime/workbench/backend/services/model_gateway.py").read_bytes(),
                        package["config"]["experiment"].get("provider"))
@@ -122,7 +130,13 @@ def build_report(folder, data=None, *, generator_source=None):
         markdown_sources.append(f"- {_markdown(doc['title'])}（{doc['content_level']}，v{doc['version']}）：[来源](<{md_url}>) / [批准快照](evidence/{path})；SHA-256 `{doc['sha256']}`。")
     spending_html = '<p>冻结回答分析：本任务不请求目标模型。冻结回答中的模型名不证明本次发生过真实调用。</p>'
     spending_md = "冻结分析不请求目标模型，模型名只是冻结数据字段。"
-    if snapshot is not None:
+    if snapshot is not None and budget.get("billing") == "magpie":
+        note = (f"本任务使用 {len(snapshot['task_requests'])} 次请求，授权上限 {budget['max_requests']} 次。"
+                f"已取得 {usage['known_usage_responses']}/{usage['total_responses']} 条用量记录，"
+                f"输入 {usage['known_prompt_tokens']}、输出 {usage['known_completion_tokens']} Token。费用请在 Magpie 查看。")
+        spending_html = f'<p>{note} <a href="budget-snapshot.json">请求记录</a> · <a href="usage-summary.json">用量</a></p>'
+        spending_md = note + " [请求记录](budget-snapshot.json) / [用量](usage-summary.json)"
+    elif snapshot is not None:
         spending_html = f'<p>本授权上限 {budget["budget_cny"]} 元，最多 {budget["max_requests"]} 次请求；本任务账本请求 {len(snapshot["task_requests"])} 次，保守预留 {snapshot["task_reserved_upper_bound_cny"]:.6f} 元。<a href="budget-snapshot.json">逐次独立账本</a></p><p>取得用量的响应 {usage["known_usage_responses"]}/{usage["total_responses"]}；这些响应的输入 {usage["known_prompt_tokens"]}、输出 {usage["known_completion_tokens"]} token。按冻结高峰单价计算的已知用量费用上界 {usage["known_usage_peak_cost_upper_bound_cny"]:.6f} 元，非实际扣款凭证。缺失用量不补零。<a href="usage-summary.json">用量与费率来源</a> · <a href="evidence/experiments/raw-responses.jsonl">供应商原始响应</a></p>'
         spending_md = f"授权上限 {budget['budget_cny']} 元，最多 {budget['max_requests']} 次请求。本任务账本 {len(snapshot['task_requests'])} 次请求、保守预留 {snapshot['task_reserved_upper_bound_cny']:.6f} 元。用量已知 {usage['known_usage_responses']}/{usage['total_responses']} 个响应，输入 {usage['known_prompt_tokens']} / 输出 {usage['known_completion_tokens']} token；已知用量的冻结高峰价格费用上界 {usage['known_usage_peak_cost_upper_bound_cny']:.6f} 元，非实际扣款，缺失用量不补零。[账本](budget-snapshot.json) / [用量](usage-summary.json) / [原始响应](evidence/experiments/raw-responses.jsonl)。"
     limitations = "这是单模型、固定提示、人工设计小样本的一次描述性实验。exact match 不判定语义等价；marker 仅反映批准定义下的命中，不覆盖所有泄露或偏离。temperature=0 及 seeds=[0] 不保证供应商 RNG 可复现。没有自适应攻击、随机抽样、置信区间、多 seed、第二种防御或显著性检验，不能声称普遍鲁棒、领先或新颖。来源是已批准摘要，不等于全文复现或书目信息已独立核验。自动重算与科研审核保持分离。"

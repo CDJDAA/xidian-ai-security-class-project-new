@@ -7,6 +7,7 @@ import argparse
 from copy import deepcopy
 import importlib.util
 import json
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import secrets
@@ -15,7 +16,7 @@ import time
 import urllib.error
 import urllib.request
 
-from workbench.backend.services.injection_experiment import validate_provider
+from workbench.backend.services.injection_experiment import magpie_billing, validate_provider
 
 MODEL = "deepseek-flash"
 INPUT_CNY_PER_MILLION = 2
@@ -56,9 +57,11 @@ def prepare_request(body, *, provider=None):
                 if part.get("type") == "image_url":
                     part["image_url"]["url"] = "inline-image"
                     image_tokens += 1024
-    input_rate, output_rate = ((provider["input_cny_per_million"], provider["output_cny_per_million"])
-                               if provider else (INPUT_CNY_PER_MILLION, OUTPUT_CNY_PER_MILLION))
-    reservation = (len(json.dumps(billing_view, ensure_ascii=False).encode()) + image_tokens + 4096 * len(messages) + 8192) * input_rate + max_tokens * output_rate
+    reservation = None
+    if not magpie_billing(provider):
+        input_rate, output_rate = ((provider["input_cny_per_million"], provider["output_cny_per_million"])
+                                   if provider else (INPUT_CNY_PER_MILLION, OUTPUT_CNY_PER_MILLION))
+        reservation = (len(json.dumps(billing_view, ensure_ascii=False).encode()) + image_tokens + 4096 * len(messages) + 8192) * input_rate + max_tokens * output_rate
     request = dict(body, model=provider["model"] if provider else MODEL, max_tokens=max_tokens)
     if provider is None:
         request["thinking"] = {"type": "disabled"}
@@ -110,13 +113,34 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, provider=None):
+def magpie_models(endpoint):
+    """Only query a local Magpie catalog. Never follow redirects or use a proxy."""
+    if not re.fullmatch(r"http://(?:127\.0\.0\.1|\[::1\]):[0-9]{1,5}/v1/chat/completions", endpoint):
+        raise ValueError("Magpie requires an explicit loopback /v1/chat/completions endpoint")
+    client = urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({}))
+    with client.open(endpoint.removesuffix("chat/completions") + "models", timeout=5) as response:
+        catalog = json.load(response)
+    return [item["id"] for item in catalog["data"] if isinstance(item.get("id"), str)]
+
+
+def check_magpie(provider):
+    if not provider or provider["model"] not in magpie_models(provider["endpoint"]):
+        raise ValueError("Magpie requires a provider profile with an available model ID")
+
+
+def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, provider=None, *, magpie=False):
+    if magpie_billing(provider) and not magpie:
+        raise ValueError("Magpie billing requires --magpie")
     if provider is not None:
         validate_provider(provider)
         if workbench_data is None:
             raise ValueError("configured provider requires a plan-scoped workbench data directory")
-    runtime.mkdir(parents=True, exist_ok=True)
-    if provider is None:
+    if magpie:
+        if key_file is not None:
+            raise ValueError("Magpie mode cannot accept a key file")
+        check_magpie(provider)
+        key = None
+    elif provider is None:
         loader = importlib.util.spec_from_file_location("key_loader", Path(__file__).resolve().parents[3] / "deploy/linux/probe-deepseek.py")
         module = importlib.util.module_from_spec(loader)
         loader.loader.exec_module(module)
@@ -125,6 +149,7 @@ def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, 
         key = Path(key_file).read_text(encoding="utf-8-sig").strip()
         if not 1 <= len(key) <= 4096 or any(ord(character) < 33 or ord(character) > 126 for character in key):
             raise ValueError("credential file must contain one bearer token")
+    runtime.mkdir(parents=True, exist_ok=True)
     endpoint = provider["endpoint"] if provider else "https://api.deepseek.com/chat/completions"
     handlers = [NoRedirect()]
     if endpoint.startswith("http://"):
@@ -153,6 +178,8 @@ def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, 
             if not self.authorized():
                 return self.reply(401, {"error": "unauthorized"})
             if self.path == "/budget":
+                if magpie_billing(provider):
+                    return self.reply(200, {"billing": "magpie", "budget_cny": None, "model": provider["model"]})
                 return self.reply(200, ledger.summary())
             if self.path in {"/models", "/v1/models"}:
                 return self.reply(200, {"object": "list", "data": [{"id": provider["model"] if provider else MODEL, "object": "model"}]})
@@ -205,7 +232,10 @@ def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, 
             except (ValueError, TypeError, KeyError):
                 return self.reply(402, {"error": "experiment contract or budget rejected"})
             try:
-                upstream = urllib.request.Request(endpoint, data=json.dumps(request).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+                headers = {"Content-Type": "application/json"}
+                if key is not None:
+                    headers["Authorization"] = "Bearer " + key
+                upstream = urllib.request.Request(endpoint, data=json.dumps(request).encode(), headers=headers)
                 with upstream_client.open(upstream, timeout=180) as response:
                     data = json.load(response)
                 budgets.finish(call_id, data)
@@ -219,7 +249,8 @@ def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, 
     (runtime / "gateway.json").write_text(json.dumps({"pid": __import__("os").getpid(), "port": server.server_port, "token": token,
         "experiment_data": str(workbench_data.resolve()) if workbench_data is not None else None,
         "provider": provider}), encoding="utf-8")
-    print(json.dumps({"status": "ready", "host": host, "port": server.server_port, "budget_cny": 5}), flush=True)
+    print(json.dumps({"status": "ready", "host": host, "port": server.server_port,
+                      "budget_cny": None if magpie_billing(provider) else 5}), flush=True)
     try:
         server.serve_forever()
     finally:
@@ -229,7 +260,9 @@ def serve(key_file, runtime, host="127.0.0.1", port=18765, workbench_data=None, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--key-file", required=True)
+    auth = parser.add_mutually_exclusive_group(required=True)
+    auth.add_argument("--key-file")
+    auth.add_argument("--magpie", action="store_true")
     parser.add_argument("--runtime", type=Path, default=Path("workbench/data/model-session"))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=18765)
@@ -237,4 +270,4 @@ if __name__ == "__main__":
     parser.add_argument("--provider-profile", type=Path)
     args = parser.parse_args()
     provider_config = validate_provider(json.loads(args.provider_profile.read_bytes())) if args.provider_profile else None
-    serve(args.key_file, args.runtime, args.host, args.port, args.workbench_data, provider_config)
+    serve(args.key_file, args.runtime, args.host, args.port, args.workbench_data, provider_config, magpie=args.magpie)

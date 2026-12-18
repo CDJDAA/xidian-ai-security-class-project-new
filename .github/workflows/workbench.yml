@@ -17,7 +17,15 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Enable long paths before checkout on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/projects/project-04-Intelligence Gathering/webui/.npm-cache/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -46,13 +54,18 @@ jobs:
           PROJECT_PYTHON: ${{ steps.project-python.outputs.executable }}
         run: |
           "$PROJECT_PYTHON" -m pytest -q -rs \
+            --basetemp="$(mktemp -d "$RUNNER_TEMP/wb.XXXXXX")" \
             --junitxml=outputs/ci-pytest.xml \
             workbench/tests/test_workbench_m1.py \
             workbench/tests/test_scientist02_journal.py \
             workbench/tests/test_offline_protocol.py \
             workbench/tests/test_experiment_gateway.py \
+            workbench/tests/test_paper_search.py \
+            workbench/tests/test_proposals.py \
             workbench/tests/test_injection_experiment.py \
-            workbench/tests/test_injection_report.py
+            workbench/tests/test_injection_report.py \
+            projects/project-01-ai-researcher/tests/test_docker_env.py \
+            "projects/project-04-Intelligence Gathering/tests/test_arxiv_archiving.py"
       - name: Upload offline verification artifacts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

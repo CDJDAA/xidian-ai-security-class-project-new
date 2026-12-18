@@ -16,13 +16,14 @@ from executor.protocol import canonical, digest
 from workbench.backend.api.app import create_app
 from workbench.backend.services.experiment_budget import ExperimentBudgets
 from workbench.backend.services.injection_experiment import source_hash, validate_inputs, validate_provider
+from workbench.backend.services.model_gateway import check_magpie
 from workbench.backend.services.research_package import plan_hash
 from workbench.backend.store import Store, TERMINAL
 from workbench.verify_experiment import verify
 from workbench.worker import Worker, worker_lock
 
 
-def run(review, output, data, key_file, *, apply_confirmed_approval=False, provider_profile=None):
+def run(review, output, data, key_file, *, apply_confirmed_approval=False, provider_profile=None, magpie=False):
     if not apply_confirmed_approval:
         raise ValueError("explicit approval of the exact review package and new budget is required")
     review, output = Path(review).resolve(), Path(output).resolve()
@@ -38,6 +39,14 @@ def run(review, output, data, key_file, *, apply_confirmed_approval=False, provi
     if provider != plan["config"]["experiment"].get("provider"):
         raise ValueError("local gateway configuration differs from the approved provider")
     validate_inputs(plan, dict(dataset=dataset, responses=None))
+    if provider and provider.get("billing") == "magpie" and not magpie:
+        raise ValueError("Magpie billing requires --magpie")
+    if magpie:
+        if key_file is not None:
+            raise ValueError("Magpie mode cannot accept a key file")
+        check_magpie(provider)
+    elif not key_file:
+        raise ValueError("a key file is required outside Magpie mode")
     store = Store(data)
     if store.outstanding():
         raise ValueError("existing task must be reconciled before starting a new paid experiment")
@@ -79,8 +88,9 @@ def run(review, output, data, key_file, *, apply_confirmed_approval=False, provi
                     reservation.bind(("127.0.0.1", 0))
                     gateway_port = reservation.getsockname()[1]
                 gateway_stream = (output / "gateway.log").open("wb")
-                gateway_args = [sys.executable, "-m", "workbench.backend.services.model_gateway", "--key-file", str(Path(key_file).resolve()),
+                gateway_args = [sys.executable, "-m", "workbench.backend.services.model_gateway",
                     "--runtime", str(runtime), "--port", str(gateway_port), "--workbench-data", str(store.root)]
+                gateway_args.extend(["--magpie"] if magpie else ["--key-file", str(Path(key_file).resolve())])
                 if provider is not None:
                     frozen_profile = runtime / "provider-profile.json"
                     frozen_profile.write_bytes(canonical(provider))
@@ -160,9 +170,12 @@ if __name__ == "__main__":
     parser.add_argument("review", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--data", type=Path, default=Path("workbench/data"))
-    parser.add_argument("--key-file", type=Path, required=True)
+    auth = parser.add_mutually_exclusive_group(required=True)
+    auth.add_argument("--key-file", type=Path)
+    auth.add_argument("--magpie", action="store_true")
     parser.add_argument("--provider-profile", type=Path)
     parser.add_argument("--apply-confirmed-approval", action="store_true")
     args = parser.parse_args()
     print(canonical(run(args.review, args.output, args.data, args.key_file,
-                        apply_confirmed_approval=args.apply_confirmed_approval, provider_profile=args.provider_profile)).decode())
+                        apply_confirmed_approval=args.apply_confirmed_approval, provider_profile=args.provider_profile,
+                        magpie=args.magpie)).decode())
