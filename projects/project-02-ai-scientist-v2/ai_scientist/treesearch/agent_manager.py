@@ -146,21 +146,35 @@ class AgentManager:
             3: "creative_research",
             4: "ablation_studies",
         }
+        fixed_local_data = getattr(getattr(cfg, "experiment", None), "fixed_local_data", False)
+        baseline_data_goal = (
+            "Reuse the fixed local dataset and the comparison controls in the experiment plan."
+            if fixed_local_data
+            else (
+                "Introduce TWO more new datasets from HuggingFace test the model. "
+                "Try very hard to think what Huggingface datasets can be used here for testing."
+            )
+        )
+        research_data_goal = (
+            "Use only the fixed local dataset and preserve the comparison controls."
+            if fixed_local_data
+            else "MAKE SURE you use THREE HuggingFace dataset in total to test your models"
+        )
         self.main_stage_goals: Dict[int, str] = {
             1: """
                 - Focus on getting basic working implementation
                 - Use a simple dataset
                 - Aim for basic functional correctness
                 - If you are given \"Code To Use\", you can directly use it as a starting point.""",
-            2: """
+            2: f"""
                 - Change hyperparameters such as learning rate, number of epochs, batch size, etc. to improve the performance
                 - DO NOT change the model architecture from the previous stage
-                - Introduce TWO more new datasets from HuggingFace test the model. Try very hard to think what Huggingface datasets can be used here for testing.""",
-            3: """
+                - {baseline_data_goal}""",
+            3: f"""
                 - Explore novel improvements
                 - Come up with experiments to reveal new insights
                 - Be creative and think outside the box
-                - MAKE SURE you use THREE HuggingFace dataset in total to test your models""",
+                - {research_data_goal}""",
             4: """
                 - Conduct systematic component analysis that reveals the contribution of each part
                 - Use the same datasets you used from the previous stage""",
@@ -216,7 +230,8 @@ Your research idea:\n\n
     def _curate_task_desc(self, stage: Stage) -> str:
         task_desc = self._get_task_desc_str()
 
-        if stage.name.startswith("3_"):
+        # Dataset and method constraints apply to the initial implementation too.
+        if "Experiments" in self.task_desc:
             if isinstance(self.task_desc["Experiments"], list):
                 if isinstance(self.task_desc["Experiments"][0], str):
                     experiment_str = "\n".join(self.task_desc["Experiments"])
@@ -235,7 +250,7 @@ Your research idea:\n\n
                     f"Experiments is not a list or string: {self.task_desc['Experiments']}"
                 )
             task_desc += "Experiment Plan: " + experiment_str + "\n"
-        elif stage.name.startswith("4_"):
+        if "Risk Factors and Limitations" in self.task_desc:
             if isinstance(self.task_desc["Risk Factors and Limitations"], list):
                 risk_factors_str = "\n".join(
                     self.task_desc["Risk Factors and Limitations"]
@@ -416,7 +431,7 @@ Your research idea:\n\n
             print(
                 f"[green]Stage {stage.name} completed: reached max iterations[/green]"
             )
-            if stage.stage_number == 1:
+            if stage.stage_number == 1 and not journal.good_nodes:
                 # For initial stage, if it didn't even find a working implementation until max iterations,
                 # end gracefully and stop the experiment.
                 logger.error(
