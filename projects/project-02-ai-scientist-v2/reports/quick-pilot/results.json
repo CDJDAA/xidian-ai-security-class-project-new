@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "surrogate": "ResNet20",
+  "target": "MobileNetV2",
+  "epsilon": 0.03137254901960784,
+  "sample_indices": [
+    6363,
+    4598,
+    6881,
+    5560,
+    8307,
+    8330,
+    3591,
+    5782
+  ],
+  "rows": [
+    {
+      "budget": 20,
+      "method": "single_view",
+      "images": 8,
+      "target_clean_correct": 8,
+      "successful": 6,
+      "transfer_success_rate": 0.75,
+      "gradient_evaluations_per_image": 20,
+      "max_linf": 0.03137257695198059,
+      "seconds": 0.45232508800108917
+    },
+    {
+      "budget": 20,
+      "method": "two_view",
+      "images": 8,
+      "target_clean_correct": 8,
+      "successful": 6,
+      "transfer_success_rate": 0.75,
+      "gradient_evaluations_per_image": 20,
+      "max_linf": 0.03137257695198059,
+      "seconds": 0.4763002139952732
+    },
+    {
+      "budget": 40,
+      "method": "single_view",
+      "images": 8,
+      "target_clean_correct": 8,
+      "successful": 6,
+      "transfer_success_rate": 0.75,
+      "gradient_evaluations_per_image": 40,
+      "max_linf": 0.03137257695198059,
+      "seconds": 0.7932883380053681
+    },
+    {
+      "budget": 40,
+      "method": "two_view",
+      "images": 8,
+      "target_clean_correct": 8,
+      "successful": 7,
+      "transfer_success_rate": 0.875,
+      "gradient_evaluations_per_image": 40,
+      "max_linf": 0.03137257695198059,
+      "seconds": 0.9087631189977401
+    }
+  ]
+}
