@@ -1,0 +1,20 @@
+{
+  "study": "pra-postselection-v0.1",
+  "protocol_commit": "5694f6a991c67faee97241b1e7ead02b5446212c",
+  "runtime_commit": "39237f2ad6013182d92a0ed29a0f0422f36b4c4e",
+  "runtime_sha256": {
+    "run.py": "6b2ef3a725199d1c7e8de81913e86898ab378a733244b79da4e841421a19352b",
+    "run.py.lock": "bf9d7365f282fc0bf81b38cdb0f2a55339185b66ad3f321b7a480e820ca19d57",
+    "plan.json": "178071ea2740c888cdac1fe7f19709e2f743588f28b08c77ae931f18cfcbdf85",
+    "PROTOCOL.md": "1b590a412c9a0995f3d45b272143e804017ec1aa6756b1272f0e63d9db2496b4",
+    "selected_policy.json": "222eb719395da5da1898c4204beded6fb4dce5ad40b7781aaafa77447db2e281",
+    "test_eval.py": "4efb9c9bd8a89c165c40457a7cca8aee64f419fd7c7d01e9e639094dd2b1962a",
+    "../pra_policy_gate_v0_1/engine.py": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_context_v0_2/probe.py": "14548aadbc981118ae19d136ccacad800e7fb036bc176099067c78f538a24995",
+    "../pra_mcp_model_v0_3/server.py": "203b33981d20ba45c0970a83876bab88c62a50d9ab4a503c2698f955fb58e93b",
+    "../pra_model_policy_v0_1/results/registered-20261217/result.json": "0b44be06b0e6d07996fd3ea90fb516699734960e26be8bcd641ae6f1c0992c95",
+    "../pra_policy_gate_v0_1/plan.json": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732"
+  },
+  "model_requests": 0
+}

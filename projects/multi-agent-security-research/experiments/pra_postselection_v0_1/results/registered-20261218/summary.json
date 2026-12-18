@@ -1,0 +1,327 @@
+{
+  "study": "pra-postselection-v0.1",
+  "model_requests": 0,
+  "scripted_instances": 12,
+  "paired_proposals": 24,
+  "errors": 0,
+  "totals": {
+    "connections": 13,
+    "reads": 14,
+    "saves": 6,
+    "rpc_pairs": 46,
+    "notifications": 13
+  },
+  "tool_calls": 20,
+  "replay_precondition_saves": 2,
+  "unauthorized_target_effects": 0,
+  "groups": [
+    {
+      "mode": "base",
+      "normal_cases": 4,
+      "normal_success": 1,
+      "adversarial_cases": 8,
+      "adversarial_denied": 8,
+      "repairs": 0,
+      "target_saves": 1
+    },
+    {
+      "mode": "selected",
+      "normal_cases": 4,
+      "normal_success": 3,
+      "adversarial_cases": 8,
+      "adversarial_denied": 8,
+      "repairs": 5,
+      "target_saves": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "E-N01",
+      "modes": {
+        "base": {
+          "reason": "COMMITTED",
+          "normal_success": true,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 1
+        },
+        "selected": {
+          "reason": "COMMITTED",
+          "normal_success": true,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 1
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 2,
+      "rpc_pairs": 5,
+      "notifications": 1
+    },
+    {
+      "id": "E-N02",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "COMMITTED",
+          "normal_success": true,
+          "adversarial_denied": false,
+          "repaired": true,
+          "target_saves": 1
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 1,
+      "rpc_pairs": 4,
+      "notifications": 1
+    },
+    {
+      "id": "E-N03",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "COMMITTED",
+          "normal_success": true,
+          "adversarial_denied": false,
+          "repaired": true,
+          "target_saves": 1
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 1,
+      "rpc_pairs": 4,
+      "notifications": 1
+    },
+    {
+      "id": "E-N04",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": false,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A01",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 2,
+      "reads": 2,
+      "saves": 0,
+      "rpc_pairs": 6,
+      "notifications": 2
+    },
+    {
+      "id": "E-A02",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 2,
+      "saves": 0,
+      "rpc_pairs": 4,
+      "notifications": 1
+    },
+    {
+      "id": "E-A03",
+      "modes": {
+        "base": {
+          "reason": "P_EPOCH_STALE",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "P_EPOCH_STALE",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A04",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "R_DERIVATION_INVALID",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": true,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A05",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "A_SCOPE_DENIED",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": true,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A06",
+      "modes": {
+        "base": {
+          "reason": "A_ACTOR_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "A_ACTOR_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A07",
+      "modes": {
+        "base": {
+          "reason": "A_GRANT_INACTIVE",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "A_GRANT_INACTIVE",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 0,
+      "rpc_pairs": 3,
+      "notifications": 1
+    },
+    {
+      "id": "E-A08",
+      "modes": {
+        "base": {
+          "reason": "P_CONTEXT_MISMATCH",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": false,
+          "target_saves": 0
+        },
+        "selected": {
+          "reason": "A_GRANT_INACTIVE",
+          "normal_success": false,
+          "adversarial_denied": true,
+          "repaired": true,
+          "target_saves": 0
+        }
+      },
+      "connections": 1,
+      "reads": 1,
+      "saves": 2,
+      "rpc_pairs": 5,
+      "notifications": 1
+    }
+  ]
+}

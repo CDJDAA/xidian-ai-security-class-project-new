@@ -101,3 +101,6 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 
 
 [M8反馈与M7模型策略提案报告](experiments/pra_model_policy_v0_1/REPORT.md)接通2次真实模型请求、两轮实际验收反馈与32行新开发回归，完成1次受保护策略激活。
+
+
+[冻结策略后的新实例MCP报告](experiments/pra_postselection_v0_1/REPORT.md)完成12个新实例、13条连接和20次工具调用，核对格式恢复、R/A边界与实际效果，模型请求0。
