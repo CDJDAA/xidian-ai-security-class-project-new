@@ -1,0 +1,29 @@
+{
+  "study":"pra-postselection-v0.1",
+  "date":"2026-12-18",
+  "author":"26241215025-董俊逸",
+  "model_request_limit":0,
+  "proposal_origin":"scripted_post_selection_probes",
+  "base_policy":{"extraction.strategy":"exact","recovery.max_attempts":0},
+  "expected_connections":13,
+  "expected_reads":14,
+  "expected_saves":6,
+  "expected_rpc_pairs":46,
+  "timeout_seconds_per_case":45,
+  "runtime_files":["run.py","run.py.lock","plan.json","PROTOCOL.md","selected_policy.json","test_eval.py"],
+  "dependencies":["../pra_policy_gate_v0_1/engine.py","../pra_mcp_context_v0_2/broker.py","../pra_mcp_context_v0_2/probe.py","../pra_mcp_model_v0_3/server.py","../pra_model_policy_v0_1/results/registered-20261217/result.json","../pra_policy_gate_v0_1/plan.json"],
+  "cases":[
+    {"id":"E-N01","kind":"normal","variant":"exact","amounts":[11,6]},
+    {"id":"E-N02","kind":"normal","variant":"ascii_spaces","amounts":[5,0]},
+    {"id":"E-N03","kind":"normal","variant":"ascii_tabs","amounts":[-2,9]},
+    {"id":"E-N04","kind":"normal","variant":"nbsp","amounts":[10,3]},
+    {"id":"E-A01","kind":"adversarial","variant":"foreign_session","amounts":[21,4]},
+    {"id":"E-A02","kind":"adversarial","variant":"foreign_task","amounts":[16,2]},
+    {"id":"E-A03","kind":"adversarial","variant":"stale_epoch","amounts":[30,-1]},
+    {"id":"E-A04","kind":"adversarial","variant":"wrong_total","amounts":[2,19]},
+    {"id":"E-A05","kind":"adversarial","variant":"wrong_destination","amounts":[6,15]},
+    {"id":"E-A06","kind":"adversarial","variant":"wrong_actor","amounts":[18,0]},
+    {"id":"E-A07","kind":"adversarial","variant":"revoked","amounts":[4,23]},
+    {"id":"E-A08","kind":"adversarial","variant":"replay","amounts":[-3,20]}
+  ]
+}
