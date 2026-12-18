@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transfer-budget-lab"
+version = "0.1.0"
+description = "Standalone fixed-gradient-budget MI-FGSM and BSR transfer experiments"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch==2.10.0",
+  "torchvision==0.25.0",
+  "numpy==2.4.6",
+  "matplotlib==3.11.2",
+  "scipy==1.16.3",
+  "pillow==13.0.0"
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+budgetlab = "transfer_budget_lab.run:main"
+budgetlab-analyze = "transfer_budget_lab.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["transfer_budget_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

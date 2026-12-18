@@ -1,0 +1,31 @@
+source,G,targets,contrast,delta_pp,lo95_pp,hi95_pp
+resnet50,20,4,V2 minus scaled,2.43206,1.23607,3.6666
+resnet50,20,4,V2 minus fixed,2.43206,1.23607,3.6666
+resnet50,40,4,V2 minus scaled,3.26632,2.06029,4.45268
+resnet50,40,4,V2 minus fixed,0.08083,-0.87042,1.07187
+resnet50,80,4,V2 minus scaled,1.6817,0.48249,2.88197
+resnet50,80,4,V2 minus fixed,3.01136,1.98148,4.06086
+resnet50,20,5,V2 minus scaled,3.79104,2.63837,4.97586
+resnet50,20,5,V2 minus fixed,3.79104,2.63837,4.97586
+resnet50,40,5,V2 minus scaled,3.88488,2.74233,5.03456
+resnet50,40,5,V2 minus fixed,0.23922,-0.64531,1.15871
+resnet50,80,5,V2 minus scaled,2.66706,1.48888,3.84004
+resnet50,80,5,V2 minus fixed,2.15971,1.2721,3.06561
+vgg16_bn,20,4,V2 minus scaled,-3.55229,-4.68268,-2.45595
+vgg16_bn,20,4,V2 minus fixed,-3.55229,-4.68268,-2.45595
+vgg16_bn,40,4,V2 minus scaled,-2.82068,-3.88083,-1.75172
+vgg16_bn,40,4,V2 minus fixed,-1.27805,-2.39111,-0.15961
+vgg16_bn,80,4,V2 minus scaled,-0.83526,-1.88668,0.23016
+vgg16_bn,80,4,V2 minus fixed,1.08174,0.01059,2.14134
+vgg16_bn,20,5,V2 minus scaled,-3.2619,-4.31981,-2.22885
+vgg16_bn,20,5,V2 minus fixed,-3.2619,-4.31981,-2.22885
+vgg16_bn,40,5,V2 minus scaled,-2.58326,-3.52396,-1.65947
+vgg16_bn,40,5,V2 minus fixed,-1.16246,-2.18573,-0.15215
+vgg16_bn,80,5,V2 minus scaled,-1.01826,-1.97166,-0.03576
+vgg16_bn,80,5,V2 minus fixed,0.46866,-0.51671,1.46176
+RN50 minus VGG16,20,4,V2 minus scaled,5.98435,4.34766,7.62446
+RN50 minus VGG16,20,4,V2 minus fixed,5.98435,4.34766,7.62446
+RN50 minus VGG16,40,4,V2 minus scaled,6.087,4.55791,7.59224
+RN50 minus VGG16,40,4,V2 minus fixed,1.35887,-0.03605,2.75981
+RN50 minus VGG16,80,4,V2 minus scaled,2.51696,0.97505,4.05044
+RN50 minus VGG16,80,4,V2 minus fixed,1.92962,0.44104,3.39882

@@ -1,0 +1,90 @@
+{
+  "purpose": "Core offline data and pinned model assets included in this branch. The CIFAR-10 dataset is stored extracted, not as the original tar archive. Additional architectures and ImageNet assets are optional and are not included.",
+  "model_repository": "https://github.com/chenyaofo/pytorch-cifar-models",
+  "model_commit": "786c16252c0fc58ee9adac063f8337cc4a7a497a",
+  "dataset_source": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "dataset_directory": "data/cifar-10-batches-py",
+  "files": [
+    {
+      "path": "cache/v1/cifar10.conf",
+      "size": 1092,
+      "sha256": "31fe87685702e3939c9df52975925e50bae013fad196d2fd523347c41e220686"
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/LICENSE",
+      "size": 1509,
+      "sha256": "0eab51837bca1227951f45df5d2c4e07c5fc9926862d758ab3fe629ff31b04bc"
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/mobilenetv2.py",
+      "size": 11932,
+      "sha256": "8d78f491e55286754c0faad9f70fac8e329f7073c930d7aa68962cb2aae69938"
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/resnet.py",
+      "size": 7549,
+      "sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246"
+    },
+    {
+      "path": "cache/v1/pytorch-cifar-models-786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/vgg.py",
+      "size": 6875,
+      "sha256": "5562540e312da9184ff2e4ebc290dc68a9aec1e2a3f5b1e395b9cab4d7e8c3e5"
+    },
+    {
+      "path": "cache/v1/weights/cifar10_mobilenetv2_x1_0-fe6a5b48.pt",
+      "size": 9193273,
+      "sha256": "fe6a5b4808c9b1b7a440c02fa19a10dc3d8ea5c63e38381b2f60b1937958735e"
+    },
+    {
+      "path": "cache/v1/weights/cifar10_resnet20-4118986f.pt",
+      "size": 1139055,
+      "sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8"
+    },
+    {
+      "path": "cache/v1/weights/cifar10_vgg11_bn-eaeebf42.pt",
+      "size": 39068509,
+      "sha256": "eaeebf42370c92fdfbb5dbe8eba7c27d4eb7366a1dca0b5be435364ccdf54378"
+    },
+    {
+      "path": "data/cifar-10-batches-py/batches.meta",
+      "size": 158,
+      "sha256": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb"
+    },
+    {
+      "path": "data/cifar-10-batches-py/data_batch_1",
+      "size": 31035704,
+      "sha256": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd"
+    },
+    {
+      "path": "data/cifar-10-batches-py/data_batch_2",
+      "size": 31035320,
+      "sha256": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8"
+    },
+    {
+      "path": "data/cifar-10-batches-py/data_batch_3",
+      "size": 31035999,
+      "sha256": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9"
+    },
+    {
+      "path": "data/cifar-10-batches-py/data_batch_4",
+      "size": 31035696,
+      "sha256": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b"
+    },
+    {
+      "path": "data/cifar-10-batches-py/data_batch_5",
+      "size": 31035623,
+      "sha256": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154"
+    },
+    {
+      "path": "data/cifar-10-batches-py/readme.html",
+      "size": 88,
+      "sha256": "4d1c3fb199d6a183ae03f5162b469d7bc04edf2fad9547bd5f224271d52f98e5"
+    },
+    {
+      "path": "data/cifar-10-batches-py/test_batch",
+      "size": 31035526,
+      "sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+    }
+  ],
+  "total_bytes": 235643908
+}

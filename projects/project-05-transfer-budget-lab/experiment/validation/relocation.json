@@ -1,0 +1,10 @@
+{
+  "archive_relocated": true,
+  "all_package_and_asset_hashes_verified": true,
+  "namespace_imported_from_relocated_root": true,
+  "default_config_and_1000_selection_loaded": true,
+  "offline_tar_extraction_and_dataset_integrity_verified": true,
+  "legacy_source_imports": false,
+  "cuda_disabled": true,
+  "new_experiment_started": false
+}

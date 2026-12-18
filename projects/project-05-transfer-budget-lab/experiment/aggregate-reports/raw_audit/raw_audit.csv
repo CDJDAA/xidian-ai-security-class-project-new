@@ -1,0 +1,10 @@
+experiment,rows,metrics_checked,max_abs_error
+imagenet_resnet50_n1000_preds,30,270,0.0
+imagenet_vgg16_bn_n1000_preds,21,189,0.0
+exp1_resnet20,72000,24,1.1102230246251565e-16
+exp1_vgg11,96000,32,1.1102230246251565e-16
+v1_crossover_manual_01,112000,56,1.1102230246251565e-16
+vgg_source_expandG.json_01,60000,36,1.1102230246251565e-16
+vgg_source_expandG.json_02,40000,24,1.1102230246251565e-16
+vgg_source_expandG.json_03,30000,18,1.1102230246251565e-16
+vgg_source_full_01,256000,128,1.1102230246251565e-16

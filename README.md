@@ -2,7 +2,7 @@
 
 班级仓库：[CDJDAA/xidian-ai-security-class-project-new](https://github.com/CDJDAA/xidian-ai-security-class-project-new)。
 
-本课程目录包含四个基础项目，供同学选择开展源码阅读、复现、功能扩展与安全分析。前三个来自 GitHub 上游源码，第四个为本地整理的“Intelligence Gathering”。各项目独立安装和运行，共用课程仓库的分支与提交规范。
+本课程目录包含五个基础项目，供同学选择开展源码阅读、复现、功能扩展与安全分析。前三个来自 GitHub 上游源码，第四个为本地整理的“Intelligence Gathering”，第五个为独立的 Transfer Budget Lab 对抗样本迁移实验。各项目独立安装和运行，共用课程仓库的分支与提交规范。
 
 ## 项目选择
 
@@ -12,6 +12,7 @@
 | 02 | AI-Scientist-v2（SakanaAI） | 研究想法生成、实验树搜索与论文生成 | [README](projects/project-02-ai-scientist-v2/README.md) | [COURSE](projects/project-02-ai-scientist-v2/COURSE.md) |
 | 03 | DeepTutor（HKUDS） | 智能辅导、知识问答与学习代理 | [README](projects/project-03-deeptutor/README.md) | [COURSE](projects/project-03-deeptutor/COURSE.md) |
 | 04 | Intelligence Gathering | 多源采集、内容分析、知识库归档与研究想法生成 | [README](projects/project-04-Intelligence%20Gathering/README.md) | [COURSE](projects/project-04-Intelligence%20Gathering/COURSE.md) |
+| 05 | Transfer Budget Lab | MI-FGSM／BSR 对抗样本迁移攻击与统计分析 | [README](projects/project-05-transfer-budget-lab/README.md) | [COURSE](projects/project-05-transfer-budget-lab/COURSE.md) |
 
 ## 目录结构
 
@@ -23,7 +24,8 @@ xidian-ai-security-class-project/
     ├── project-01-ai-researcher/
     ├── project-02-ai-scientist-v2/
     ├── project-03-deeptutor/
-    └── project-04-Intelligence Gathering/
+    ├── project-04-Intelligence Gathering/
+    └── project-05-transfer-budget-lab/
 ```
 
 每个项目都包含中文使用 README.md 和课程任务 COURSE.md。README 按环境准备、依赖安装、模型配置、启动、首次演示与排错组织；整理前的说明保存在各项目 README.original.md。各自的依赖、示例与原始许可文件保存在对应目录内。
@@ -31,7 +33,7 @@ xidian-ai-security-class-project/
 ## 开始使用
 
 1. 选择一个项目，阅读其 README 与 COURSE.md，再进入该项目目录执行安装和启动命令。
-2. 四个项目分别创建环境，按各自要求配置模型服务与 API Key。
+2. 各项目分别创建环境，按各自要求配置依赖、模型服务或 API Key。
 3. 先运行小规模示例，记录环境和结果，再修改代码；本次目录整理不代表已完成运行验证。
 4. Intelligence Gathering 适合从本地资料处理与知识归档流程入手；基础启动见 [项目 04 快速开始](projects/project-04-Intelligence%20Gathering/README.md#快速开始)。
 5. AI-Scientist-v2 上游要求 Linux、NVIDIA GPU、CUDA 和 PyTorch，并会执行模型生成代码，应遵循其隔离运行说明。
@@ -138,4 +140,4 @@ PR 标题为 `[项目编号] 学号 - 姓名`，按自动显示的作业模板�
 
 AI-Researcher 有 182 个文件名为兼容 Windows 做了字符替换，当前目录未保留名称对照文件，可对照原始压缩包检查名称。文件内容未因此修改；按原名访问资源的代码可能需要适配。原始压缩包和上游 Git 元数据保存在本机课程目录旁的“课程项目下载备份”，不会随课程源码自动发布。
 
-Intelligence Gathering 以源码副本加入，已排除本地密钥、虚拟环境、生成数据、知识库、日志和旧发布目录；原始本地项目保留。本仓库发布课程源码与使用说明，尚未统一安装依赖或完成四个项目的运行验收。上传前已将发现的上游示例硬编码密钥改为环境变量读取或占位符，运行时请自行配置凭据。
+Intelligence Gathering 以源码副本加入，已排除本地密钥、虚拟环境、生成数据、知识库、日志和旧发布目录；原始本地项目保留。本仓库发布课程源码与使用说明，尚未统一安装依赖或完成五个项目的运行验收。上传前已将发现的上游示例硬编码密钥改为环境变量读取或占位符，运行时请自行配置凭据。

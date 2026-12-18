@@ -1,0 +1,42 @@
+{
+  "scope": "Standalone extraction validation; no new full GPU experiment",
+  "runtime": "Python 3.11.18, torch 2.10.0+cu126, torchvision 0.25.0+cu126, numpy 2.4.6, matplotlib 3.11.2, scipy 1.16.3",
+  "new_namespace": "transfer_budget_lab",
+  "legacy_imports_found": false,
+  "legacy_absolute_runtime_paths_found": false,
+  "cpu_tests": {
+    "functions_passed": 72,
+    "subtests_passed": 66,
+    "junit_cases": 138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "default_plan": {
+    "generation_jobs": 56,
+    "sample_view_gradients": 2080000
+  },
+  "offline_assets": {
+    "verified_files": 9,
+    "bytes": 219927865,
+    "official_archive_extracted_and_checked": true
+  },
+  "relocation": {
+    "archive_relocated": true,
+    "all_package_and_asset_hashes_verified": true,
+    "namespace_imported_from_relocated_root": true,
+    "default_config_and_1000_selection_loaded": true,
+    "offline_tar_extraction_and_dataset_integrity_verified": true,
+    "legacy_source_imports": false,
+    "cuda_disabled": true,
+    "new_experiment_started": false
+  },
+  "completed_example": {
+    "analysis_executed": true,
+    "model_inference_calls": 0,
+    "new_attacks": 0,
+    "api_calls": 0,
+    "generated_figure_pairs": 7
+  },
+  "validation_environment_note": "Validation reused installed numerical/PyTorch dependencies; no original project source imports are permitted or needed. The shared archives do not contain that environment."
+}

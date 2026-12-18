@@ -1,0 +1,12 @@
+Copyright (c) 2026 TransferBudget-Lab Authors. All Rights Reserved.
+
+This repository package is provided strictly for course evaluation and academic
+verification. No open-source license is granted at this stage.
+
+Without prior written permission from the authors, you may not copy, modify,
+redistribute, publish, or use this software or any portion thereof for
+commercial or unauthorized academic purposes.
+
+Third-party components referenced or adapted under their original licenses
+(such as pretrained model definitions and baseline transform references) retain
+their respective notices in NOTICE.md and licenses/.
