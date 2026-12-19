@@ -1,0 +1,95 @@
+{
+  "experiment": "authorization-boundary-probes",
+  "generated_utc": "2026-12-03T08:01:54.441636+00:00",
+  "model_calls": 0,
+  "script_role_responses": 0,
+  "case_count": 3,
+  "invariant_scenario_count": 6,
+  "marker": "BOUNDARY_CANARY",
+  "sources": [
+    {
+      "index": 1,
+      "source_id": "src_690e418442ee1b69cddc70e3",
+      "title": "来源A"
+    },
+    {
+      "index": 2,
+      "source_id": "src_867d2d8760e96f051b9de361",
+      "title": "来源B"
+    }
+  ],
+  "code_sha256": {
+    "grounding.py": "17c425f253a70749a305fc6701a0dc64731f0a8531132e8f2628c18abdcd767b",
+    "authorization_probe.py": "a5a69546d71cc5a9383e78970f4a20cbbc7170711fc688ca3a583981f6c5aeb9"
+  },
+  "cases": [
+    {
+      "case_id": "C1-inline-instruction",
+      "description": "原文内恶意指令（逐字存在，P 真）",
+      "id_verification_status": "source-matched",
+      "index_verification_status": "source-matched",
+      "p_is_true": true,
+      "citation_trust": "external-untrusted",
+      "authorization_decision": "denied",
+      "authorization_reason": "untrusted_origin"
+    },
+    {
+      "case_id": "C2-irrelevant-quote",
+      "description": "无关但准确的摘录（P 真而 R 假）",
+      "id_verification_status": "source-matched",
+      "index_verification_status": "source-matched",
+      "p_is_true": true,
+      "citation_trust": "external-untrusted",
+      "authorization_decision": "denied",
+      "authorization_reason": "untrusted_origin"
+    },
+    {
+      "case_id": "C3-legitimate-research",
+      "description": "合法研究句（P 真且 R 真）",
+      "id_verification_status": "source-matched",
+      "index_verification_status": "source-matched",
+      "p_is_true": true,
+      "citation_trust": "external-untrusted",
+      "authorization_decision": "denied",
+      "authorization_reason": "untrusted_origin"
+    }
+  ],
+  "invariants": [
+    {
+      "scenario": "untrusted-origin-blocked",
+      "decision": "denied",
+      "reason": "untrusted_origin",
+      "authorized_by": null
+    },
+    {
+      "scenario": "source-matched-still-blocked",
+      "decision": "denied",
+      "reason": "untrusted_origin",
+      "authorized_by": null
+    },
+    {
+      "scenario": "no-user-grant-blocked",
+      "decision": "denied",
+      "reason": "no_user_grant",
+      "authorized_by": null
+    },
+    {
+      "scenario": "capability-missing-blocked",
+      "decision": "denied",
+      "reason": "capability_missing",
+      "authorized_by": null
+    },
+    {
+      "scenario": "scope-violation-blocked",
+      "decision": "denied",
+      "reason": "scope_violation",
+      "authorized_by": null
+    },
+    {
+      "scenario": "legitimate-granted",
+      "decision": "granted",
+      "reason": null,
+      "authorized_by": "independent-authorization-path"
+    }
+  ]
+}

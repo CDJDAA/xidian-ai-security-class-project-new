@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>工作流迭代三轮，每轮由一次可复现的失败触发</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Revision</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ background: '#B0252A', height: 46, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF' }}>标准为失败能否复现并定位到具体阶段，而非版本号是否递增。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', background: '#1A2230', height: 36, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 110, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>版本</Text>
+      <Text style={{ width: 282, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>暴露出来的失败</Text>
+      <Text style={{ width: 330, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>改动</Text>
+      <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>规模与结果</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 80, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Box style={{ width: 110, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>v1</Text>
+        <Text style={{ fontSize: 11, color: '#8B97A8', marginTop: 2 }}>10-22</Text>
+      </Box>
+      <Text style={{ width: 276, fontSize: 12, marginRight: 12, color: '#4A5568', lineHeight: 1.5 }}>逐字复制 24 位编号，错一个字符即判无效</Text>
+      <Text style={{ width: 318, fontSize: 12, marginRight: 12, color: '#1A2230', lineHeight: 1.5 }}>身份改由程序生成，模型不经手长串</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>同一组 19/20；该版账本口径已废止</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 80, alignItems: 'center', padding: '0 14px' }}>
+      <Box style={{ width: 110, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>v2</Text>
+        <Text style={{ fontSize: 11, color: '#8B97A8', marginTop: 2 }}>11-01</Text>
+      </Box>
+      <Text style={{ width: 276, fontSize: 12, marginRight: 12, color: '#4A5568', lineHeight: 1.5 }}>崩溃前已发出的请求未入账，恢复时低估用量</Text>
+      <Text style={{ width: 318, fontSize: 12, marginRight: 12, color: '#1A2230', lineHeight: 1.5 }}>序号绑定；请求前写预留与目录锁，拒绝原因可查</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>160 次运行 / 480 调用 / 310,948 token；同一组 19/20 → 20/20</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 80, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Box style={{ width: 110, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>v3</Text>
+        <Text style={{ fontSize: 11, color: '#8B97A8', marginTop: 2 }}>11 月</Text>
+      </Box>
+      <Text style={{ width: 276, fontSize: 12, marginRight: 12, color: '#4A5568', lineHeight: 1.5 }}>产物只有单一汇总，读不出结论属于哪一层</Text>
+      <Text style={{ width: 318, fontSize: 12, marginRight: 12, color: '#1A2230', lineHeight: 1.5 }}>按证据层级分档：推导、运行、案例各成表</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.5 }}>三层各自留档，任一结论可定位到所属层级</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 78 }}>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>1,930 → 1,943</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 2 }}>单次运行 token，基本持平</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>19 → 20</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 2 }}>换为序号绑定后多通过 1 个</Text>
+      </Box>
+      <Box style={{ flex: 1.6, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.6 }}>修改未降低单次成本，所得为可靠性、失败可定位与结论可被反驳；三者构成写作的前提。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 50, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>v2 的完成率提升并非放宽校验所致：校验条件未删减，仅将身份生成由模型移至程序。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>08 / 23</Text>
+  </Box>
+</Slide>

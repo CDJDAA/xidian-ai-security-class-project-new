@@ -1,0 +1,13 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 250, height: 79, objectFit: 'contain' }} /></Box>
+  <Box style={{ height: '100%', flexDirection: 'row', alignItems: 'center', gap: 60, paddingTop: 60 }}>
+    <Text style={{ fontSize: 140, fontWeight: 'bold', color: '#B0252A', width: 250, textAlign: 'center' }}>03</Text>
+    <Box style={{ flex: 1, flexDirection: 'column' }}>
+      <Box style={{ height: 3, width: 100, background: '#B0252A', marginBottom: 26 }} />
+      <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#1A2230' }}>结论与后续计划</Text>
+      <Text style={{ fontSize: 19, color: '#4A5568', marginTop: 20 }}>三条机理结论 · 技术条件 · 中期要求对照与计划</Text>
+    </Box>
+  </Box>
+</Slide>

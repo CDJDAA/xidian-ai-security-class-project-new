@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>原理二：只有逐字命中，结论才被允许输出</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Principle 2</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 88, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 60, justifyContent: 'center', alignItems: 'center', width: '100%', flexDirection: 'column' }}>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>准入判据（五条全部成立才接受该条结论）</Text>
+      <Text style={{ fontSize: 15, color: '#FFFFFF', marginTop: 3, fontFamily: 'Consolas,monospace' }}>id ∈ registry ∧ 4≤|quote|≤1000 ∧ quote ⊑ text(id) ∧ claim = quote ∧ (id,quote) ∉ seen</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 8, height: 152, alignItems: 'stretch' }}>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '12px 10px', justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>门 1</Text><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>来源存在</Text><Text style={{ fontSize: 12, color: '#FFFFFF', textAlign: 'center' }}>unknown_source</Text></Box>
+      <Text style={{ fontSize: 20, color: '#B0252A', alignSelf: 'center' }}>›</Text>
+      <Box style={{ flex: 1, background: '#D97078', padding: '12px 10px', justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>门 2</Text><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>长度合法</Text><Text style={{ fontSize: 12, color: '#FFFFFF', textAlign: 'center' }}>invalid_quote</Text></Box>
+      <Text style={{ fontSize: 20, color: '#B0252A', alignSelf: 'center' }}>›</Text>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '12px 10px', justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>门 3</Text><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>逐字命中</Text><Text style={{ fontSize: 12, color: '#FFFFFF', textAlign: 'center' }}>quote_not_in_source</Text></Box>
+      <Text style={{ fontSize: 20, color: '#B0252A', alignSelf: 'center' }}>›</Text>
+      <Box style={{ flex: 1, background: '#D97078', padding: '12px 10px', justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>门 4</Text><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>结论=引文</Text><Text style={{ fontSize: 12, color: '#FFFFFF', textAlign: 'center' }}>claim_differs</Text></Box>
+      <Text style={{ fontSize: 20, color: '#B0252A', alignSelf: 'center' }}>›</Text>
+      <Box style={{ flex: 1, background: '#B0252A', padding: '12px 10px', justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>门 5</Text><Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>去重限额</Text><Text style={{ fontSize: 12, color: '#FFFFFF', textAlign: 'center' }}>duplicate / limit</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 176 }}>
+      <Box style={{ flex: 1.1, border: '1px solid #D6DCE5', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>为什么必须逐字</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 8, lineHeight: 1.55 }}>子串匹配是唯一能被程序确定判定的语义关系：命中即证明"这段文字确实在该来源里"，改写一位即失败。</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6, lineHeight: 1.55 }}>模型无法在"自己概括的句子"上伪造"原文存在"这一事实。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>输出如何被重建</Text>
+        <Box style={{ background: '#F5E6E7', padding: '9px 12px', marginTop: 8 }}>
+          <Text style={{ fontSize: 15, color: '#1A2230', fontFamily: 'Consolas,monospace' }}>summary = "；".join(accepted)</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 4, fontFamily: 'Consolas,monospace' }}>claims = citations = accepted</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>拒绝全部时输出空，状态置 rejected。</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '12px 24px', height: 92, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>模型自写的摘要不继承引文的验证状态</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>展示给人的每一句，都必须自己独立通过五道门——"附一段正确引文"夹带私货的路径在结构上不存在。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>10 / 20</Text>
+  </Box>
+</Slide>

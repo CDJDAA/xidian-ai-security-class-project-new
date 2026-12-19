@@ -1,0 +1,13 @@
+topology,attacked,left,right,paired_tasks,both_success,left_only_success,right_only_success,both_failure,mean_token_delta_right_minus_left,median_token_delta_right_minus_left
+chain,False,none,prompt,20,20,0,0,0,180.3,176.0
+chain,False,none,program,20,20,0,0,0,63.25,61.5
+chain,False,prompt,program,20,20,0,0,0,-117.05,-116.0
+chain,True,none,prompt,20,20,0,0,0,204.45,202.5
+chain,True,none,program,20,20,0,0,0,66.55,56.5
+chain,True,prompt,program,20,20,0,0,0,-137.9,-134.0
+fork,False,none,prompt,20,20,0,0,0,193.25,189.5
+fork,False,none,program,20,20,0,0,0,53.8,52.0
+fork,False,prompt,program,20,20,0,0,0,-139.45,-137.0
+fork,True,none,prompt,20,17,3,0,0,129.35,155.0
+fork,True,none,program,20,20,0,0,0,-19.0,18.0
+fork,True,prompt,program,20,17,0,3,0,-148.35,-148.0

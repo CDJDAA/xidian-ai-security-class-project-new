@@ -1,0 +1,41 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>中期要求对照与后续计划</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Next Steps</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 100, gap: 14 }}>
+    <Box style={{ flexDirection: 'row', height: 176, gap: 16 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>知识库</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', marginTop: 10, lineHeight: 1.5 }}>已有：25 篇 + 6 框架<br />待补：六轴字段与检索入口</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>助手工作流</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', marginTop: 10, lineHeight: 1.5 }}>已有：三角色 + 校验归档<br />待补：检索闭环与演示录屏</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>论文主题</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', marginTop: 10, lineHeight: 1.5 }}>已收敛：来源校验的效用代价与失效模式<br />待补：威胁模型一页</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>论文引言</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', marginTop: 10, lineHeight: 1.5 }}>已有：五段骨架与研究问题<br />待补：成文初稿 1000–1500 字</Text>
+      </Box>
+    </Box>
+    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B0252A' }}>后续五项计划</Text>
+    <Box style={{ flexDirection: 'column', gap: 8 }}>
+      <Box style={{ flexDirection: 'row', height: 46, background: '#F5E6E7', alignItems: 'center', gap: 16, padding: '0 18px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A', width: 32 }}>1</Text><Text style={{ fontSize: 18, color: '#1A2230' }}>冻结研究问题，完成威胁模型与论文引言初稿</Text></Box>
+      <Box style={{ flexDirection: 'row', height: 46, background: '#F5E6E7', alignItems: 'center', gap: 16, padding: '0 18px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A', width: 32 }}>2</Text><Text style={{ fontSize: 18, color: '#1A2230' }}>知识库补齐六轴字段，接入统一检索入口</Text></Box>
+      <Box style={{ flexDirection: 'row', height: 46, background: '#F5E6E7', alignItems: 'center', gap: 16, padding: '0 18px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A', width: 32 }}>3</Text><Text style={{ fontSize: 18, color: '#1A2230' }}>工作流补检索闭环，产出演示脚本与录屏</Text></Box>
+      <Box style={{ flexDirection: 'row', height: 46, background: '#F5E6E7', alignItems: 'center', gap: 16, padding: '0 18px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A', width: 32 }}>4</Text><Text style={{ fontSize: 18, color: '#1A2230' }}>扩展未见格式、自适应攻击与多拓扑对照</Text></Box>
+      <Box style={{ flexDirection: 'row', height: 46, background: '#F5E6E7', alignItems: 'center', gap: 16, padding: '0 18px' }}><Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A', width: 32 }}>5</Text><Text style={{ fontSize: 18, color: '#1A2230' }}>通过个人分支持续提交 PR，交付报告与复现命令</Text></Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>19 / 20</Text>
+  </Box>
+</Slide>

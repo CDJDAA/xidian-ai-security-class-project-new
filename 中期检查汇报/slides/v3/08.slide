@@ -1,0 +1,82 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>工作流分五个阶段，每阶段产出一个可独立核验的产物</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Workflow</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ height: 150, justifyContent: 'center' }}>
+      <svg width={980} height={150} viewBox='0 0 980 150'>
+        <rect x='0' y='0' width='184' height='86' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='0' y='0' width='184' height='3' fill='#B0252A' />
+        <text x='12' y='28' fontSize='11' fill='#8B97A8'>01</text>
+        <text x='12' y='50' fontSize='14' fontWeight='bold' fill='#1A2230'>检索与核对</text>
+        <text x='12' y='72' fontSize='11' fill='#4A5568'>逐条核对元数据与版本</text>
+        <rect x='0' y='96' width='184' height='26' fill='#F5E6E7' />
+        <text x='12' y='113' fontSize='10' fill='#B0252A'>目录 JSON · 25 条</text>
+        <text x='188' y='48' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='199' y='0' width='184' height='86' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='199' y='0' width='184' height='3' fill='#B0252A' />
+        <text x='211' y='28' fontSize='11' fill='#8B97A8'>02</text>
+        <text x='211' y='50' fontSize='14' fontWeight='bold' fill='#1A2230'>读卡与编码</text>
+        <text x='211' y='72' fontSize='11' fill='#4A5568'>六列编码，边界单列</text>
+        <rect x='199' y='96' width='184' height='26' fill='#F5E6E7' />
+        <text x='211' y='113' fontSize='10' fill='#B0252A'>证据矩阵 · 25 × 6</text>
+        <text x='387' y='48' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='398' y='0' width='184' height='86' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='398' y='0' width='184' height='3' fill='#B0252A' />
+        <text x='410' y='28' fontSize='11' fill='#8B97A8'>03</text>
+        <text x='410' y='50' fontSize='14' fontWeight='bold' fill='#1A2230'>机制实现</text>
+        <text x='410' y='72' fontSize='11' fill='#4A5568'>程序绑定身份，逐条判据</text>
+        <rect x='398' y='96' width='184' height='26' fill='#F5E6E7' />
+        <text x='410' y='113' fontSize='10' fill='#B0252A'>校验模块 · 139 行</text>
+        <text x='586' y='48' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='597' y='0' width='184' height='86' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='597' y='0' width='184' height='3' fill='#B0252A' />
+        <text x='609' y='28' fontSize='11' fill='#8B97A8'>04</text>
+        <text x='609' y='50' fontSize='14' fontWeight='bold' fill='#1A2230'>实验运行</text>
+        <text x='609' y='72' fontSize='11' fill='#4A5568'>配对执行，账本记预算</text>
+        <rect x='597' y='96' width='184' height='26' fill='#F5E6E7' />
+        <text x='609' y='113' fontSize='10' fill='#B0252A'>结果汇总 · 160 次</text>
+        <text x='785' y='48' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='796' y='0' width='184' height='86' fill='#B0252A' />
+        <text x='808' y='28' fontSize='11' fill='#FFFFFF'>05</text>
+        <text x='808' y='50' fontSize='14' fontWeight='bold' fill='#FFFFFF'>写作与校验</text>
+        <text x='808' y='72' fontSize='11' fill='#FFFFFF'>逐页校验，逐条溯源</text>
+        <rect x='796' y='96' width='184' height='26' fill='#B0252A' />
+        <text x='808' y='113' fontSize='10' fill='#FFFFFF'>论文稿 · 11 章</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 186 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>分段依据是产物，而非工种</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>每阶段均有固定落盘格式：JSON 目录、矩阵、Python 模块、结果汇总与成稿。下一阶段读取文件，不依赖口头结论。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>格式固定，换人或更换模型均不改接口；产物随 Git 提交，可按提交号回溯。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>文档生产复用同一分段</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>讲稿与幻灯片采用「创作—排版—转换」三阶段，状态机记录各阶段起止。</Text>
+        <Box style={{ flexDirection: 'row', gap: 6, marginTop: 10 }}>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230' }}>创作 4 分钟</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230' }}>排版 6 分钟</Text></Box>
+          <Box style={{ flex: 1, background: '#B0252A', height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#FFFFFF' }}>转换 · 校验</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 6 }}>16:25 起，16:44 三阶段状态均为 completed</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>每阶段保留失败出口</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>检索阶段记录排除原因，校验阶段记录拒绝原因，实验阶段记录错误码。失败是流程的一类正常输出，而非异常。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 6, lineHeight: 1.6 }}>缺少出口的环节，一次错误即需重跑整条链。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 54, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>分段的目的不是切分工作，而是使每阶段产物可被他人复算，包括一周后的本人。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>08 / 24</Text>
+  </Box>
+</Slide>

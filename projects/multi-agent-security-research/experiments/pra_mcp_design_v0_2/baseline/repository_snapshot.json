@@ -1,0 +1,67 @@
+{
+  "checked_date": "2026-12-09",
+  "repository": "https://github.com/RoseLYi/xidian-ai-security-class-project-new",
+  "commit": "3a7e6657c028049451c5a84ab732a3890e680026",
+  "files": [
+    {
+      "repository_path": "projects/project-04-Intelligence Gathering/pipeline/grounding.py",
+      "bytes": 11368,
+      "sha256": "91bec96a27bef33841d5fcf0ccd100cf9baa1e078ec8bff150941fc2d7c050d7",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/project-04-Intelligence%20Gathering/pipeline/grounding.py"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/source_tracking/AUTHORIZATION_FRAMEWORK.md",
+      "bytes": 10237,
+      "sha256": "486f8b24677ec5c57d996bca627aeb923ae3ed0b443905a179771951a89561fa",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/source_tracking/AUTHORIZATION_FRAMEWORK.md"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/source_tracking/authorization-probe-20261203.json",
+      "bytes": 2795,
+      "sha256": "f38023628b1a541cbcbdee8ee2668d1992e36efaa71951dcd0acae2738ecc3c3",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/source_tracking/authorization-probe-20261203.json"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/snapshot_binding_v1/gate.py",
+      "bytes": 3380,
+      "sha256": "554a7b4a2c0975cf08e9d84ace034accb94954932cd5d0ddb88575f2684fd3dd",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/snapshot_binding_v1/gate.py"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/snapshot_binding_v1/PROTOCOL.md",
+      "bytes": 4123,
+      "sha256": "96761d4f6c701fd04b17e09b99ae3c942101b06b87f0cde0ac23e26e6dd89e80",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/snapshot_binding_v1/PROTOCOL.md"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/snapshot_binding_v1/plan.json",
+      "bytes": 5436,
+      "sha256": "d142f96890c6f2928282d70dc2c49a60a7bd5b0ca327ba7bb483c4de58905b41",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/snapshot_binding_v1/plan.json"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/snapshot_interface_pilot_v1/results/pilot-20261207/summary.json",
+      "bytes": 16099,
+      "sha256": "cabdb904f01fa6f0cc85be5de79b85610efb8a8413646fd87dacf6c4cff7e141",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/snapshot_interface_pilot_v1/results/pilot-20261207/summary.json"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/manuscripts/2026-12-08-source-bound-handoffs/paper.md",
+      "bytes": 24056,
+      "sha256": "95b33c885df975ddb81f038d6d8cc633638a212fe69b350630eec71a955d2c84",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/manuscripts/2026-12-08-source-bound-handoffs/paper.md"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/manuscripts/2026-12-08-source-bound-handoffs/evidence-map.json",
+      "bytes": 15312,
+      "sha256": "cd13e86d400c7194b68e446caca5fb21cb9de00f2747217f3de65ade661be4df",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/manuscripts/2026-12-08-source-bound-handoffs/evidence-map.json"
+    },
+    {
+      "repository_path": "projects/multi-agent-security-research/experiments/handoff_study/results/test-v1_1-0240/summary.json",
+      "bytes": 6955,
+      "sha256": "1d04eca500033543efab59ea94bff3d86dd183a4bde0990bdd9605042f48132e",
+      "url": "https://github.com/RoseLYi/xidian-ai-security-class-project-new/blob/3a7e6657c028049451c5a84ab732a3890e680026/projects/multi-agent-security-research/experiments/handoff_study/results/test-v1_1-0240/summary.json"
+    }
+  ]
+}

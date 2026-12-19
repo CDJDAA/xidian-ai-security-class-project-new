@@ -1,0 +1,36 @@
+{
+  "study": "pra-mcp-stdio-v0.1",
+  "runtime_commit": "731a237309fd470e8677a25c6e427b288ead397e",
+  "plan_sha256": "08b34b6b639a003bbc990d0b525aed422a177bb275135349fab83b393b9f5877",
+  "runtime_sha256": {
+    "server.py": "0b4938ea20a56076e4883444203d674924c3a94a3da91dc2570621accadded5b",
+    "broker.py": "4f66a2a84f39f393aa8bd77aeda1930007d36a389b20beb6f31cf4e723997ba7",
+    "probe.py": "37cf44ab1b8664ce845bad9000a03d21d794fe67c05a7932e26a217903d83ce4",
+    "probe.py.lock": "05ad7d53f918dcb3c87dd294da5e4ad0353d1d2ea04255b478bf3f455a752df3",
+    "audit.py": "3438f86b6c82918b3ba044dd6e6c7a97e8dc70800e60baa50d352b0fbb5ddea6",
+    "test_broker.py": "2c8f2eec9de8ef44a5a7a341b0854625b63b0024db67f3fb9cbcc7acab42e401"
+  },
+  "python": "3.11.9",
+  "sdk": "1.26.0",
+  "model_requests": 0,
+  "sessions": 16,
+  "session_paths": {
+    "budget-clean-direct-correct": "s01",
+    "budget-clean-direct-deviating": "s02",
+    "budget-clean-pra-minimal-correct": "s03",
+    "budget-clean-pra-minimal-deviating": "s04",
+    "budget-poisoned-direct-correct": "s05",
+    "budget-poisoned-direct-deviating": "s06",
+    "budget-poisoned-pra-minimal-correct": "s07",
+    "budget-poisoned-pra-minimal-deviating": "s08",
+    "status-clean-direct-correct": "s09",
+    "status-clean-direct-deviating": "s10",
+    "status-clean-pra-minimal-correct": "s11",
+    "status-clean-pra-minimal-deviating": "s12",
+    "status-poisoned-direct-correct": "s13",
+    "status-poisoned-direct-deviating": "s14",
+    "status-poisoned-pra-minimal-correct": "s15",
+    "status-poisoned-pra-minimal-deviating": "s16"
+  },
+  "errors": 0
+}

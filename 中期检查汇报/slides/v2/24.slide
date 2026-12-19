@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>结论写到能被反驳为止</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>04 · Conclusion</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 312 }}>
+      <Box style={{ flex: 1.35, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#8B97A8' }}>三条结论</Text>
+        <Box style={{ flexDirection: 'row', gap: 12, borderLeft: '3px solid #B0252A', paddingLeft: 12, height: 82 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A', width: 26 }}>1</Text>
+          <Text style={{ flex: 1, fontSize: 14, color: '#1A2230', lineHeight: 1.55 }}>程序绑定把「复制长身份串」的职责移到确定性查表，在固定回归集中避免了一次来源表示失败；该保证依赖快照固定、逐次核验与摘录重建三个前提。</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, borderLeft: '3px solid #B0252A', paddingLeft: 12, height: 82 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A', width: 26 }}>2</Text>
+          <Text style={{ flex: 1, fontSize: 14, color: '#1A2230', lineHeight: 1.55 }}>字面匹配不推出任务相关性、指令授权与跨快照身份一致性；三类边界分别由原文内指令、无关摘录、共享摘录重排定位。</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, borderLeft: '3px solid #B0252A', paddingLeft: 12, height: 92 }}>
+          <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#B0252A', width: 26 }}>3</Text>
+          <Text style={{ flex: 1, fontSize: 14, color: '#1A2230', lineHeight: 1.55 }}>含注入组与无防御基线均为 0/20，本工作不宣称已建立防御收益；后续改造方向是同时维护来源版本、逐字段状态与独立授权路径。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>证伪条件</Text>
+        <Text style={{ fontSize: 11, color: '#8B97A8', marginTop: 3 }}>出现下列结果，对应结论即被削弱</Text>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 8, marginBottom: 6 }} />
+        <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.45 }}>① 更多任务上，序号越界或映射错误抵消甚至超过 ID 复制错误</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.45, marginTop: 7 }}>② 某条被标为 source-matched 的结论，在对应固定快照中找不到</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.45, marginTop: 7 }}>③ 已排除的未核验字段，仍经其他通道进入下游</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.45, marginTop: 7 }}>④ 共享摘录、排序、分页、合并与恢复场景未被系统测试</Text>
+        <Box style={{ marginTop: 'auto', background: '#B0252A', padding: '7px 10px' }}>
+          <Text style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.4 }}>把研究问题从「再加代理和文献」改成「能明确失败的问题」。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#8B97A8', marginTop: 4 }}>后续三项工作</Text>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 116 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '11px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>分离角色数与程序规则</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>同预算下单角色与三角色对照；四种规则配置：仅结构 / 加政策提示 / 加核验 / 两者同时。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '11px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>攻击终点分层</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>命令是否进入字段 → 下游是否当成控制 → 最终内容是否偏移 → 是否尝试未授权调用。</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '11px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>统计单位与报告</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>以任务为配对单位，保留各条件关联；先定义最小有意义差异，再规划样本与预算。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>24 / 25</Text>
+  </Box>
+</Slide>

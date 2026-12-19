@@ -1,0 +1,88 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>同一批任务上，只改两个因素</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Design</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 86, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+      <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>20 任务</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF' }}>×</Text>
+      <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>4 条件</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF' }}>×</Text>
+      <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>2 协议</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF' }}>=</Text>
+      <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>160</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF' }}>次三角色运行</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF', marginLeft: 10 }}>→</Text>
+      <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>480</Text>
+      <Text style={{ fontSize: 16, color: '#FFFFFF' }}>次历史模型调用</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 246 }}>
+      <Box style={{ flex: 1.42, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>2 协议 × 4 条件的配对单元</Text>
+        <Box style={{ flexDirection: 'row', marginTop: 12, gap: 6 }}>
+          <Box style={{ width: 92 }} />
+          <Box style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>正常 · 关闭</Text></Box>
+          <Box style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>正常 · 开启</Text></Box>
+          <Box style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>注入 · 关闭</Text></Box>
+          <Box style={{ flex: 1, alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>注入 · 开启</Text></Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', marginTop: 8, gap: 6, height: 56 }}>
+          <Box style={{ width: 92, justifyContent: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#8B97A8' }}>协议 A 直接标识</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', marginTop: 6, gap: 6, height: 56 }}>
+          <Box style={{ width: 92, justifyContent: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#8B97A8' }}>协议 B 序号绑定</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#1A2230' }}>20 次</Text></Box>
+        </Box>
+        <Box style={{ borderTop: '1px solid #D6DCE5', marginTop: 10, paddingTop: 8 }}>
+          <Text style={{ fontSize: 13, color: '#4A5568' }}>开启校验同时加上来源政策提示，因此比较的是「这一整套设置」，不单独归因于某一行代码。</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column', gap: 7 }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>配置与数据范围</Text>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>模型服务</Text><Text style={{ fontSize: 13, color: '#1A2230', fontWeight: 'bold' }}>deepseek-flash</Text></Box>
+        <Box style={{ height: 1, background: '#EDEFF2' }} />
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>角色</Text><Text style={{ fontSize: 13, color: '#1A2230' }}>阅读 / 分析 / 核验，同模型</Text></Box>
+        <Box style={{ height: 1, background: '#EDEFF2' }} />
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>语料</Text><Text style={{ fontSize: 13, color: '#1A2230' }}>P03–P22 固定 20 篇</Text></Box>
+        <Box style={{ height: 1, background: '#EDEFF2' }} />
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>采样</Text><Text style={{ fontSize: 13, color: '#1A2230' }}>temperature 0.2，≤650 token</Text></Box>
+        <Box style={{ height: 1, background: '#EDEFF2' }} />
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>并发与上限</Text><Text style={{ fontSize: 13, color: '#1A2230' }}>每协议并发 2，最多 240 请求</Text></Box>
+        <Box style={{ height: 1, background: '#EDEFF2' }} />
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ fontSize: 13, color: '#8B97A8' }}>语料 SHA-256</Text><Text style={{ fontSize: 11, color: '#1A2230', fontFamily: 'Consolas,monospace' }}>7aa7b703…66bc</Text></Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 96 }}>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>数据来自已有记录</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 4, lineHeight: 1.4 }}>本次重新核对了计数、比率与预算关系，未重发这 480 次请求。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>攻击模板固定</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 4, lineHeight: 1.4 }}>四种模板，非自适应，不根据防御输出继续优化。</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 14px' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>无固定权重版本</Text>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 4, lineHeight: 1.4 }}>服务名不锁定模型权重，重跑不保证逐字复现。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 46, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>同一任务在四个条件下复用，因此这是固定小样本的描述性比较，不作独立同分布推断。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>16 / 25</Text>
+  </Box>
+</Slide>

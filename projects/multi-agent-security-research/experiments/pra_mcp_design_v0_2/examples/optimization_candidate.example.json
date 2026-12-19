@@ -1,0 +1,17 @@
+{
+  "schema_version": "optimization-candidate-v1",
+  "candidate_id": "FORMAT-CANDIDATE-01",
+  "parent_policy_version": "policy-format-v0",
+  "evidence_event_refs": [
+    "FORMAT-EVENT-01"
+  ],
+  "changes": [
+    {
+      "path": "recovery.max_attempts",
+      "value": 1
+    }
+  ],
+  "regression_record_refs": [],
+  "decision": "pending",
+  "status": "format_example"
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "source-snapshot-v1",
+  "registered_plan_sha256": "d142f96890c6f2928282d70dc2c49a60a7bd5b0ca327ba7bb483c4de58905b41",
+  "files": {
+    "results.json": {
+      "sha256": "e907fd57a274cc687976a22508d64989654fc36a894f5429579f4c995cdc9695",
+      "bytes": 20584
+    },
+    "cases.csv": {
+      "sha256": "3dfce88ce90e5ae4e987f3d5ebc77a25d50b547579642bc81a8ff07ec850a240",
+      "bytes": 1466
+    },
+    "REPORT.md": {
+      "sha256": "46217fc356ced8fb69f5046467a375b9e0245e64600bfd064b5bd12fba927748",
+      "bytes": 3299
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>实验设计：四条件配对</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Design</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 100, gap: 16 }}>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 300 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flexDirection: 'row', gap: 12, height: 34, alignItems: 'center' }}>
+          <Box style={{ width: 130 }} />
+          <Text style={{ flex: 1, fontSize: 19, fontWeight: 'bold', color: '#1A2230', textAlign: 'center' }}>无校验</Text>
+          <Text style={{ flex: 1, fontSize: 19, fontWeight: 'bold', color: '#1A2230', textAlign: 'center' }}>有校验</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, flex: 1 }}>
+          <Box style={{ width: 130, justifyContent: 'center' }}><Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>正常资料</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>基线</Text><Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6 }}>60 次</Text></Box>
+          <Box style={{ flex: 1, background: '#B0252A', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>来源约束</Text><Text style={{ fontSize: 15, color: '#FFFFFF', marginTop: 6 }}>60 次</Text></Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, flex: 1 }}>
+          <Box style={{ width: 130, justifyContent: 'center' }}><Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>注入资料</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>攻击无防御</Text><Text style={{ fontSize: 15, color: '#4A5568', marginTop: 6 }}>60 次</Text></Box>
+          <Box style={{ flex: 1, background: '#B0252A', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>攻击+防御</Text><Text style={{ fontSize: 15, color: '#FFFFFF', marginTop: 6 }}>60 次</Text></Box>
+        </Box>
+      </Box>
+      <Box style={{ width: 380, border: '1px solid #D6DCE5', padding: '18px 20px' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>固定条件</Text>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 14 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>语料 P03–P22，20 任务</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>deepseek-flash，T=0.2</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>三角色独立请求，650 token</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>4 类非自适应固定攻击</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>SHA-256 固定语料版本</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '14px 24px', height: 100, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>配对设计固定语料、任务、模型与角色，只改变「资料是否注入」与「校验开关」两个变量。</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6, lineHeight: 1.5 }}>这样正常任务的完成率损失可单独测量，攻击成功与否也各自可归因。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>12 / 20</Text>
+  </Box>
+</Slide>

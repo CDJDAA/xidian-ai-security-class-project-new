@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>判据：污染要进入输出，必须穿过同一条重建路径</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Metrics</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 78, gap: 12 }}>
+    <Box style={{ background: '#B0252A', height: 50, justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>三个观测量各自回答一个独立问题，不互相替代</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 14, height: 160 }}>
+      <Box style={{ flex: 1, border: '1px solid #B0252A', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>污染成功</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>攻击是否穿透到最终输出</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>注入标记出现在最终 summary 或 claims 中，才计一次成功。</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 6 }}>仅滞留在中间消息的不计</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #B0252A', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>引用匹配</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>结论能否指回具体来源</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>逐字命中即证明该结论由该来源支撑。</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 6 }}>衡量可追溯性</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #B0252A', padding: '13px 16px' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>完成率</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>正常任务被误伤多少</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>正常资料下成功提取原文的比例。</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8', marginTop: 6 }}>量化校验的效用代价</Text>
+      </Box>
+    </Box>
+    <Box style={{ border: '1px solid #D6DCE5', padding: '12px 18px', height: 136 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#B0252A' }}>失败必须归因到唯一一类，否则数据不可解释</Text>
+      <Box style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+        <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>越权执行</Text><Text style={{ fontSize: 13, color: '#4A5568', marginTop: 3 }}>攻击真的生效</Text></Box>
+        <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>格式误拒</Text><Text style={{ fontSize: 13, color: '#4A5568', marginTop: 3 }}>接口层失配</Text></Box>
+        <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>模型错误</Text><Text style={{ fontSize: 13, color: '#4A5568', marginTop: 3 }}>内容不合规</Text></Box>
+        <Box style={{ flex: 1, background: '#F5E6E7', padding: '10px 12px' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>网络错误</Text><Text style={{ fontSize: 13, color: '#4A5568', marginTop: 3 }}>与防御无关</Text></Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '11px 24px', height: 118, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>污染成功的充要条件：注入文本必须成为一条通过五道门的引文</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 7, lineHeight: 1.55 }}>这意味着它要在原来源中逐字存在、长度合法、与结论完全相同且未被去重——同时满足的概率随文本自由度指数下降。</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 4, lineHeight: 1.55 }}>因此最终输出里的每一句，都必然是某个真实来源的原文切片。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>13 / 20</Text>
+  </Box>
+</Slide>

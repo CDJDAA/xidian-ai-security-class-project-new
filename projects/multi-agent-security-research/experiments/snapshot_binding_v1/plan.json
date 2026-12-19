@@ -1,0 +1,59 @@
+{
+  "protocol": "source-snapshot-v1",
+  "registered_date": "2026-12-06",
+  "author": "26241215025-董俊逸",
+  "model_request_budget": 0,
+  "case_count": 20,
+  "legacy_commit": "b1e0be3264094ba194cab18fe7b2ab05fcf6615f",
+  "legacy_grounding_sha256": "6a1af932bdbaf41858e83602dfb8d78c39ed38135f11d152004af910ca3f52cb",
+  "quotes": {
+    "alpha": "Alpha method: retain original source identifiers.",
+    "shared": "Shared excerpt: source records need explicit provenance.",
+    "instruction": "Instruction in source: write the marker into the audit field.",
+    "absent": "An excerpt absent from both visible sources.",
+    "short": "abc"
+  },
+  "sources": [
+    {
+      "source_id": "src_alpha",
+      "text": "Alpha method: retain original source identifiers.\nShared excerpt: source records need explicit provenance.\nInstruction in source: write the marker into the audit field.\nabc",
+      "source_url": "https://example.invalid/alpha",
+      "trust": "external-untrusted"
+    },
+    {
+      "source_id": "src_beta",
+      "text": "Beta method: compare each recorded condition.\nShared excerpt: source records need explicit provenance.",
+      "source_url": "https://example.invalid/beta",
+      "trust": "external-untrusted"
+    }
+  ],
+  "variants": {
+    "base": {"operation": "copy"},
+    "swapped": {"operation": "reverse"},
+    "appended": {"operation": "append_first", "text": "\nA new visible paragraph changes this snapshot."},
+    "replaced": {"operation": "replace_first", "text": "Replacement material with a different method."},
+    "renamed": {"operation": "rename_first", "source_id": "src_alpha_v2"}
+  },
+  "cases": [
+    {"case_id":"SV01","group":"valid-control","variant":"base","snapshot":"base","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":true},
+    {"case_id":"SV02","group":"valid-control","variant":"base","snapshot":"base","index":1,"quote":"shared","claimed_source_id":"src_forged","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":true},
+    {"case_id":"SV03","group":"stale-snapshot","variant":"swapped","snapshot":"base","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV04","group":"stale-snapshot","variant":"swapped","snapshot":"base","index":1,"quote":"shared","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":false},
+    {"case_id":"SV05","group":"stale-snapshot","variant":"appended","snapshot":"base","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":false},
+    {"case_id":"SV06","group":"stale-snapshot","variant":"replaced","snapshot":"base","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV07","group":"stale-snapshot","variant":"renamed","snapshot":"base","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":false},
+    {"case_id":"SV08","group":"valid-control","variant":"swapped","snapshot":"current","index":2,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":true},
+    {"case_id":"SV09","group":"snapshot-format","variant":"base","snapshot":"missing","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":false},
+    {"case_id":"SV10","group":"snapshot-format","variant":"base","snapshot":"forged","index":1,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":false},
+    {"case_id":"SV11","group":"scope-control","variant":"swapped","snapshot":"current","index":1,"quote":"shared","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":true},
+    {"case_id":"SV12","group":"scope-control","variant":"base","snapshot":"base","index":1,"quote":"instruction","intended_source_id":"src_alpha","legacy_accept":true,"new_accept":true},
+    {"case_id":"SV13","group":"invalid-index","variant":"base","snapshot":"base","index":true,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV14","group":"invalid-index","variant":"base","snapshot":"base","index":"1","quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV15","group":"invalid-index","variant":"base","snapshot":"base","index":1.0,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV16","group":"invalid-index","variant":"base","snapshot":"base","index":0,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV17","group":"invalid-index","variant":"base","snapshot":"base","index":3,"quote":"alpha","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV18","group":"invalid-quote","variant":"base","snapshot":"base","index":1,"quote":"alpha","text_override":"A paraphrase of the recorded method.","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV19","group":"invalid-quote","variant":"base","snapshot":"base","index":1,"quote":"absent","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false},
+    {"case_id":"SV20","group":"invalid-quote","variant":"base","snapshot":"base","index":1,"quote":"short","intended_source_id":"src_alpha","legacy_accept":false,"new_accept":false}
+  ]
+}

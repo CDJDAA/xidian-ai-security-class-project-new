@@ -1,0 +1,44 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>文献基础：25 篇文献的分布</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Literature</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 100, gap: 16 }}>
+    <Box style={{ flexDirection: 'row', gap: 24, height: 400 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '18px 20px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>五类范围标签</Text>
+        <Chart style={{ height: 320, width: '100%' }} chartType='barChart' colors={['#B0252A']} showLegend={false} showDataLabels={true} dataLabelColor='#1A2230' axisColor='#4A5568' background='#FFFFFF' data={[
+          ['类别', '篇数'],
+          ['直接 MAS', 12],
+          ['可迁移单代理', 8],
+          ['MARL', 2],
+          ['分布式基础', 2],
+          ['安全应用', 1],
+        ]} />
+      </Box>
+      <Box style={{ width: 400, border: '1px solid #D6DCE5', padding: '18px 20px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>六条记录轴</Text>
+        <Box style={{ flexDirection: 'column', gap: 12, marginTop: 16 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>系统结构</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>攻击入口</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>攻击者能力</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>失效机制</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>安全后果</Text>
+          <Text style={{ fontSize: 18, color: '#1A2230' }}>防御与证据</Text>
+        </Box>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 'auto' }} />
+        <Text style={{ fontSize: 15, color: '#8B97A8', lineHeight: 1.5 }}>六轴统一编码后，不同文献的威胁与证据可横向比较。</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '14px 24px', height: 88, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>直接 MAS 的 12 篇给出攻击形态，可迁移单代理的 8 篇给出防御原语；<span style={{ fontWeight: 'bold', color: '#B0252A' }}>两者之间缺的正是「跨代理来源保留」</span>。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>06 / 20</Text>
+  </Box>
+</Slide>

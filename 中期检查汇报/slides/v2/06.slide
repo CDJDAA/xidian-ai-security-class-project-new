@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>三个问题，三层证据，各负其责</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · RQ &amp; Evidence</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 90, gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 168 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '14px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>RQ1　身份</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>程序绑定是否减少来源身份表示错误，同时引入哪些映射一致性的前提？</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '14px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>RQ2　传播</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>来源匹配能否阻断恶意内容跨角色传播？若不能，具体通道是什么？</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #B0252A', padding: '14px 16px' }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B0252A' }}>RQ3　结论强度</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', marginTop: 10, lineHeight: 1.55 }}>现有实验能支持怎样的安全效用结论？后续怎样设计对照才能识别独立贡献？</Text>
+      </Box>
+    </Box>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#8B97A8', letterSpacing: 1, marginTop: 6 }}>三层证据与各自的证明责任</Text>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 150 }}>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A' }}>L1</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>程序规则与条件推导</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.45 }}>式(1)、命题 1、命题 2</Text>
+        <Text style={{ fontSize: 14, color: '#B0252A', fontWeight: 'bold', marginTop: 8 }}>责任：给出保证与前提</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A' }}>L2</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>历史真实模型汇总</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.45 }}>20 任务 × 4 条件 × 2 协议</Text>
+        <Text style={{ fontSize: 14, color: '#B0252A', fontWeight: 'bold', marginTop: 8 }}>责任：观察实际完成与成本</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F5E6E7', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B0252A' }}>L3</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>定向机制实验</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.45 }}>18 个确定性案例、6 条脚本链</Text>
+        <Text style={{ fontSize: 14, color: '#B0252A', fontWeight: 'bold', marginTop: 8 }}>责任：用有限反例界定边界</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', padding: '10px 18px', height: 62, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}>程序反例不估计模型被诱导的概率，历史百分比不替代代码性质证明，后续方案也不写成已完成结果。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>06 / 25</Text>
+  </Box>
+</Slide>

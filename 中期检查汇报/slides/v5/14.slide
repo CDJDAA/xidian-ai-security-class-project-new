@@ -1,0 +1,67 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>身份由内容生成，模型只写一个整数</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Binding</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 12 }}>
+    <Box style={{ background: '#1A2230', height: 116, justifyContent: 'center', padding: '0 20px' }}>
+      <Text style={{ fontSize: 13, color: '#D6DCE5' }}>来源身份的定义（程序侧计算；输入记录里的 id 与 trust 一律忽略）</Text>
+      <Text style={{ fontSize: 19, color: '#FFFFFF', marginTop: 5 }}>source_id = "src_" + SHA256(title + text + source_url)[:24]</Text>
+      <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 6, lineHeight: 1.5 }}>哈希即指纹：把标题、正文、链接拼起来算成固定长度的一串；正文改一个字，这串就变，而模型无法预先算出它会是哪一串。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 226 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '14px 18px', flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#8B97A8' }}>协议 A</Text>
+          <Text style={{ fontSize: 14, color: '#8B97A8' }}>直接标识</Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.6 }}>把 24 位哈希交给模型，要求逐字复制回来。</Text>
+        <Box style={{ flexDirection: 'row', gap: 6, marginTop: 12, alignItems: 'center' }}>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 42, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>src_9f2c…</Text></Box>
+          <Text style={{ fontSize: 12, color: '#8B97A8' }}>→</Text>
+          <Box style={{ flex: 1, background: '#FFFFFF', border: '1px dashed #8B97A8', height: 42, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 12, color: '#8B97A8' }}>src.9f2c…</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 12, lineHeight: 1.55 }}>一个字符之差即判无效：摘录与结论都正确，仍被整体拒绝。</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 'auto' }}>错误率随待复制串的长度上升</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '2px solid #B0252A', padding: '14px 18px', flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#B0252A' }}>协议 B</Text>
+          <Text style={{ fontSize: 14, color: '#B0252A' }}>序号绑定</Text>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.6 }}>模型只返回从 1 开始的整数，由程序查表映射到真实身份。</Text>
+        <Box style={{ flexDirection: 'row', gap: 6, marginTop: 12, alignItems: 'center' }}>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 42, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>模型：k = 7</Text></Box>
+          <Text style={{ fontSize: 12, color: '#B0252A' }}>→</Text>
+          <Box style={{ flex: 1, background: '#B0252A', height: 42, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 12, color: '#FFFFFF' }}>程序：sources[6]</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#1A2230', marginTop: 12, lineHeight: 1.55 }}>越界、布尔值与字符串序号一律不绑定，随后仍须通过同一判据。</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', fontWeight: 'bold', marginTop: 'auto' }}>错误被限制在越界与类型两类，可判</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 88 }}>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>① 不读输入里的身份</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>记录自带的编号与信任标记一律丢弃，身份只由内容重算</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>② 信任级别只有一档</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>全部标为外部不可信，不存在「已审核」这条通道</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>③ 序号只是位置</Text>
+        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 5, lineHeight: 1.45 }}>位置只在某个快照内有效，故每轮重建映射、每轮重核验</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 50, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>身份一旦允许被声明，校验就退化成自证：模型说它是哪一条，程序就只能信它是哪一条。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>14 / 19</Text>
+  </Box>
+</Slide>

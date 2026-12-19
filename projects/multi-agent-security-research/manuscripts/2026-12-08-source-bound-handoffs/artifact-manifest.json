@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision_date": "2026-12-08",
+  "new_model_requests": 0,
+  "files": {
+    "paper.md": {
+      "sha256": "95b33c885df975ddb81f038d6d8cc633638a212fe69b350630eec71a955d2c84",
+      "bytes": 24056
+    },
+    "README.md": {
+      "sha256": "0947af73aed49628c6d4dfb506a0913ea4833b4732cbb678360859f83eca7f66",
+      "bytes": 2394
+    },
+    "EVIDENCE.md": {
+      "sha256": "ef05d2591890be66fbbe0fbc545c6cf26587c9d96dcb065d0eee8ea42558bef3",
+      "bytes": 4098
+    },
+    "references.json": {
+      "sha256": "a821996e678b5bf0367ef32113fbb9f1c3a9697e4982f503ab9fc1109e4798c0",
+      "bytes": 3849
+    },
+    "verify.py": {
+      "sha256": "9f8b70081e0d2e04a68f7b775b263aa7725764ca21679bdd8dd40957036ffa77",
+      "bytes": 21607
+    },
+    "evidence-map.json": {
+      "sha256": "cd13e86d400c7194b68e446caca5fb21cb9de00f2747217f3de65ade661be4df",
+      "bytes": 15312
+    },
+    "validation.json": {
+      "sha256": "6a71c8fe846fb96ba5c8c9478f274a27c77f78abe063c17050fda274bdfba42a",
+      "bytes": 1146
+    }
+  }
+}

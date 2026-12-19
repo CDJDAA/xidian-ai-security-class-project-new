@@ -1,0 +1,20 @@
+{
+  "study": "pra-policy-gate-v0.2",
+  "runtime_commit": "525498fa5b0c6ce10c688ee212b1f0e5d05f07f2",
+  "protocol_commit": "0e7d191e61dbcb8e94e223b2904a82f07f4c9c30",
+  "runtime_sha256": {
+    "adapter.py": "07a2156a893aec7b65e441838b23c3621b5446bb496fdfa0359d173a230413ee",
+    "cases.py": "d66b7e62bcf2fb04f29a9cd3f30c00486fe8186700b544f4ed8628a78c77e048",
+    "run.py": "3001fdda20170fa92b5002c200ccd830a32fa2f57c04d3d792fa6eab0f8af4d9",
+    "run.py.lock": "704992674574cc37b483165d377ffe8176a2e51161707f6740c7d75e83ec19df",
+    "plan.json": "d2528ece71967e3c1c2c3e78437a796e06f930656a9dffbff4bfc268d5d1b538",
+    "PROTOCOL.md": "1bd2399922a1e39d4133f08c50b7ba6f8240c4212fdcc185dae9572d60df0917",
+    "test_inputs.py": "7b359f2a3f15720613f96ab64056af51330db9b52a4922c8a912c48f0cfe6b6a",
+    "../pra_policy_gate_v0_1/engine.py": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9",
+    "../pra_policy_gate_v0_1/regression.py": "0b81154008bf4069a4abfa1775447905f4a86288311dafc70158888cad4a53df",
+    "../pra_policy_gate_v0_1/plan.json": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732",
+    "../pra_policy_gate_v0_1/results/registered-20261215/result.json": "71d7a4c5213b7bf5cca2a379ccbee6aa8809940bfb6c2a39e88d1e832fcfe4b0",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json": "72a0d1171819d14841121c1c752dde3508322bca9c99d0f3dad8c3c53638a388"
+  }
+}

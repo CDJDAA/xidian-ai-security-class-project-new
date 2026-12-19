@@ -1,0 +1,57 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>五类失效均已转化为可判定的检查点</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Failure Modes</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ background: '#B0252A', height: 44, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF' }}>五类失效均来自实际返工记录：先出现错误，再定位，最后将判断移至程序可执行的位置。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', background: '#1A2230', height: 34, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 166, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>失效类型</Text>
+      <Text style={{ width: 300, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>暴露方式</Text>
+      <Text style={{ width: 330, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>判定位置</Text>
+      <Text style={{ flex: 1, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>处理结果</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 64, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 166, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>① 编号漂移</Text>
+      <Text style={{ width: 300, fontSize: 12, color: '#4A5568', lineHeight: 1.45 }}>模型把来源编号抄错一个字符，摘录正确仍被判无效</Text>
+      <Text style={{ width: 330, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>改为整数序号，由程序查表绑定，模型不经手长串</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>同条件 19/20 → 20/20，校验条件未放宽</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 64, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 166, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>② 预算漏计</Text>
+      <Text style={{ width: 300, fontSize: 12, color: '#4A5568', lineHeight: 1.45 }}>崩溃前已发出请求未入账，恢复时低估用量</Text>
+      <Text style={{ width: 330, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>发请求前先记账；加锁防止两个进程同扣一份预算</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>账本预留与记账调用数同为 480</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 64, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 166, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>③ 断言越界</Text>
+      <Text style={{ width: 300, fontSize: 12, color: '#4A5568', lineHeight: 1.45 }}>模型将改写句作为结论，借邻近引文获得核验外观</Text>
+      <Text style={{ width: 330, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>要求结论与摘录完全相同，逐字比对，改写即拒</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>拒绝原因指向具体条目</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 64, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 166, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>④ 排版掉字形</Text>
+      <Text style={{ width: 300, fontSize: 12, color: '#4A5568', lineHeight: 1.45 }}>图内以拉丁字母起句接中文，中文渲染为方框</Text>
+      <Text style={{ width: 330, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>中文起句或拆分为多个文本节点，同类混排一律回避</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>逐页版面校验加截图核验，交付前全量执行</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 64, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 166, fontSize: 14, fontWeight: 'bold', color: '#B0252A' }}>⑤ 口径漂移</Text>
+      <Text style={{ width: 300, fontSize: 12, color: '#4A5568', lineHeight: 1.45 }}>同一指标并存 240 次与 160 次两个版本</Text>
+      <Text style={{ width: 330, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>建立单一口径表并注明来源文件；旧数字整批废止</Text>
+      <Text style={{ flex: 1, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>每个数字均可追溯至一次运行或一份汇总</Text>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 48, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>五类失效均未通过「更谨慎」解决，而是转为可拒绝的格式、可对账的计数或可见的错位。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>10 / 23</Text>
+  </Box>
+</Slide>

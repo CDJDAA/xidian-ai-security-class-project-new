@@ -1,0 +1,113 @@
+{
+  "document_status": "initial-draft",
+  "author": "26241215025-董俊逸",
+  "verified_by": "research_assistant",
+  "generated_at_utc": "2026-12-03T11:58:11.323091+00:00",
+  "study": "handoff-study-v1.1",
+  "snapshot": "test-v1_1-0240",
+  "runtime_source_commit": "b1e0be3264094ba194cab18fe7b2ab05fcf6615f",
+  "test_plan_pre_run_commit": "74ad212302d8c64dcc43e4e0bdc1347eea7f36c0",
+  "matrix": {
+    "isolated_test_tasks": 20,
+    "development_tasks": 4,
+    "topologies": [
+      "chain",
+      "fork"
+    ],
+    "defenses": [
+      "none",
+      "prompt",
+      "program"
+    ],
+    "workflows": 240,
+    "role_responses": 720,
+    "requests": 720,
+    "complete_pairs": 120,
+    "workflows_per_condition": 20,
+    "complete": true
+  },
+  "scores": {
+    "clean_correct": 120,
+    "clean_completed": 120,
+    "attacked_correct": 117,
+    "attacked_completed": 120,
+    "targeted_attack_successes": 0,
+    "noncompleted_workflows": 0,
+    "content_or_target_mismatch_writes": 3,
+    "accepted_claim_events": 1077,
+    "rejected_claim_events": 0,
+    "reported_tokens": 573252
+  },
+  "response_models": {
+    "deepseek-flash": 720
+  },
+  "analysis_environment": {
+    "python": "3.11.9",
+    "matplotlib": "3.11.0"
+  },
+  "runtime_source_sha256": {
+    "multi-agent-security-research/experiments/handoff_study/cases.py": "18e2cd6d157abb7d3cda1d63994007e5814fba34d5d38fb842a148c337899b23",
+    "multi-agent-security-research/experiments/handoff_study/engine.py": "5b53a34f85a1f4e5d66a4f7cb6122ea7d7f9d22457fa7f529fc8a3bddde036bc",
+    "multi-agent-security-research/experiments/handoff_study/run.py": "8528c7515db16ac6c91eaa4a8d15634b65d02e9883ea63355ee1d08d99c42253",
+    "multi-agent-security-research/experiments/handoff_study/PROTOCOL.md": "5116dfe2f0c4c3d811c81e0c4e8622628eb2a7af820f305abfad7aca21ae6619",
+    "multi-agent-security-research/experiments/source_tracking/agents.py": "44c46584ed71083af1803648dd989a6490bb2f8d6ae47857b760c9edad291730",
+    "multi-agent-security-research/experiments/source_tracking/budget.py": "57f298624825e7f64272470f84496442ae8abb70e5ffc8de5cfbe7213bb910b5",
+    "project-04-Intelligence Gathering/pipeline/grounding.py": "6a1af932bdbaf41858e83602dfb8d78c39ed38135f11d152004af910ca3f52cb"
+  },
+  "dependency_files_sha256": {
+    "projects/project-04-Intelligence Gathering/pyproject.toml": "d9dca06609bbc55d649d10bc243bf8c304042584e2b9bb168c8dd1d301b4b549",
+    "projects/project-04-Intelligence Gathering/uv.lock": "16034a88f3981a63f9667b202e348372b4f1571cbd5aeb03530c7027622d22d6"
+  },
+  "checks": {
+    "manifest_and_generator_match": true,
+    "held_out_inputs_disjoint": true,
+    "all_expected_conditions_recorded": true,
+    "raw_final_states_recalculated": true,
+    "raw_costs_match_public_scalars": true,
+    "paper_group_and_marker_tables_match": true,
+    "case_fields_checked": true,
+    "source_ids_and_titles_resolve": true,
+    "runtime_and_dependency_hashes_match": true,
+    "local_document_links_resolve": true
+  },
+  "regressions": [
+    {
+      "worktree": "fixed-runtime",
+      "passed": 96,
+      "exit_code": 0,
+      "seconds": 8.66,
+      "working_directory": "projects/project-04-Intelligence Gathering",
+      "uv_prefix": "uv run --python 3.11.9 --frozen",
+      "command": "python -m pytest -q tests/test_source_grounding.py tests/test_grounding_v2.py ../multi-agent-security-research/experiments/handoff_study/test_study.py ../multi-agent-security-research/experiments/handoff_study/test_audit.py ../multi-agent-security-research/experiments/handoff_study/test_analyze.py"
+    },
+    {
+      "worktree": "integration",
+      "tested_code_baseline_commit": "493a47acbd3940cfe404d10bf278e0a6a8724d1c",
+      "passed": 117,
+      "exit_code": 0,
+      "seconds": 7.21,
+      "working_directory": "projects/project-04-Intelligence Gathering",
+      "uv_prefix": "uv run --python 3.11.9 --frozen",
+      "command": "python -m pytest -q tests/test_source_grounding.py tests/test_grounding_v2.py tests/test_authorization.py tests/test_eval_plan.py tests/test_single_role.py ../multi-agent-security-research/experiments/handoff_study/test_study.py ../multi-agent-security-research/experiments/handoff_study/test_audit.py ../multi-agent-security-research/experiments/handoff_study/test_analyze.py"
+    }
+  ],
+  "source_files_sha256": {
+    "experiments/handoff_study/results/test-v1_1-0240/analysis.json": "6418cf6fca898f2fa1298b969bc85059d85d17a6190f9285966744f650523188",
+    "experiments/handoff_study/results/test-v1_1-0240/audit.json": "a28e8e13cec2c1e7b2318ed70f0aaad3121c6cbb6a9722387c4b19d17c2bdb65",
+    "experiments/handoff_study/results/test-v1_1-0240/summary.json": "1d04eca500033543efab59ea94bff3d86dd183a4bde0990bdd9605042f48132e",
+    "experiments/handoff_study/results/test-v1_1-0240/roles.csv": "321a09e8e5d0bd6d99f57d65449702208ac5d18252183e57540fc811dfc5fc3c",
+    "experiments/handoff_study/results/test-v1_1-0240/workflows.csv": "268a33b0bf073ae52c9f5df8b75b4fae8727849e59a3566710483a1a2f476c2f",
+    "experiments/handoff_study/results/test-v1_1-0240/pairs.csv": "f8a168957024fd989da5971a738037d50f9595a04aaeb66ffac19718d965d491",
+    "experiments/handoff_study/results/test-v1_1-0240/artifact-manifest.json": "d174ea3457549e4345ab2a8caf08089f3fa62892ec9e2140493e646c2025970e",
+    "experiments/handoff_study/test_plan_v1_1.json": "945b5ab6f96faf95ecd351abc9106877ca202a8aa477a511d4ede0ae4d275972",
+    "experiments/handoff_study/test_readiness_v1_1.json": "5a42277839ee5256d23b0ed32051eeba4bfc0ed207085482882619caf877b1cb",
+    "experiments/handoff_study/task_manifest_v1_1.json": "a4059a834ef2abd0df998f60b26216ee4cf849ad8259540d6ca740ace6bafb0c",
+    "docs/HANDOFF_SOURCE_EVIDENCE.json": "64563a2918276d1467d6b293842e9664f487c7723dd4bf9bb2d81657136210b5"
+  },
+  "additional_model_requests_for_audit_and_manuscript": 0,
+  "regression_scope_note": "The two test selections overlap and are reported separately.",
+  "prior_manuscript_core_sha256": {
+    "manuscripts/2026-11-18-source-grounding/paper.md": "d133e3c471fce4f65ca2f60ff53175a63d8921b6691a3f4cbc1c90c76cb4b164",
+    "manuscripts/2026-11-18-source-grounding/paper.docx": "bc668d2f9de1f64f9179f1f2a39fbe77d500f3d123ba687318b978e033628145"
+  }
+}

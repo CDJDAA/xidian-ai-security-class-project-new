@@ -1,0 +1,56 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>已完成工作：一页总览</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Progress</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 96, gap: 14 }}>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 104 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 46, fontWeight: 'bold', color: '#B0252A' }}>25</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>篇结构化文献</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 46, fontWeight: 'bold', color: '#B0252A' }}>400</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>次真实运行 V1+V2</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 46, fontWeight: 'bold', color: '#B0252A' }}>1200</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>次模型调用</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 46, fontWeight: 'bold', color: '#B0252A' }}>71</Text><Text style={{ fontSize: 15, color: '#4A5568' }}>项测试通过</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 300 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 20px' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>知识库</Text>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 14 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 25 篇 + 6 份框架</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· catalog / bib / 证据矩阵</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 7 篇阅读卡片</Text>
+        </Box>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 'auto' }} />
+        <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 8 }}>待补：六轴字段与检索入口</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 20px' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>助手工作流</Text>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 14 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 清洗→去重→分类→归档</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 三角色 + 来源核验</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 网页展示拒绝原因</Text>
+        </Box>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 'auto' }} />
+        <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 8 }}>待补：检索闭环与演示录屏</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 20px' }}>
+        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#B0252A' }}>工程验证</Text>
+        <Box style={{ flexDirection: 'column', gap: 10, marginTop: 14 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 24 条输入 → 21 条归档</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 引用校验 0 拒绝</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· Ruff / TS / Vite 通过</Text>
+        </Box>
+        <Box style={{ height: 1, background: '#D6DCE5', marginTop: 'auto' }} />
+        <Text style={{ fontSize: 15, color: '#8B97A8', marginTop: 8 }}>成果：可复查的复现命令</Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '12px 24px', height: 78, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>三项资产均已落地为可运行实物；数据来自真实运行，密钥与原始日志不入库，公开的是汇总与复现命令。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>15 / 20</Text>
+  </Box>
+</Slide>

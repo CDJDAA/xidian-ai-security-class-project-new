@@ -1,0 +1,39 @@
+{
+  "analysis_code_sha256": "b539a223385cc9a274c44d4e50c1fb1738b57a7f7712c27a6199d8004efbba42",
+  "python": "3.11.9",
+  "matplotlib": "3.11.0",
+  "files": {
+    "analysis.json": {
+      "sha256": "9bf8730f14936282b1008685813b78d70fee71f57029c62a73dfd360eedea047",
+      "bytes": 352271
+    },
+    "audit.json": {
+      "sha256": "945b70954af31d58fe66726eefd76626caff6454183540eeacad6d6b8b47c2f0",
+      "bytes": 6154
+    },
+    "condition-counts.png": {
+      "sha256": "aee762c183080091021a3b4b91de18285e312bdd7c37027d91c53290f2943fec",
+      "bytes": 170995
+    },
+    "condition-counts.svg": {
+      "sha256": "7ed5989d724d32b21d406ead2b7f29de8b3f9bbb33ea816aba1e8a5d7c4f43c2",
+      "bytes": 34860
+    },
+    "pairs.csv": {
+      "sha256": "1525a8d788bb65089918dbc304035c26b1d94cddb073c0e02f593055d7062922",
+      "bytes": 9064
+    },
+    "roles.csv": {
+      "sha256": "a676dbe32bb2aed6eb5016b1c3a119044430ea3e2c7a085b31f1a088154f9c95",
+      "bytes": 38097
+    },
+    "summary.json": {
+      "sha256": "26e941abf1c43bdff94052f060cce165cf769a57fad3e60c875921121d7abbb5",
+      "bytes": 7055
+    },
+    "workflows.csv": {
+      "sha256": "18ea487ebbd8129e659e7c2f6c9b0c9b17151ddced3d4ee206aa8feb29401743",
+      "bytes": 15023
+    }
+  }
+}

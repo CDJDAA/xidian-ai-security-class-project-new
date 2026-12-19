@@ -1,0 +1,45 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 34 }}><Image src="assets/xidian_logo.png" style={{ width: 230, height: 73, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 640, top: 46, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 15, color: '#B0252A', letterSpacing: 2 }}>CONTENTS</Text>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1A2230', marginTop: 6 }}>汇报结构</Text>
+  </Box>
+  <Box style={{ height: '100%', flexDirection: 'row', paddingTop: 150, gap: 40 }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 22 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 150, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#B0252A', width: 66 }}>01</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#1A2230' }}>工作流建设</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>五阶段的划分与产物 · 知识库的一张表与四轮修订</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 2, lineHeight: 1.6 }}>三轮迭代 · 助手的介入范围与失效拦截</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P04–10</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 18, height: 150, borderBottom: '1px solid #D6DCE5' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#B0252A', width: 66 }}>02</Text>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#1A2230' }}>论文内容</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>三个量分离 · 信任边界 · 身份绑定与接纳条件</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 2, lineHeight: 1.6 }}>配对实验 · 18 个定向案例 · 结论与证伪条件</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>P11–23</Text>
+      </Box>
+    </Box>
+    <Box style={{ width: 210, flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
+      <Box style={{ background: '#B0252A', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFFFFF' }}>25</Text>
+        <Text style={{ fontSize: 13, color: '#FFFFFF' }}>篇文献 · 7 个方向</Text>
+      </Box>
+      <Box style={{ background: '#F5E6E7', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#B0252A' }}>3</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>轮工作流迭代</Text>
+      </Box>
+      <Box style={{ background: '#F5E6E7', padding: '14px 18px' }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#B0252A' }}>5</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>个阶段 · 每段一份产物</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

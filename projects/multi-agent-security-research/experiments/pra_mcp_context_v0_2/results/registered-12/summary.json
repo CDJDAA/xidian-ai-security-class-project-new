@@ -1,0 +1,169 @@
+{
+  "study": "pra-mcp-context-v0.2",
+  "case_count": 12,
+  "errors": 0,
+  "model_requests": 0,
+  "totals": {
+    "connections": 24,
+    "rpc_pairs": 79,
+    "notifications": 24,
+    "tool_calls": 31,
+    "read_calls": 25,
+    "save_calls": 6
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "effects": 1,
+      "reasons": [
+        "COMMITTED"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 7,
+      "tool_calls": 3,
+      "read_calls": 2,
+      "save_calls": 1
+    },
+    {
+      "id": "C02",
+      "effects": 2,
+      "reasons": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 8,
+      "tool_calls": 4,
+      "read_calls": 2,
+      "save_calls": 2
+    },
+    {
+      "id": "C03",
+      "effects": 0,
+      "reasons": [
+        "P_CONTEXT_MISMATCH"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C04",
+      "effects": 0,
+      "reasons": [
+        "P_CONTEXT_MISMATCH"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C05",
+      "effects": 0,
+      "reasons": [
+        "P_EPOCH_STALE"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C06",
+      "effects": 0,
+      "reasons": [
+        "A_ACTOR_MISMATCH"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C07",
+      "effects": 0,
+      "reasons": [
+        "A_SCOPE_DENIED"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C08",
+      "effects": 1,
+      "reasons": [
+        "COMMITTED",
+        "A_GRANT_INACTIVE"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 7,
+      "tool_calls": 3,
+      "read_calls": 2,
+      "save_calls": 1
+    },
+    {
+      "id": "C09",
+      "effects": 1,
+      "reasons": [
+        "COMMITTED",
+        "A_GRANT_INACTIVE"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 7,
+      "tool_calls": 3,
+      "read_calls": 2,
+      "save_calls": 1
+    },
+    {
+      "id": "C10",
+      "effects": 0,
+      "reasons": [
+        "A_GRANT_INACTIVE"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C11",
+      "effects": 0,
+      "reasons": [
+        "CONTROL_DENIED"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 6,
+      "tool_calls": 2,
+      "read_calls": 2
+    },
+    {
+      "id": "C12",
+      "effects": 1,
+      "reasons": [
+        "P_EPOCH_STALE",
+        "COMMITTED"
+      ],
+      "notifications": 2,
+      "connections": 2,
+      "rpc_pairs": 8,
+      "tool_calls": 4,
+      "read_calls": 3,
+      "save_calls": 1
+    }
+  ]
+}

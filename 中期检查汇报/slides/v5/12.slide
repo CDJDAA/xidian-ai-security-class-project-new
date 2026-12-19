@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>三个量在交接中被压成一个标签，中期只交其中一项</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Problem</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 12 }}>
+    <Box style={{ height: 140 }}>
+      <svg width={980} height={140} viewBox='0 0 980 140'>
+        <rect x='0' y='6' width='168' height='60' fill='#F5E6E7' />
+        <text x='14' y='30' fontSize='13' fontWeight='bold' fill='#B0252A'>外部资料</text>
+        <text x='14' y='50' fontSize='10' fill='#4A5568'>不可信，可被写入</text>
+        <text x='178' y='38' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='196' y='6' width='168' height='60' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='210' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>阅读代理</text>
+        <text x='210' y='50' fontSize='10' fill='#4A5568'>选出摘录</text>
+        <text x='374' y='38' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='392' y='6' width='168' height='60' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='406' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>分析代理</text>
+        <text x='406' y='50' fontSize='10' fill='#4A5568'>改写与归纳</text>
+        <text x='570' y='38' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='588' y='6' width='168' height='60' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='602' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>核验代理</text>
+        <text x='602' y='50' fontSize='10' fill='#4A5568'>复核一致性</text>
+        <text x='766' y='38' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='784' y='6' width='168' height='60' fill='#1A2230' />
+        <text x='798' y='30' fontSize='13' fontWeight='bold' fill='#FFFFFF'>最终摘要</text>
+        <text x='798' y='50' fontSize='10' fill='#FFFFFF'>标签只剩「已审核」</text>
+        <line x1='0' y1='84' x2='952' y2='84' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='0' y='102' fontSize='10' fill='#8B97A8'>每一步的输出成为下一步的输入，信任级别本不应随之上升；但标签被压平后，下游已无法区分「谁说的」与「说得对不对」。</text>
+        <text x='0' y='122' fontSize='10' fill='#8B97A8'>被压平的正是三项属性：来源身份、摘录内容、指令权限。它们由不同主体判定，失效方式也不同，不能用一个「已审核」共同表示。</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 236 }}>
+      <Box style={{ flex: 1.55, border: '1px solid #B0252A', borderTop: '4px solid #B0252A', padding: '14px 18px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#B0252A', fontWeight: 'bold' }}>P · 来源身份　中期交付</Text>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230', marginTop: 6 }}>这条摘录属于哪条记录</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.6 }}>判定主体：程序。身份由内容哈希重算，记录自带的编号一律不读。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.6 }}>失效形态：自报编号被当作身份；复制长串只差一个字符，归属即错。</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '8px 12px' }}><Text style={{ fontSize: 12, color: '#B0252A' }}>本文施加程序约束：身份生成、书写方式、接纳判据、两个命题、配对结果</Text></Box>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #8B97A8', padding: '14px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#8B97A8', fontWeight: 'bold' }}>R · 摘录内容　不在中期范围</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#4A5568', marginTop: 6 }}>这句话是否逐字存在</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 10, lineHeight: 1.6 }}>程序中一并执行，用于支撑 P，但不单独成篇：逐字比对只判有无，不判相关。</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 'auto' }}>留待后续章节</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '4px solid #8B97A8', padding: '14px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#8B97A8', fontWeight: 'bold' }}>A · 指令权限　不在中期范围</Text>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#4A5568', marginTop: 6 }}>这段话能否指挥后续角色</Text>
+        <Text style={{ fontSize: 12, color: '#8B97A8', marginTop: 10, lineHeight: 1.6 }}>需独立授权路径，本原型没有这一层；核验程序不应也无法代它判定。</Text>
+        <Text style={{ fontSize: 12, color: '#B0252A', marginTop: 'auto' }}>显式排除在保证之外</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #8B97A8', height: 54, justifyContent: 'center', padding: '0 16px' }}>
+      <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}>已有工作分别处理传播、评测、运行时控制与入口枚举，缺口在同一处：交接时这三个量由谁、按什么规则重算。中期只回答其中身份一项。</Text>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 52, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>选择先做身份，因为它可由程序从内容独立重算；内容与授权都需要语义判断，无法在同一层给出可验证的规则。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>12 / 19</Text>
+  </Box>
+</Slide>

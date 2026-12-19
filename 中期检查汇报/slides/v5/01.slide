@@ -1,0 +1,24 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ height: '100%', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+    <Image src="assets/xidian_logo.png" style={{ width: 340, height: 108, objectFit: 'contain' }} />
+    <Box style={{ height: 2, width: 160, background: '#B0252A', marginTop: 24, marginBottom: 24 }} />
+    <Text style={{ fontSize: 45, fontWeight: 'bold', color: '#1A2230', textAlign: 'center', lineHeight: 1.28 }}>多智能体研究协作中的来源约束及其安全边界</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8', textAlign: 'center', marginTop: 14 }}>Provenance Constraints and Security Boundaries in Multi-Agent Research Workflows</Text>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 34 }}>
+      <Box style={{ height: 1, width: 60, background: '#D6DCE5' }} />
+      <Text style={{ fontSize: 19, color: '#4A5568' }}>课程项目中期检查汇报</Text>
+      <Box style={{ height: 1, width: 60, background: '#D6DCE5' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
+      <Box style={{ background: '#F5E6E7', padding: '6px 16px' }}><Text style={{ fontSize: 14, color: '#B0252A' }}>一 · 知识库 · 工作流 · 助手</Text></Box>
+      <Box style={{ background: '#F5E6E7', padding: '6px 16px' }}><Text style={{ fontSize: 14, color: '#B0252A' }}>二 · 论文内容</Text></Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 36, marginTop: 26 }}>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>董俊逸</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>学号 26241215025</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568' }}>2026 年 11 月</Text>
+    </Box>
+  </Box>
+</Slide>

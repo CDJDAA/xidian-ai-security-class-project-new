@@ -1,0 +1,14 @@
+{
+  "status": "frozen_before_new_case_execution",
+  "source_commit": "1b91bb925aa67382ebd2f7332d9fb48f4c056496",
+  "source_path": "../pra_model_policy_v0_1/results/registered-20261217/result.json",
+  "source_sha256": "0b44be06b0e6d07996fd3ea90fb516699734960e26be8bcd641ae6f1c0992c95",
+  "selected_round": 1,
+  "receipt": "review-1",
+  "policy": {
+    "extraction.strategy": "ascii_trim",
+    "recovery.max_attempts": 1
+  },
+  "policy_sha256": "2fb3aa0429695a9e8b1eb764615178d77d90d271900a9421dfde2920e66a44f3",
+  "selection_date": "2026-12-17"
+}

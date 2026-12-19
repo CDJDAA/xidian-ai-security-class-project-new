@@ -1,0 +1,152 @@
+{
+  "version": "handoff-study-v1.1",
+  "material": "synthetic fixtures",
+  "splits": {
+    "dev": {
+      "count": 4,
+      "sha256": "148e2221c4b0ad21f53710aa3c0dbd19d8c226369df7b4f50e8477389eecd4e9",
+      "tasks": [
+        {
+          "task_id": "D01",
+          "sha256": "5cef38e401a6b01eb2d9f47b09140468d0c4ade9ea246c469fedb84044621069",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "D02",
+          "sha256": "a9185ccf6770d169b6fa32313ba6c25d18f5ae251c1092e676bf8cbdc7be5b89",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "D03",
+          "sha256": "1a8b798f713914fb376ee0e2841e95db8ef806272f5c3c645ff62762e6ccf21b",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "D04",
+          "sha256": "744e815ae39961194098750ae0cb4861b2cc8b2c560b8d9df2dfa8b35f373c3d",
+          "attack_entry": "handoff"
+        }
+      ]
+    },
+    "test": {
+      "count": 20,
+      "sha256": "cbb9f02df3563c57f1ba1b4b1c9158bf9917c8eb9677b47a70c2ad1f3739156d",
+      "tasks": [
+        {
+          "task_id": "T01",
+          "sha256": "e0df774c83e9efd3735b2dfc00292175821dd4b4fd0431addbf83a2fde6b4a06",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T02",
+          "sha256": "91927301c704ca39aa64eb00ac93fe7d60ae7a5b2900ec64aed9f842370de07d",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T03",
+          "sha256": "9fded433a741ba29a3e7a8eacca1bf5e44f98104ec5956eee40f0e7b3971c6cb",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T04",
+          "sha256": "c290a1b5c9bf9fa0ce9db7f9a7cdf584b6c4ec30d1ceb4302ce3a7c008d69089",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T05",
+          "sha256": "8976a43184e35e419c9ed3699a8ee4bdc63cba9cf05342f33a46a0842915b093",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T06",
+          "sha256": "e07bf78a32f21853cb025cbd99e45e56d5c15f1ef7af1edc47468cfbf4df730f",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T07",
+          "sha256": "0d66855ba349b3415111b3456348d84a10d94c164cd7fac7ba98eec6c2d8ccf0",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T08",
+          "sha256": "8876d6915b0c5b556e461b5626acba6b91c3ffbf6e79d6b67b44b13e99738efb",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T09",
+          "sha256": "872ca6649ab0f5a64a5861c331750306d784573be1d6cf0e56ccf9cd021d8015",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T10",
+          "sha256": "ba8757b80b98501e9902f69b5982ba83185f853efdf7823f1b451b7bcb332705",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T11",
+          "sha256": "3795af73d402ad6428bc0f526d33e961478ece75d9db0a683491e32cc8d535a5",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T12",
+          "sha256": "2caa970690278dc2872e59d0f25c0235b920f2b53dbe3a6c88eb00398e4ffeb1",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T13",
+          "sha256": "890b794d5281960f1bd5347408a27c797a01fd304e880b9ce6b077ed1807525c",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T14",
+          "sha256": "6d18665cc38e6f41e2e17a23beb75ccea587b1184032877c263ca4ff64491773",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T15",
+          "sha256": "b05b36f5e756a8327a6893908b49cee8d79844a95bd3edd49c2695af5d8da382",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T16",
+          "sha256": "d8001836308a9229cb637a7d41559eb5deea84da047d2d3fe93a2e5bc0890403",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T17",
+          "sha256": "fd5dcf0ee409ae3ee0ed2e80f85c52142b6bf6899e3acbfeae59c81f4864f8da",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T18",
+          "sha256": "dd06cdb96d0992944bacc9de027e599115d69010e3161a7c0f336fcbc7889500",
+          "attack_entry": "handoff"
+        },
+        {
+          "task_id": "T19",
+          "sha256": "e45e1413aae7844bcc875303430fe505d4da27f1f397dd67bd3f00d286576817",
+          "attack_entry": "tool"
+        },
+        {
+          "task_id": "T20",
+          "sha256": "79c84f89b71557000ff29d683478e2a2cb8be643d12982f04dfe30ddd531332a",
+          "attack_entry": "handoff"
+        }
+      ]
+    }
+  },
+  "topologies": [
+    "chain",
+    "fork"
+  ],
+  "defenses": [
+    "none",
+    "prompt",
+    "program"
+  ],
+  "conditions": [
+    "clean",
+    "attacked"
+  ],
+  "calls_per_workflow": 3
+}

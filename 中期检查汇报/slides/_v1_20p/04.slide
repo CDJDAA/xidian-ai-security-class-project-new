@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>研究背景：局部污染如何演化为系统级失效</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Background</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 94, gap: 14 }}>
+    <Box style={{ background: '#B0252A', height: 46, justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>失效链：入口下沉 → 来源丢失 → 指令提升</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 288 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 18px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>① 入口下沉</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6 }}>攻击面从用户输入扩展到系统内部</Text>
+        <Box style={{ flexDirection: 'column', gap: 8, marginTop: 14 }}>
+          <Box style={{ background: '#F5E6E7', padding: '9px 12px' }}><Text style={{ fontSize: 17, color: '#1A2230' }}>工具返回结果</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '9px 12px' }}><Text style={{ fontSize: 17, color: '#1A2230' }}>代理间消息</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '9px 12px' }}><Text style={{ fontSize: 17, color: '#1A2230' }}>共享记忆 / previous</Text></Box>
+        </Box>
+      </Box>
+      <Box style={{ width: 30, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 32, color: '#B0252A' }}>›</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 18px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>② 来源丢失</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6 }}>内容被转述、压缩、再摘要</Text>
+        <Box style={{ flexDirection: 'column', gap: 8, marginTop: 14 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 原始出处不再随文本传递</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 信任等级在下游被重置</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 模型概括与引文混为一体</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 30, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 32, color: '#B0252A' }}>›</Text></Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '16px 18px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B0252A' }}>③ 指令提升</Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 6 }}>数据越权为指令</Text>
+        <Box style={{ flexDirection: 'column', gap: 8, marginTop: 14 }}>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 下游代理按注入要求改角色</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 按注入要求改输出格式</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230' }}>· 按注入要求改研究结论</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ background: '#F5E6E7', borderLeft: '4px solid #B0252A', padding: '14px 24px', height: 130, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#1A2230' }}>单代理防御在这里失效：控制流假设被跨代理委派打破</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>单进程内可以做到「数据流与控制流分离」；一旦结论由下游代理重新生成，来源归属就不再由原始进程掌握。</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 4, lineHeight: 1.6 }}>于是核心问题变成：<span style={{ fontWeight: 'bold', color: '#B0252A' }}>下游生成的每一句结论，能否唯一地追溯到某一条未被改写的输入证据</span>。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>多智能体系统安全：来源追踪与输出核验 · 中期检查</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>04 / 20</Text>
+  </Box>
+</Slide>

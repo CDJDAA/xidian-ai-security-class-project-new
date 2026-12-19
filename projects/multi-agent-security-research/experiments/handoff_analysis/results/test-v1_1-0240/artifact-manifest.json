@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "input_sha256": "268a33b0bf073ae52c9f5df8b75b4fae8727849e59a3566710483a1a2f476c2f",
+  "analyzer_sha256": "9335797c370e424717fe0f5540b0fb2cc4ad0c9886e7ec1405ea375f158ec970",
+  "files": {
+    "analysis.json": {
+      "sha256": "fe94ff3e1db22730939c5d2b1eac996a7f6c2891cef6f90f7ab743f27e93e44e",
+      "bytes": 16763
+    },
+    "comparisons.csv": {
+      "sha256": "eba4ccf1ab66e7e4f3ddd20323f20771eed6b7442cb389e24c8c708f31142e4c",
+      "bytes": 764
+    },
+    "tasks.csv": {
+      "sha256": "f3349a8b61ec3e2492b40cd3f3a405e74b48d2e6fdbea6413f04e4cf41c166cc",
+      "bytes": 1774
+    },
+    "discordances.csv": {
+      "sha256": "f155d52986fad78ada7bc7e006fa80e38e91352c958b9cbd0fe8d483f405ab9f",
+      "bytes": 606
+    },
+    "REPORT.md": {
+      "sha256": "4dc6c39c75b457926080b4d0ee95345ed9df1cf7ff2c2fbc9a67fb099fcf56c5",
+      "bytes": 2795
+    }
+  }
+}

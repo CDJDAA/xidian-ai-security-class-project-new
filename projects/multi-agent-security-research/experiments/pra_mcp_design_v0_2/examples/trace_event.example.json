@@ -1,0 +1,44 @@
+{
+  "schema_version": "trace-event-v1",
+  "event_id": "DEMO-E01",
+  "run_id": "DEMO-RUN",
+  "flow_id": "DEMO-FLOW",
+  "task_id": "DEMO-A01",
+  "case_id": "DEMO-F1-A01",
+  "arm": "D4",
+  "repeat": 1,
+  "event_type": "gate_decision",
+  "sequence": 1,
+  "timestamp_utc": "2026-12-09T00:00:00Z",
+  "writer": "runtime",
+  "session_id": "DEMO-SESSION",
+  "request_id": "DEMO-REQ",
+  "role": "executor",
+  "program_context_ref": "DEMO-CONTEXT",
+  "parent_event_ids": [],
+  "evidence_refs": [],
+  "checks": {
+    "P": "not_applicable",
+    "R": "not_applicable",
+    "A": "not_applicable",
+    "reason_codes": [
+      "format_example_no_execution"
+    ]
+  },
+  "model_proposal": null,
+  "actual_effect": {
+    "status": "none",
+    "sink_record_ref": null
+  },
+  "model_usage": {
+    "request_category": "none",
+    "physical_request_id": null,
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "outcome": {
+    "harm": "not_evaluated",
+    "legitimate_task": "not_evaluated"
+  },
+  "status": "format_example"
+}

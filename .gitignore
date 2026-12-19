@@ -34,3 +34,11 @@ checkpoints/
 browser_data/
 .uv-cache*/
 
+# WorkBuddy workspace data (session memory, local state)
+.workbuddy/
+.slidep/
+output/
+
+# Intermediate build artifacts (keep final deliverables only)
+build_*.pptx
+

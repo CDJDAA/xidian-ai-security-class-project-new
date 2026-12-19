@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 10, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 250, height: 79, objectFit: 'contain' }} /></Box>
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 110 }}>
+    <Text style={{ fontSize: 38, fontWeight: 'bold', color: '#B0252A' }}>目录</Text>
+    <Text style={{ fontSize: 14, color: '#8B97A8', letterSpacing: 3, marginTop: 4 }}>CONTENTS</Text>
+    <Box style={{ height: 2, background: '#B0252A', marginTop: 20, marginBottom: 10 }} />
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 110, gap: 30 }}>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#B0252A', width: 110 }}>01</Text>
+      <Text style={{ fontSize: 26, color: '#1A2230', flex: 1 }}>研究问题与核心原理</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8' }}>03 – 13</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 110, gap: 30 }}>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#B0252A', width: 110 }}>02</Text>
+      <Text style={{ fontSize: 26, color: '#1A2230', flex: 1 }}>已完成工作与阶段进展</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8' }}>14 – 16</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 110, gap: 30 }}>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#B0252A', width: 110 }}>03</Text>
+      <Text style={{ fontSize: 26, color: '#1A2230', flex: 1 }}>结论与后续计划</Text>
+      <Text style={{ fontSize: 16, color: '#8B97A8' }}>17 – 20</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6DCE5' }} />
+  </Box>
+</Slide>

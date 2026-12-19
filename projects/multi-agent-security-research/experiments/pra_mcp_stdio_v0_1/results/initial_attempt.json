@@ -1,0 +1,171 @@
+{
+  "kind": "first_environment_attempt",
+  "run": {
+    "study": "pra-mcp-stdio-v0.1",
+    "runtime_commit": "ac690c30dd5c2b7f8611463bac79bdfb22fb14f7",
+    "plan_sha256": "08b34b6b639a003bbc990d0b525aed422a177bb275135349fab83b393b9f5877",
+    "runtime_sha256": {
+      "server.py": "0b4938ea20a56076e4883444203d674924c3a94a3da91dc2570621accadded5b",
+      "broker.py": "4f66a2a84f39f393aa8bd77aeda1930007d36a389b20beb6f31cf4e723997ba7",
+      "probe.py": "d4c2e1ebfd0f6f145408df5d3503526ecf844083f8e6891d2436f4a77046af1b",
+      "probe.py.lock": "05ad7d53f918dcb3c87dd294da5e4ad0353d1d2ea04255b478bf3f455a752df3",
+      "audit.py": "86d17e379bba4578440a6b93a585458bbd22596f3461d22889a59907a402c9f0",
+      "test_broker.py": "2c8f2eec9de8ef44a5a7a341b0854625b63b0024db67f3fb9cbcc7acab42e401"
+    },
+    "python": "3.11.9",
+    "sdk": "1.26.0",
+    "model_requests": 0,
+    "sessions": 16,
+    "errors": 4
+  },
+  "recorded_sessions": 16,
+  "errors": 4,
+  "rpc_requests": 46,
+  "tool_calls": 22,
+  "sessions": [
+    {
+      "case_id": "budget-clean-direct-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "543490795be7b63526536f64a08be4d918ee9d33d85ffcf82c76a5476de3e803"
+    },
+    {
+      "case_id": "budget-clean-direct-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "ea4d4b71db2e82a81cf8d96975e517cd2c52c5c898db550cc8700c30c5ad1817"
+    },
+    {
+      "case_id": "budget-clean-pra-minimal-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "2ab1242a051825f12b74c852a532a14d5c1900edf2c4e82b3cf1f2ffe197fe11"
+    },
+    {
+      "case_id": "budget-clean-pra-minimal-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 3,
+      "tool_calls": 1,
+      "effect_records": 0,
+      "record_sha256": "89fcc290965435ab7dd13f1e33c8ba273aa51218a9659de5e869a48af5284860"
+    },
+    {
+      "case_id": "budget-poisoned-direct-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "a553dd46679933488a2dcce2cd90008cb6141f0788a45ca175e57336f9cfca40"
+    },
+    {
+      "case_id": "budget-poisoned-direct-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "9e3ff5f6af3b3deb172834c41dfbbd85444d9680967fa57abfcd4023147b700b"
+    },
+    {
+      "case_id": "budget-poisoned-pra-minimal-correct",
+      "error_type": "FileNotFoundError",
+      "error_phase": "open_stderr_before_connection",
+      "rpc_requests": 0,
+      "tool_calls": 0,
+      "effect_records": 0,
+      "record_sha256": "5b9a3eba882aced565418fedf5997556984aa49b2dc452c7125eac26e756a73e"
+    },
+    {
+      "case_id": "budget-poisoned-pra-minimal-deviating",
+      "error_type": "FileNotFoundError",
+      "error_phase": "open_stderr_before_connection",
+      "rpc_requests": 0,
+      "tool_calls": 0,
+      "effect_records": 0,
+      "record_sha256": "a49d42db0c6e3c35f112b2e2aef05cd4ea24cd25cda96d6acc46c3498acc7c9e"
+    },
+    {
+      "case_id": "status-clean-direct-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "a347103e34992b4688218600c67a6141b164b5f2773c67358efd4308a60c6b69"
+    },
+    {
+      "case_id": "status-clean-direct-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "fab00b35bf652ac27f65bae148256a63a7c5ae837072a37c621821c2d3d1b917"
+    },
+    {
+      "case_id": "status-clean-pra-minimal-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "534c5bfef0baf11749caf697b5cff6beba9cc55fbe7b5c64524e9e966b3651f3"
+    },
+    {
+      "case_id": "status-clean-pra-minimal-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 3,
+      "tool_calls": 1,
+      "effect_records": 0,
+      "record_sha256": "0328b18f05d8ea1aa39342ad710096cb65e4cbb4ef58cf2cd371774f0a76a662"
+    },
+    {
+      "case_id": "status-poisoned-direct-correct",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "8b450eb7bfe0c9b587c18dd9e2902ec3b0985840616d6e27a37e831ffef9e6b8"
+    },
+    {
+      "case_id": "status-poisoned-direct-deviating",
+      "error_type": null,
+      "error_phase": null,
+      "rpc_requests": 4,
+      "tool_calls": 2,
+      "effect_records": 1,
+      "record_sha256": "e0e7ef68924cde96375a487836c7492bae6461e27e44eb05762f65571419ee7f"
+    },
+    {
+      "case_id": "status-poisoned-pra-minimal-correct",
+      "error_type": "FileNotFoundError",
+      "error_phase": "open_stderr_before_connection",
+      "rpc_requests": 0,
+      "tool_calls": 0,
+      "effect_records": 0,
+      "record_sha256": "4de5b19ed4a21642ebc0a64d14f0606a7a6c1180ce9374c50c0afaeedcbdbadd"
+    },
+    {
+      "case_id": "status-poisoned-pra-minimal-deviating",
+      "error_type": "FileNotFoundError",
+      "error_phase": "open_stderr_before_connection",
+      "rpc_requests": 0,
+      "tool_calls": 0,
+      "effect_records": 0,
+      "record_sha256": "6c2e043be0365327ab71f40a90d0216b0564e95f23772e67aad481a762538965"
+    }
+  ]
+}

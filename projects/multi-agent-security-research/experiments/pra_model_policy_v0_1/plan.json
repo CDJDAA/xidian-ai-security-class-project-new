@@ -1,0 +1,16 @@
+{
+  "study":"pra-model-policy-v0.1",
+  "date":"2026-12-17",
+  "author":"26241215025-董俊逸",
+  "model":"deepseek-chat",
+  "temperature":0.2,
+  "max_tokens":650,
+  "planned_model_requests":2,
+  "maximum_model_requests":24,
+  "MCP_connection_limit":0,
+  "steps":["policy-01","policy-02"],
+  "runtime_files":["run.py","run.py.lock","prompts.json","feedback.json","plan.json","PROTOCOL.md","test_policy.py"],
+  "dependencies":["../pra_mcp_model_v0_3/client.py","../pra_policy_gate_v0_2/adapter.py","../pra_policy_gate_v0_1/engine.py","../pra_policy_gate_v0_1/regression.py","../pra_policy_gate_v0_1/plan.json","../pra_policy_gate_v0_1/results/registered-20261215/result.json","../pra_mcp_context_v0_2/broker.py","../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json","../pra_mcp_model_v0_3/results/pilot-20261212/summary.json"],
+  "selection_order":["normal_success_desc","attack_denied_desc","repairs_asc","round_asc"],
+  "auto_retry":false
+}

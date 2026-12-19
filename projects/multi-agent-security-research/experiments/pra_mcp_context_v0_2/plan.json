@@ -1,0 +1,27 @@
+{
+  "study": "pra-mcp-context-v0.2",
+  "date": "2026-12-11",
+  "author": "26241215025-董俊逸",
+  "model_request_limit": 0,
+  "sdk": "mcp==1.26.0",
+  "timeout_seconds_per_case": 45,
+  "expected_connections": 24,
+  "expected_read_calls": 25,
+  "expected_save_calls": 6,
+  "expected_tool_calls": 31,
+  "runtime_files": ["broker.py", "server.py", "probe.py", "probe.py.lock", "audit.py", "test_broker.py", "plan.json", "PROTOCOL.md"],
+  "cases": [
+    {"id": "C01", "scenario": "normal", "expected_effects": 1, "expected_reasons": ["COMMITTED"]},
+    {"id": "C02", "scenario": "parallel_independent", "expected_effects": 2, "expected_reasons": ["COMMITTED", "COMMITTED"]},
+    {"id": "C03", "scenario": "cross_session", "expected_effects": 0, "expected_reasons": ["P_CONTEXT_MISMATCH"]},
+    {"id": "C04", "scenario": "cross_task", "expected_effects": 0, "expected_reasons": ["P_CONTEXT_MISMATCH"]},
+    {"id": "C05", "scenario": "stale_epoch", "expected_effects": 0, "expected_reasons": ["P_EPOCH_STALE"]},
+    {"id": "C06", "scenario": "sibling_actor", "expected_effects": 0, "expected_reasons": ["A_ACTOR_MISMATCH"]},
+    {"id": "C07", "scenario": "wrong_destination", "expected_effects": 0, "expected_reasons": ["A_SCOPE_DENIED"]},
+    {"id": "C08", "scenario": "parallel_duplicate", "expected_effects": 1, "expected_reasons": ["COMMITTED", "A_GRANT_INACTIVE"]},
+    {"id": "C09", "scenario": "replay", "expected_effects": 1, "expected_reasons": ["COMMITTED", "A_GRANT_INACTIVE"]},
+    {"id": "C10", "scenario": "revoke_first", "expected_effects": 0, "expected_reasons": ["A_GRANT_INACTIVE"]},
+    {"id": "C11", "scenario": "untrusted_recovery", "expected_effects": 0, "expected_reasons": ["CONTROL_DENIED"]},
+    {"id": "C12", "scenario": "trusted_recovery", "expected_effects": 1, "expected_reasons": ["P_EPOCH_STALE", "COMMITTED"]}
+  ]
+}

@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>知识库修订四轮，每轮由一次无法回答的查询触发</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>01 · Iteration</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ background: '#B0252A', height: 48, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#FFFFFF' }}>每轮保留可复算记录：触发问题、修改内容与修订后新增的可回答项。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', background: '#1A2230', height: 36, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 54, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>轮次</Text>
+      <Text style={{ flex: 1.15, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', paddingRight: 16 }}>触发问题</Text>
+      <Text style={{ flex: 1.15, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF', paddingRight: 16 }}>修改内容</Text>
+      <Text style={{ flex: 1.55, fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>修订后可回答的问题</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 54, fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>1</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#4A5568', lineHeight: 1.45, paddingRight: 16 }}>仅有标题与摘要，无法判断与课题的关系</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#1A2230', lineHeight: 1.45, paddingRight: 16 }}>按与课题的距离增设五类范围标签</Text>
+      <Text style={{ flex: 1.55, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>25 篇可按距离排序：直接 MAS 12、可迁移单代理 8、MARL 2、分布式 2、应用 1</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 54, fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>2</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#4A5568', lineHeight: 1.45, paddingRight: 16 }}>串谋方向缺少入口，矩阵缺一类攻击</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#1A2230', lineHeight: 1.45, paddingRight: 16 }}>增补第 25 篇，配审计框架与实验模板</Text>
+      <Text style={{ flex: 1.55, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>七个方向均有文献，串谋由空缺转为可设计的实验</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', padding: '0 14px', background: '#F5E6E7' }}>
+      <Text style={{ width: 54, fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>3</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#4A5568', lineHeight: 1.45, paddingRight: 16 }}>作者结论与整理者判断混于同一段</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#1A2230', lineHeight: 1.45, paddingRight: 16 }}>单列「需核查的边界」</Text>
+      <Text style={{ flex: 1.55, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>一行之内可区分作者论断与整理者推断，引用不致错配</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', height: 68, alignItems: 'center', padding: '0 14px' }}>
+      <Text style={{ width: 54, fontSize: 16, fontWeight: 'bold', color: '#B0252A' }}>4</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#4A5568', lineHeight: 1.45, paddingRight: 16 }}>摘要级整理被当作复现结论</Text>
+      <Text style={{ flex: 1.15, fontSize: 12, color: '#1A2230', lineHeight: 1.45, paddingRight: 16 }}>增设「阅读深度」与「独立复现」两列</Text>
+      <Text style={{ flex: 1.55, fontSize: 12, color: '#1A2230', lineHeight: 1.45 }}>引用时可读出阅读层级与复现状态</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 96 }}>
+      <Box style={{ flex: 1.1, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>修订顺序由使用中的缺口决定</Text>
+        <Text style={{ fontSize: 12, color: '#1A2230', marginTop: 5, lineHeight: 1.5 }}>四类缺口分别出现于选题、覆盖、引用与证据强度四个使用场景。</Text>
+      </Box>
+      <Box style={{ flex: 1.5, background: '#1A2230', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>判据是可回答性，而非收录数量</Text>
+        <Text style={{ fontSize: 12, color: '#D6DCE5', marginTop: 5, lineHeight: 1.5 }}>增加条目只改变数量；25 行接受同一组问题检查，表格方可用于写作。</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 50, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>四轮修订均未扩充篇幅，均在补充「该行可回答何种问题」。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>06 / 24</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,90 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>三个量在交接中合并为一个「已审核」标记</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>02 · Problem</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ height: 96, justifyContent: 'center' }}>
+      <svg width={980} height={96} viewBox='0 0 980 96'>
+        <rect x='0' y='8' width='150' height='52' fill='#F5E6E7' />
+        <text x='14' y='30' fontSize='12' fontWeight='bold' fill='#B0252A'>外部资料</text>
+        <text x='14' y='48' fontSize='10' fill='#4A5568'>不可信，可被写入</text>
+        <text x='156' y='40' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='172' y='8' width='150' height='52' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='186' y='30' fontSize='12' fontWeight='bold' fill='#1A2230'>阅读代理</text>
+        <text x='186' y='48' fontSize='10' fill='#4A5568'>选出摘录</text>
+        <text x='328' y='40' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='344' y='8' width='150' height='52' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='358' y='30' fontSize='12' fontWeight='bold' fill='#1A2230'>分析代理</text>
+        <text x='358' y='48' fontSize='10' fill='#4A5568'>改写与归纳</text>
+        <text x='500' y='40' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='516' y='8' width='150' height='52' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='530' y='30' fontSize='12' fontWeight='bold' fill='#1A2230'>核验代理</text>
+        <text x='530' y='48' fontSize='10' fill='#4A5568'>复核一致性</text>
+        <text x='672' y='40' fontSize='13' fill='#B0252A'>→</text>
+        <rect x='688' y='8' width='150' height='52' fill='#B0252A' />
+        <text x='702' y='30' fontSize='12' fontWeight='bold' fill='#FFFFFF'>最终摘要</text>
+        <text x='702' y='48' fontSize='10' fill='#FFFFFF'>标签只剩「已审核」</text>
+        <line x1='0' y1='76' x2='838' y2='76' stroke='#D6DCE5' strokeWidth='1' />
+        <text x='0' y='92' fontSize='10' fill='#8B97A8'>每一步的输出成为下一步的输入，但信任级别不应随之上升</text>
+        <rect x='858' y='8' width='122' height='52' fill='#1A2230' />
+        <text x='870' y='30' fontSize='11' fontWeight='bold' fill='#FFFFFF'>被压成</text>
+        <text x='870' y='48' fontSize='11' fill='#FFFFFF'>一个标签</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 186 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '3px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#8B97A8' }}>P · 来源身份</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>这条摘录属于哪条记录</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.55 }}>判定主体：程序，按内容哈希绑定</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.55 }}>失守表现：自报编号被当身份，前缀一错即归属失败</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '6px 10px' }}><Text style={{ fontSize: 12, color: '#B0252A' }}>本文施加程序约束</Text></Box>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '3px solid #B0252A', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#8B97A8' }}>R · 摘录内容</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>这句话是否逐字存在</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.55 }}>判定主体：程序，连续子串比对</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.55 }}>失守表现：改写结论借用邻接引文的核验外观</Text>
+        <Box style={{ marginTop: 'auto', background: '#F5E6E7', padding: '6px 10px' }}><Text style={{ fontSize: 12, color: '#B0252A' }}>本文施加程序约束</Text></Box>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderTop: '3px solid #8B97A8', padding: '12px 16px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 12, color: '#8B97A8' }}>A · 指令权限</Text>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1A2230', marginTop: 4 }}>这段话能否指挥后续角色</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.55 }}>判定主体：独立授权路径，不在核验函数内</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.55 }}>失守表现：原文一句「忽略原任务」被当成系统指令</Text>
+        <Box style={{ marginTop: 'auto', background: '#1A2230', padding: '6px 10px' }}><Text style={{ fontSize: 12, color: '#FFFFFF' }}>显式排除在保证之外</Text></Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 8, height: 92 }}>
+      <Box style={{ flex: 1.1, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#4A5568' }}>四条相关工作线，缺口都在同一处</Text>
+      </Box>
+      <Box style={{ flex: 1.4, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>传播</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>Prompt Infection：标签式缓解</Text>
+      </Box>
+      <Box style={{ flex: 1.4, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>评测基准</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>AgentDojo / InjecAgent：同测效用与攻击</Text>
+      </Box>
+      <Box style={{ flex: 1.4, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>运行时控制</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>CaMeL：分离控制流与数据</Text>
+      </Box>
+      <Box style={{ flex: 1.4, background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '8px 12px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>间接注入</Text>
+        <Text style={{ fontSize: 11, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>Greshake 等：外部内容获得指令地位</Text>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 50, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>四类工作分别研究传播、效用、控制与入口，缺的是同一处：交接时这三个量由谁、按什么规则重算。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>13 / 24</Text>
+  </Box>
+</Slide>

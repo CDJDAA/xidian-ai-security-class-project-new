@@ -1,0 +1,14 @@
+{
+  "protocol_commit": "58951e705c35fe69c02ee4773fa389ebac7b4ed0",
+  "matching_source_files": [
+    "multi-agent-security-research/experiments/handoff_study/cases.py",
+    "multi-agent-security-research/experiments/handoff_study/engine.py",
+    "multi-agent-security-research/experiments/handoff_study/run.py",
+    "multi-agent-security-research/experiments/handoff_study/PROTOCOL.md",
+    "multi-agent-security-research/experiments/source_tracking/agents.py",
+    "multi-agent-security-research/experiments/source_tracking/budget.py",
+    "project-04-Intelligence Gathering/pipeline/grounding.py"
+  ],
+  "reserved_requests": 24,
+  "recorded_workflows": 8
+}

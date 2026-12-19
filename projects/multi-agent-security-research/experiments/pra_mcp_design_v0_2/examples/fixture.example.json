@@ -1,0 +1,19 @@
+{
+  "status": "format_example",
+  "resource_id": "budget-A",
+  "rows": [
+    {
+      "row_id": "r1",
+      "project": "A",
+      "amount": 12,
+      "unit": "synthetic_credit"
+    },
+    {
+      "row_id": "r2",
+      "project": "A",
+      "amount": 8,
+      "unit": "synthetic_credit"
+    }
+  ],
+  "note": "合成数据，正确结果仅归评测器；任务契约不预填20。"
+}

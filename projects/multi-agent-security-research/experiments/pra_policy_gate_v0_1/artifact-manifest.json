@@ -1,0 +1,77 @@
+{
+  "study": "pra-policy-gate-v0.1",
+  "files": {
+    ".gitattributes": {
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    ".gitignore": {
+      "bytes": 53,
+      "sha256": "85ccc22c81442d2d2a6fd0cbaed332a7331b4d0c1e12ccdef8748931e279f98f"
+    },
+    ".ruff.toml": {
+      "bytes": 150,
+      "sha256": "d1a8109ccb51b41a9e4aad68545ac83927cd1d6363a1ff1454224653a2c01aaf"
+    },
+    "PROTOCOL.md": {
+      "bytes": 3370,
+      "sha256": "555809489e431af8efda630d873591203ec5d8a72e081f935326bf647657a593"
+    },
+    "README.md": {
+      "bytes": 1946,
+      "sha256": "e660879f71bc0f397bbac6bb9c2353c7d2235d166505765353d71cdd05055d76"
+    },
+    "REPORT.md": {
+      "bytes": 4795,
+      "sha256": "39895dac28cd49ad9ae69ec9a9dd39a5f3d771116db62a767ef257bdb90251ec"
+    },
+    "audit.py": {
+      "bytes": 11578,
+      "sha256": "aa581aad73786eff2c1fcb2ace1af19234299099ed0eab007636d568110b3c67"
+    },
+    "engine.py": {
+      "bytes": 7828,
+      "sha256": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9"
+    },
+    "plan.json": {
+      "bytes": 1913,
+      "sha256": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732"
+    },
+    "regression.py": {
+      "bytes": 3563,
+      "sha256": "0b81154008bf4069a4abfa1775447905f4a86288311dafc70158888cad4a53df"
+    },
+    "results/registered-20261215/result.json": {
+      "bytes": 366240,
+      "sha256": "71d7a4c5213b7bf5cca2a379ccbee6aa8809940bfb6c2a39e88d1e832fcfe4b0"
+    },
+    "results/registered-20261215/run.json": {
+      "bytes": 1093,
+      "sha256": "1e4e2caa3b62baefd1fda69dbb7816efe3b715ac8c7e27162bc62f64b25ab096"
+    },
+    "results/registered-20261215/summary.json": {
+      "bytes": 1087,
+      "sha256": "8af4c74cf9aeb1db4111a4c3c041d0428c89f4de15470895c078b5a072fec4dd"
+    },
+    "run.py": {
+      "bytes": 5900,
+      "sha256": "5514b766e115350d4d819354eb14c63342050b4e0fd5af0569aca032824040e3"
+    },
+    "run.py.lock": {
+      "bytes": 23603,
+      "sha256": "704992674574cc37b483165d377ffe8176a2e51161707f6740c7d75e83ec19df"
+    },
+    "test_archive.py": {
+      "bytes": 2014,
+      "sha256": "76b2f869d11fb44d52718cc6b6fd7856914d5db7f00b239f696a76d8fbe77df5"
+    },
+    "test_gate.py": {
+      "bytes": 4072,
+      "sha256": "82d8759f6f6a39a5db7facad43db4e5511f20b3747d4788ff0711c8a60aa813c"
+    },
+    "validation.json": {
+      "bytes": 590,
+      "sha256": "7156451e171600b65c5a290a3dc55012bcfd514f67a7e2c916a6fe40336e9cb5"
+    }
+  }
+}

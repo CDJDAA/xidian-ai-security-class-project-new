@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "checked_by": "research_assistant",
+  "human_verified": false,
+  "new_model_requests": 0,
+  "valid": true,
+  "checks": {
+    "data_tables_checked": 5,
+    "data_rows_checked": 21,
+    "source_artifacts_verified": 21,
+    "source_inputs_basis_verified": 33,
+    "runtime_hashes_verified": 18,
+    "registered_plans_checked": 3,
+    "prior_manuscript_files_verified": 10,
+    "fixed_reference_records_checked": 4,
+    "local_links_checked": 51
+  },
+  "check_scope": "Recomputed archived metrics, five manuscript tables, registered versions, local links and previous manuscript identities; no new model experiments or pytest runs.",
+  "reference_review": "Official fixed-version records and cited full-text locators opened by the research assistant on 2026-12-08; the script checks metadata consistency, not a fresh HTTP retrieval.",
+  "historical_test_counts": {
+    "formal_fixed": 96,
+    "formal_integration": 117,
+    "paired": 14,
+    "snapshot_mechanism": 21,
+    "interface_pilot": 13
+  },
+  "historical_counts_note": "Recorded in previous deliveries; scopes overlap and are not summed."
+}

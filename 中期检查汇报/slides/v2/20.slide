@@ -1,0 +1,78 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>知识库：把文献做成可比较的证据表</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Knowledge Base</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ flexDirection: 'row', gap: 10, height: 88 }}>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#B0252A' }}>25</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>篇文献，全部元数据核查</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#B0252A' }}>6</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>份框架：威胁、分类、评测</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#B0252A' }}>25</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>行证据矩阵，六列同构</Text>
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#B0252A' }}>8</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568' }}>篇阅读卡片，逐条记边界</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 272 }}>
+      <Box style={{ flex: 1.15, border: '1px solid #D6DCE5', padding: '10px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>五类标签分布（catalog.json）</Text>
+        <Chart style={{ height: 224, width: '100%' }} chartType='barChart' colors={['#B0252A']} showLegend={false} showDataLabels={true} dataLabelColor='#1A2230' axisColor='#4A5568' data={[
+          ['类别', '篇数'],
+          ['直接 MAS', 12],
+          ['可迁移单代理', 8],
+          ['MARL', 2],
+          ['分布式基础', 2],
+          ['安全应用', 1]
+        ]} />
+      </Box>
+      <Box style={{ flex: 1, border: '1px solid #D6DCE5', padding: '10px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>每行都填同样六列</Text>
+        <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>与课题关系</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>研究入口</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>方法类型</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>需核查边界</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>阅读深度</Text></Box>
+          <Box style={{ background: '#F5E6E7', padding: '5px 9px' }}><Text style={{ fontSize: 12, color: '#1A2230' }}>独立复现</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 10, lineHeight: 1.5 }}>同一套列结构让不同论文的攻击形态、防御原语和证据强度可以横向比较，而不是各写各的摘要。</Text>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>当前 25 行全部停在「元数据与摘要」深度，其中 8 篇另写了阅读卡片：记录作者结论、整理者的延伸问题与自己的边界判断，三者分开写。</Text>
+        <Box style={{ marginTop: 'auto', background: '#B0252A', padding: '8px 12px' }}>
+          <Text style={{ fontSize: 13, color: '#FFFFFF', lineHeight: 1.45 }}>「需核查边界」一列明确写出：作者结论不等于整理者的延伸判断。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 56 }}>
+      <Box style={{ background: '#F5E6E7', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>检索登记</Text></Box>
+      <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+      <Box style={{ background: '#F5E6E7', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>元数据核对</Text></Box>
+      <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+      <Box style={{ background: '#F5E6E7', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>六列编码</Text></Box>
+      <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+      <Box style={{ background: '#F5E6E7', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>证据矩阵</Text></Box>
+      <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+      <Box style={{ background: '#F5E6E7', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1A2230' }}>阅读卡片</Text></Box>
+      <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+      <Box style={{ background: '#B0252A', flex: 1, height: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>引用登记</Text></Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 52, justifyContent: 'center', padding: '0 18px' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>知识库是论文的证据来源，不是参考文献列表——每条都带「阅读深度」与「独立复现：未复现」，避免把摘要级整理说成复现结论。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>20 / 25</Text>
+  </Box>
+</Slide>

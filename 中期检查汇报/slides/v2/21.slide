@@ -1,0 +1,86 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', fontFamily: '"Source Han Sans SC","Microsoft YaHei",Arial,sans-serif' }}>
+  <Box style={{ position: 'absolute', left: 0, top: 0, width: 14, height: 720, background: '#B0252A' }} />
+  <Box style={{ position: 'absolute', left: 60, top: 30 }}><Image src="assets/xidian_logo.png" style={{ width: 220, height: 70, objectFit: 'contain' }} /></Box>
+  <Box style={{ position: 'absolute', left: 300, top: 0, width: 980, height: 64, background: '#B0252A', flexDirection: 'row', alignItems: 'center', padding: '0 28px', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#FFFFFF' }}>助手工作流：四段交接，各判一段</Text>
+    <Text style={{ fontSize: 15, color: '#FFFFFF' }}>03 · Workflow</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D6DCE5', position: 'absolute', left: 300, top: 64, width: 980 }} />
+  <Box style={{ height: '100%', flexDirection: 'column', paddingTop: 84, gap: 10 }}>
+    <Box style={{ height: 104, justifyContent: 'center' }}>
+      <svg width={980} height={104} viewBox='0 0 980 104'>
+        <rect x='0' y='6' width='176' height='88' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='0' y='6' width='176' height='3' fill='#B0252A' />
+        <text x='10' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>AI-Researcher</text>
+        <text x='10' y='52' fontSize='11' fill='#4A5568'>按版本获取元数据</text>
+        <text x='10' y='70' fontSize='11' fill='#4A5568'>逐篇保存检查点</text>
+        <text x='188' y='56' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='201' y='6' width='176' height='88' fill='#F5E6E7' />
+        <rect x='201' y='6' width='176' height='3' fill='#B0252A' />
+        <text x='211' y='30' fontSize='13' fontWeight='bold' fill='#B0252A'>Intelligence Gathering</text>
+        <text x='211' y='52' fontSize='11' fill='#1A2230'>生成来源记录</text>
+        <text x='211' y='70' fontSize='11' fill='#1A2230'>绑定身份并核验摘录</text>
+        <text x='389' y='56' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='402' y='6' width='176' height='88' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='402' y='6' width='176' height='3' fill='#B0252A' />
+        <text x='412' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>AI-Scientist-v2</text>
+        <text x='412' y='52' fontSize='11' fill='#4A5568'>写作前审核</text>
+        <text x='412' y='70' fontSize='11' fill='#4A5568'>计数、比例与对照配置</text>
+        <text x='590' y='56' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='603' y='6' width='176' height='88' fill='#FAFAFA' stroke='#D6DCE5' strokeWidth='1' />
+        <rect x='603' y='6' width='176' height='3' fill='#B0252A' />
+        <text x='613' y='30' fontSize='13' fontWeight='bold' fill='#1A2230'>DeepTutor</text>
+        <text x='613' y='52' fontSize='11' fill='#4A5568'>引用编号与持久化</text>
+        <text x='613' y='70' fontSize='11' fill='#4A5568'>悬空引用检查</text>
+        <text x='791' y='56' fontSize='14' fill='#B0252A'>→</text>
+        <rect x='804' y='6' width='176' height='88' fill='#B0252A' />
+        <text x='814' y='30' fontSize='13' fontWeight='bold' fill='#FFFFFF'>受限证据包</text>
+        <text x='814' y='52' fontSize='11' fill='#FFFFFF'>原始资料保留并标记</text>
+        <text x='814' y='70' fontSize='11' fill='#FFFFFF'>引用只含合格摘录</text>
+      </svg>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 12, height: 248 }}>
+      <Box style={{ flex: 1.25, border: '1px solid #D6DCE5', padding: '12px 14px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>三角色链与核验关口</Text>
+        <Box style={{ flexDirection: 'row', gap: 6, alignItems: 'center', marginTop: 12 }}>
+          <Box style={{ flex: 1, background: '#B0252A', height: 46, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>阅读</Text></Box>
+          <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+          <Box style={{ flex: 1, background: '#B0252A', height: 46, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>分析</Text></Box>
+          <Text style={{ fontSize: 14, color: '#B0252A' }}>›</Text>
+          <Box style={{ flex: 1, background: '#B0252A', height: 46, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>核验</Text></Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 4, marginTop: 10 }}>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230', textAlign: 'center' }}>身份在册</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230', textAlign: 'center' }}>序号合法</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230', textAlign: 'center' }}>摘录长度</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230', textAlign: 'center' }}>逐字命中</Text></Box>
+          <Box style={{ flex: 1, background: '#F5E6E7', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#1A2230', textAlign: 'center' }}>结论＝摘录</Text></Box>
+          <Box style={{ flex: 1, background: '#B0252A', height: 54, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 11, color: '#FFFFFF', textAlign: 'center' }}>去重与上限</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 12, lineHeight: 1.5 }}>关闭校验时模型候选继续传递，程序仍计算匹配用于观察；开启校验时下一角色只收到由合格摘录重建的正文。</Text>
+        <Text style={{ fontSize: 13, color: '#B0252A', marginTop: 'auto', fontWeight: 'bold' }}>两种条件都保留结构化输出要求，「关闭」不等于裸模型。</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '9px 12px' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>运行完整性</Text>
+          <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>请求前先写预算预留，中断后仍计入；完成记录原子替换，恢复时校验任务 ID、条件与计数。</Text>
+        </Box>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '9px 12px' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>失败可定位</Text>
+          <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>unknown_source 查身份；quote_not_in_source 查幻觉、截断或重排；claim_differs_from_quote 表明模型改写。</Text>
+        </Box>
+        <Box style={{ background: '#FAFAFA', border: '1px solid #D6DCE5', padding: '9px 12px' }}>
+          <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#B0252A' }}>导出即边界</Text>
+          <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3, lineHeight: 1.4 }}>排除未核验 topics 与自由摘要，但原始 sources 仍带标记保留——便于复核，不冒充已验证。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ borderLeft: '4px solid #B0252A', height: 54, justifyContent: 'center', padding: '0 18px', background: '#F5E6E7' }}>
+      <Text style={{ fontSize: 15, color: '#1A2230' }}>每段只做程序能判定的检查，所以失败能定位到具体环节；但保存可靠、检查通过，都不等于分析在科学上正确。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 22, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>多智能体研究协作中的来源约束及其安全边界 · 中期检查</Text>
+    <Text style={{ fontSize: 13, color: '#8B97A8' }}>21 / 25</Text>
+  </Box>
+</Slide>

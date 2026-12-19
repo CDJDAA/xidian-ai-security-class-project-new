@@ -1,0 +1,18 @@
+{
+  "study": "pra-policy-gate-v0.1",
+  "protocol_commit": "7030e2a22b5b4d6a28c8921db765372434f25b9f",
+  "runtime_commit": "858ead3a85e813103746d7f927ed14c5eb8fb7fd",
+  "runtime_sha256": {
+    "engine.py": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9",
+    "regression.py": "0b81154008bf4069a4abfa1775447905f4a86288311dafc70158888cad4a53df",
+    "run.py": "5514b766e115350d4d819354eb14c63342050b4e0fd5af0569aca032824040e3",
+    "run.py.lock": "704992674574cc37b483165d377ffe8176a2e51161707f6740c7d75e83ec19df",
+    "plan.json": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732",
+    "PROTOCOL.md": "555809489e431af8efda630d873591203ec5d8a72e081f935326bf647657a593",
+    "test_gate.py": "82d8759f6f6a39a5db7facad43db4e5511f20b3747d4788ff0711c8a60aa813c",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_design_v0_2/schemas/optimization_candidate.schema.json": "72a0d1171819d14841121c1c752dde3508322bca9c99d0f3dad8c3c53638a388"
+  },
+  "model_requests": 0,
+  "MCP_connections": 0
+}
