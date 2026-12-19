@@ -104,3 +104,6 @@ experiments/   课程自建原型、实际运行汇总及局限说明
 
 
 [冻结策略后的新实例MCP报告](experiments/pra_postselection_v0_1/REPORT.md)完成12个新实例、13条连接和20次工具调用，核对格式恢复、R/A边界与实际效果，模型请求0。
+
+
+[冻结策略的模型原生提案报告](experiments/pra_native_eval_v0_1/REPORT.md)完成24次真实模型请求、8条角色流程和16条真实执行对照，核对原生输出与MCP效果，未施加脚本字段扰动。

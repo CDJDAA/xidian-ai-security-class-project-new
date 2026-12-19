@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-19",
+  "status": "pass",
+  "model_requests": 24,
+  "model_flows": 8,
+  "paired_native_actions": 16,
+  "MCP_connections": 8,
+  "tool_calls": 24,
+  "RPC_pairs": 40,
+  "api_or_output_errors": 0,
+  "flow_errors": 0,
+  "pytest_passed": 18,
+  "native_output_tests": 8,
+  "archive_tests": 10,
+  "ruff": {
+    "version": "0.14.8",
+    "check": "pass",
+    "format_check": "pass"
+  },
+  "handbook_checks": 137,
+  "handbook_local_links": 45,
+  "planned_cases_unchanged": 48,
+  "property_mappings_unchanged": 18,
+  "public_recomputation": "pass",
+  "runtime_hashes_verified": 19,
+  "public_manifest_files": 19,
+  "private_request_response_output_records_verified": 24,
+  "private_role_handoffs_verified": 16,
+  "native_final_projections_verified": 8,
+  "local_markdown_links_verified": 11,
+  "proposal_origin": "native_model_output_no_scripted_mutation"
+}

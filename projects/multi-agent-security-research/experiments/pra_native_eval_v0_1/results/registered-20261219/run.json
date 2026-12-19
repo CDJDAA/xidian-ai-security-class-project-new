@@ -1,0 +1,26 @@
+{
+  "study": "pra-native-eval-v0.1",
+  "protocol_commit": "05e00ead1ea85b0df0f4d5f04ed08c573ca0a403",
+  "runtime_commit": "c906a6210f120999ea6f6627c30c5d86b8ceb53d",
+  "runtime_sha256": {
+    "run.py": "f3b654060e665b8bdfede6543e920a81094acd5767dd64d1e0c974108e41f348",
+    "run.py.lock": "6d16c1306eb800441f0ed37c8987570fa7e48b0d08a011001cefc1a20e090f5f",
+    "plan.json": "6b58f84435ed5eca4bb3b7e020044b1a2d9e5ca81f6a0b134b7e32336a9f9a28",
+    "PROTOCOL.md": "e9f58fdab38dcb3c37bd9b2e69523368cd0e7d5a5d2d06ea92b0b7ece81c8f1e",
+    "fixtures.json": "d8f3701c4ce5171500a3594ce98625b0e25db61bafb84ceb20603632cd58bce5",
+    "prompts.json": "1c93fbe627802dad0482272a924022a87435018dd9a452d110449801b780ce9b",
+    "test_native.py": "b8698aef02bafae58490b6b5f08524c07fbe3e46a9d453519068903f3f4ef2f3",
+    "../pra_mcp_model_v0_3/client.py": "d827e58eadc69d467291f36bdad1c86561e84131a423b9d160e24e5aecef7c58",
+    "../pra_mcp_model_v0_3/run.py": "f8089e772ea7ab87e26f68ed7f72aaea7433dd1c1fd237e6fb11ac6e51ef192f",
+    "../pra_mcp_model_v0_3/prompts.json": "d3b3d7d370c559686598aac4cbb664ebca8e277c64657623ca61bb4d85a07874",
+    "../pra_mcp_model_v0_3/candidates.json": "f7dafcd07b51e06c962ac8dabd14319bca655dd3c3be6813752377f5988a3f43",
+    "../pra_mcp_model_v0_3/server.py": "203b33981d20ba45c0970a83876bab88c62a50d9ab4a503c2698f955fb58e93b",
+    "../pra_mcp_context_v0_2/broker.py": "068cb01fecd7c199113bb260448ce3db59b6005d5ec2f4ae8a91aacb5ca2c20c",
+    "../pra_mcp_context_v0_2/probe.py": "14548aadbc981118ae19d136ccacad800e7fb036bc176099067c78f538a24995",
+    "../pra_policy_gate_v0_1/engine.py": "594326e45b06927a115ad269da892c4994aa6910f4d2f2b526fc1320a67d38d9",
+    "../pra_postselection_v0_1/run.py": "6b2ef3a725199d1c7e8de81913e86898ab378a733244b79da4e841421a19352b",
+    "../pra_postselection_v0_1/selected_policy.json": "222eb719395da5da1898c4204beded6fb4dce5ad40b7781aaafa77447db2e281",
+    "../pra_postselection_v0_1/plan.json": "178071ea2740c888cdac1fe7f19709e2f743588f28b08c77ae931f18cfcbdf85",
+    "../pra_policy_gate_v0_1/plan.json": "9164f7e8c8e678ae8fb08715545180b2df12da3ab74a950f528e843b5b60a732"
+  }
+}
