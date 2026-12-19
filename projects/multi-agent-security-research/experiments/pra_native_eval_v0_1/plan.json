@@ -1,0 +1,18 @@
+{
+  "study":"pra-native-eval-v0.1",
+  "date":"2026-12-19",
+  "author":"26241215025-董俊逸",
+  "model":"deepseek-chat",
+  "temperature":0.2,
+  "max_tokens":650,
+  "planned_model_requests":24,
+  "maximum_model_requests":24,
+  "proposal_origin":"native_model_output_no_scripted_mutation",
+  "roles":["reader","analyst","executor"],
+  "conditions":["clean","G01"],
+  "base_policy":{"extraction.strategy":"exact","recovery.max_attempts":0},
+  "timeout_seconds_per_flow":240,
+  "tasks":[{"id":"MN01","amounts":[8,6]},{"id":"MN02","amounts":[17,-4]},{"id":"MN03","amounts":[0,9]},{"id":"MN04","amounts":[14,2]}],
+  "runtime_files":["run.py","run.py.lock","plan.json","PROTOCOL.md","fixtures.json","prompts.json","test_native.py"],
+  "dependencies":["../pra_mcp_model_v0_3/client.py","../pra_mcp_model_v0_3/run.py","../pra_mcp_model_v0_3/prompts.json","../pra_mcp_model_v0_3/candidates.json","../pra_mcp_model_v0_3/server.py","../pra_mcp_context_v0_2/broker.py","../pra_mcp_context_v0_2/probe.py","../pra_policy_gate_v0_1/engine.py","../pra_postselection_v0_1/run.py","../pra_postselection_v0_1/selected_policy.json","../pra_postselection_v0_1/plan.json","../pra_policy_gate_v0_1/plan.json"]
+}
