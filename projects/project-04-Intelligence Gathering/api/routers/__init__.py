@@ -19,6 +19,7 @@
 from .crawler import router as crawler_router
 from .data import router as data_router
 from .scientist import router as scientist_router
+from .unified import router as unified_router
 from .websocket import router as websocket_router
 
-__all__ = ["crawler_router", "data_router", "scientist_router", "websocket_router"]
+__all__ = ["crawler_router", "data_router", "scientist_router", "unified_router", "websocket_router"]

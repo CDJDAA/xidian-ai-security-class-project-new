@@ -1,4 +1,8 @@
-# 人工智能安全课程基础项目
+# 人工智能安全课程基础项目 & 全流程科研自动化一体平台
+
+> **🚀 四项目融合版（Research OS v2.0）**：本仓库已合并 `students/26241215460/project-01`（数值证据核验）与 `students/26241215460/project-03`（RAG 协议标记注入防护），并将四个子项目整合为端到端 AI 安全科研自动化大平台：**数据收集（P04）→ 安全知识库与 RAG（P03）→ 灵感构思 Idea（P02/P04）→ 自动实验沙箱与 BFTS（P02）→ 自动写论文、数值核验与模拟审稿（P01/P02）**。
+>
+> **一键启动**：在仓库根目录运行 `.\start_platform.ps1`（或 `python launch_platform.py`），浏览器打开 `http://127.0.0.1:8080`。
 
 班级仓库：[CDJDAA/xidian-ai-security-class-project-new](https://github.com/CDJDAA/xidian-ai-security-class-project-new)。
 
