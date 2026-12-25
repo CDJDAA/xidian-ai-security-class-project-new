@@ -13,3 +13,5 @@
 | 第七次汇报 | SPR：用仿真发现 Agent 隐私风险 | [查看材料](第七次汇报/) |
 | 第八次汇报 | Beyond the Protocol：MCP 工具的供应链安全 | [查看材料](第八次汇报/) |
 | 第九次汇报 | Beyond Max Tokens：工具调用链中的资源放大攻击 | [查看材料](第九次汇报/) |
+| 中期汇报 | BenignChain：MCP 工具链攻击案例与初步实验 | [查看 PPT](中期汇报/BenignChain-中期汇报.pptx) |
+| 期末汇报 | BenignChain：工具链攻击评估、防护对照与四项课程实践 | [查看 PPT](期末汇报/BenignChain-期末答辩.pptx) |
