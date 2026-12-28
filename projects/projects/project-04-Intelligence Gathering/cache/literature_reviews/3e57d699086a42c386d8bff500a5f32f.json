@@ -1,0 +1,11 @@
+{
+  "id": "3e57d699086a42c386d8bff500a5f32f",
+  "report_id": "ai_researcher_ideation_20261106_103446_524195_8add95b1",
+  "model": "qwen3.7-flash",
+  "status": "failed",
+  "created_at": "2026-11-06T05:29:48.251364+00:00",
+  "reused": false,
+  "report_sha256": "338ec3ac429094f279b5f8ce83014f00bd9b91192c8dbbe958c30b98ed8a562b",
+  "evidence_sha256": "4c5b7b3d6af39a90d395d49b16cb8ce08b8e772e8dfafad0d912fe949fe6c838",
+  "message": "审核进程失败，请查看日志；未自动重试或再次消耗 token。"
+}

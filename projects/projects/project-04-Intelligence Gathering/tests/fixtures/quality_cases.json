@@ -1,0 +1,13 @@
+[
+ {"id":"metric-confusion","claim":{"metric":"collaboration"},"source":{"metric":"robustness"},"expected":["metric_mismatch"]},
+ {"id":"secondary-number-attribution","claim":{"attribution":"this_architecture"},"source":{"attribution":"external_cited_study"},"expected":["attribution_mismatch"]},
+ {"id":"zero-risk","claim":{"zero_risk":true},"source":{"observed_successes":0},"expected":["zero_observation_is_not_zero_risk"]},
+ {"id":"missing-theorem-conditions","claim":{"assumptions":["hierarchical"]},"source":{"required_assumptions":["hierarchical","nontrivial","untrusted_tool","expressivity"]},"expected":["missing_assumptions"]},
+ {"id":"stitched-quote","claim":{"quote":"first...last"},"source":{"text":"first middle last"},"expected":["noncontiguous_quote"]},
+ {"id":"redundant-review-request","claim":{"requested_addition":"不同指标不可通约"},"source":{"manuscript":"不同指标不可通约，不能直接比较。"},"expected":["already_addressed"]},
+ {"id":"wrong-denominator","claim":{"denominator":"all_models"},"source":{"denominator":"per_model_per_config"},"expected":["denominator_mismatch"]},
+ {"id":"wrong-baseline","claim":{"baseline":"active_defense"},"source":{"baseline":"no_defense"},"expected":["baseline_mismatch"]},
+ {"id":"bounded-correct-number","claim":{"metric":"robustness","attribution":"S2","baseline":"no_defense","zero_risk":false},"source":{"metric":"robustness","attribution":"S2","baseline":"no_defense"},"expected":[]},
+ {"id":"correct-contiguous-quote","claim":{"quote":"middle"},"source":{"text":"first middle last"},"expected":[]},
+ {"id":"all-conditions-retained","claim":{"assumptions":["hierarchical","nontrivial","untrusted_tool","expressivity"]},"source":{"required_assumptions":["hierarchical","nontrivial","untrusted_tool","expressivity"]},"expected":[]}
+]

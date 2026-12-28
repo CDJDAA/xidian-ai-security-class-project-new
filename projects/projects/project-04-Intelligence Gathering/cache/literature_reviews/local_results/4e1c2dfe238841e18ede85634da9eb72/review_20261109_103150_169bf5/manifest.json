@@ -1,0 +1,80 @@
+{
+  "manuscript": {
+    "path": "E:\\oblidian\\file\\safetyAI\\Agent-IFC\\30_Projects\\AI-Researcher\\Results\\ai_researcher_ideation_20261108_154113_993652_238fc39a\\report.md",
+    "sha256": "88a357c25f771c978bf025e80cf95c0b9278df75788358e9868cd4a0b2d5b922"
+  },
+  "evidence": {
+    "path": "E:\\oblidian\\file\\safetyAI\\Agent-IFC\\30_Projects\\AI-Researcher\\Results\\ai_researcher_ideation_20261108_154113_993652_238fc39a\\selected_evidence.md",
+    "sha256": "1fbd97d731ca8301362c697558e78c83aaf270149f7aa62036a7e413927232f5",
+    "selected_text_sha256": "1fbd97d731ca8301362c697558e78c83aaf270149f7aa62036a7e413927232f5"
+  },
+  "review_scope": "partial",
+  "selected_claim_ids": [
+    "C3",
+    "C4"
+  ],
+  "created_at": "2026-11-09T10:31:50.549642+08:00",
+  "status": "completed",
+  "model": "qwen3.7-flash",
+  "python_version": "3.11.17",
+  "packages": {
+    "openai": "3.37.0",
+    "anthropic": "2.3.0",
+    "backoff": "2.2.1",
+    "numpy": "2.4.6",
+    "pymupdf4llm": "2.0",
+    "python-dotenv": "1.2.4"
+  },
+  "packet_sha256": "488276712ab762698787ee622010249e4b9873e2b633c87cd07855089e03b1bc",
+  "network_mode": "direct",
+  "evidence_id_expansions": [
+    {
+      "claim_id": "C3",
+      "evidence_id": "E2",
+      "method": "immutable_evidence_unit_expansion"
+    },
+    {
+      "claim_id": "C4",
+      "evidence_id": "E8",
+      "method": "immutable_evidence_unit_expansion"
+    }
+  ],
+  "manual_quote_corrections": [],
+  "automatic_quote_corrections": [],
+  "unresolved_issues": [],
+  "quote_corrections": [],
+  "author_status": "pending_author_review",
+  "claim_review_version": "claim-review-v1",
+  "academic_concern_count": 2,
+  "unresolved_issues_scope": "unlocated reviewer quotes only; not academic concerns",
+  "next_action": "author_review",
+  "usage_record": {
+    "status": "recorded",
+    "requests": 1,
+    "provider_usage": [
+      {
+        "completion_tokens": 5903,
+        "prompt_tokens": 6147,
+        "total_tokens": 12050,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 4636,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 5903
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": 6147
+        }
+      }
+    ],
+    "elapsed_seconds": 60.187,
+    "cost": null,
+    "cost_status": "not_calculated; use provider billing",
+    "scope": "standalone make_llm_call; other SDK paths may be unmetered"
+  }
+}

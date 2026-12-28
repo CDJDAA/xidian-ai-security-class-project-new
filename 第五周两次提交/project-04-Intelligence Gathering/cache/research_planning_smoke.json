@@ -1,0 +1,14 @@
+{
+  "question_run": "3e60b39b0cd44b619f615af9137a4cb6",
+  "parent_questions": "f76569ca97614e489ba338d38822589c",
+  "plan_run": "f1653a01fefa48828ff099c80b8fcc9b",
+  "status": "completed",
+  "report_id": "ai_researcher_ideation_20261119_152823_734350_0199c3d5",
+  "path": "E:\\xidian-ai-security-class-project-new-main\\projects\\project-04-Intelligence Gathering\\data\\research_planning\\f1653a01fefa48828ff099c80b8fcc9b",
+  "model": "qwen3.7-flash",
+  "experiments_executed": false,
+  "final_plan_run": "f9adf6e98cfc4f9ebe4ec752c15a5219",
+  "final_path": "E:\\xidian-ai-security-class-project-new-main\\projects\\project-04-Intelligence Gathering\\data\\research_planning\\f9adf6e98cfc4f9ebe4ec752c15a5219",
+  "review": "system_design_revision; author_pending",
+  "planning_warnings": []
+}

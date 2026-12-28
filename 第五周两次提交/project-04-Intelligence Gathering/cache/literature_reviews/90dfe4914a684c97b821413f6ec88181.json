@@ -1,0 +1,11 @@
+{
+  "id": "90dfe4914a684c97b821413f6ec88181",
+  "report_id": "ai_researcher_ideation_20261108_150159_229618_d39560fb",
+  "model": "qwen3.7-flash",
+  "status": "interrupted",
+  "created_at": "2026-11-08T07:20:17.220557+00:00",
+  "reused": false,
+  "report_sha256": "986480ba49cc1a51bcda52bb6955fc556cbc366356b76b778ec0c46e1c7604a5",
+  "evidence_sha256": "1fbd97d731ca8301362c697558e78c83aaf270149f7aa62036a7e413927232f5",
+  "message": "服务已重启；可重新检查已有结果，未自动重试模型。"
+}
