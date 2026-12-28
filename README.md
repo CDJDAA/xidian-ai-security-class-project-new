@@ -1,141 +1,83 @@
-# 人工智能安全课程基础项目
+# 每周提交内容汇总
 
-班级仓库：[CDJDAA/xidian-ai-security-class-project-new](https://github.com/CDJDAA/xidian-ai-security-class-project-new)。
+## 第9周：问题定位与文献调研
 
-本课程目录包含四个基础项目，供同学选择开展源码阅读、复现、功能扩展与安全分析。前三个来自 GitHub 上游源码，第四个为本地整理的“Intelligence Gathering”。各项目独立安装和运行，共用课程仓库的分支与提交规范。
+本周主要梳理 AI-Scientist-v2 在运行和文献检索过程中的问题，并完成相关安全论文阅读汇报。
 
-## 项目选择
+- **模型响应与代码提取异常排查**：记录模型响应异常及生成代码提取环节的问题，形成排查报告，为后续定位运行流程中的故障提供依据。
+- **各阶段模型配置混淆排查**：分析不同实验阶段的模型配置使用情况，整理配置混用问题及排查结论。
+- **文献检索模块问题排查**：检查 AI-Scientist-v2 文献检索模块的运行问题，整理现象和可能的原因。
+- **Semantic Scholar 429 限流问题排查**：针对文献检索服务返回 429 的情况开展分析并记录问题。
+- **多 Agent 防御传播论文汇报**：制作论文汇报 PPT，介绍多 Agent 安全防御与传播相关研究。
 
-| 编号 | 项目 | 主要内容 | 项目说明 | 课程任务 |
-| --- | --- | --- | --- | --- |
-| 01 | AI-Researcher（HKUDS） | 自动研究流程与研究代理 | [README](projects/project-01-ai-researcher/README.md) | [COURSE](projects/project-01-ai-researcher/COURSE.md) |
-| 02 | AI-Scientist-v2（SakanaAI） | 研究想法生成、实验树搜索与论文生成 | [README](projects/project-02-ai-scientist-v2/README.md) | [COURSE](projects/project-02-ai-scientist-v2/COURSE.md) |
-| 03 | DeepTutor（HKUDS） | 智能辅导、知识问答与学习代理 | [README](projects/project-03-deeptutor/README.md) | [COURSE](projects/project-03-deeptutor/COURSE.md) |
-| 04 | Intelligence Gathering | 多源采集、内容分析、知识库归档与研究想法生成 | [README](projects/project-04-Intelligence%20Gathering/README.md) | [COURSE](projects/project-04-Intelligence%20Gathering/COURSE.md) |
+**主要产出**：模型响应和配置排查报告、文献检索问题报告、限流问题排查材料及论文汇报 PPT。
 
-## 目录结构
+## 第10周：实验流程分析
 
-```text
-xidian-ai-security-class-project/
-├── README.md
-├── .gitignore
-└── projects/
-    ├── project-01-ai-researcher/
-    ├── project-02-ai-scientist-v2/
-    ├── project-03-deeptutor/
-    └── project-04-Intelligence Gathering/
-```
+本周围绕 AI-Scientist-v2 的实验流程开展梳理，重点总结流程问题和改进方向。
 
-每个项目都包含中文使用 README.md 和课程任务 COURSE.md。README 按环境准备、依赖安装、模型配置、启动、首次演示与排错组织；整理前的说明保存在各项目 README.original.md。各自的依赖、示例与原始许可文件保存在对应目录内。
+- **实验流程问题与改进重点**：形成《AI-Scientist-v2实验流程问题与改进重点》报告，归纳实验流程中的问题，并提出后续优化关注点。
+- **配套项目材料**：目录中包含与实验流程相关的项目文件，为后续功能检查和改进提供代码基础。
 
-## 开始使用
+**主要产出**：实验流程问题与改进重点报告及配套项目材料。
 
-1. 选择一个项目，阅读其 README 与 COURSE.md，再进入该项目目录执行安装和启动命令。
-2. 四个项目分别创建环境，按各自要求配置模型服务与 API Key。
-3. 先运行小规模示例，记录环境和结果，再修改代码；本次目录整理不代表已完成运行验证。
-4. Intelligence Gathering 适合从本地资料处理与知识归档流程入手；基础启动见 [项目 04 快速开始](projects/project-04-Intelligence%20Gathering/README.md#快速开始)。
-5. AI-Scientist-v2 上游要求 Linux、NVIDIA GPU、CUDA 和 PyTorch，并会执行模型生成代码，应遵循其隔离运行说明。
+## 第11周：审阅能力改进与项目文件优化
 
-项目 02 与项目 04 是独立项目。Intelligence Gathering 的可选实验适配层要求特定接口，不能因两者放在同一课程目录就认为已经互相兼容。
+### 第11周提交（一）：文献审阅与调用控制
 
-## 协作方式：Fork → 个人分支 → 推送 → PR
+本次提交聚焦 AI-Scientist-v2 的审阅流程和证据核对能力。
 
-本课程统一采用 Fork 方式：每位同学在自己的 GitHub 账号下保存和修改项目，通过 Pull Request（PR）向班级仓库提交作业。**不需要教师添加协作者，也不需要接受仓库写入邀请。** 各自的修改不会影响其他同学或班级基础代码。
+- **审阅恢复与调用控制**：通过《AI-Scientist-v2审阅恢复与调用控制改进汇报》记录审阅流程恢复和调用控制方面的改进工作。
+- **文献审阅入口与逐主张证据核对**：通过《AI-Scientist-v2文献审阅入口与逐主张证据核对改进汇报》说明审阅入口调整和逐条主张核对证据的工作。
+- **项目代码与说明**：提交相关 AI-Scientist-v2 代码和配套说明材料。
 
-### 1. Fork 班级仓库
+**主要产出**：两份功能改进汇报及相关项目文件。
 
-登录自己的 GitHub 账号，点击本仓库右上角 **Fork → Create fork**，在自己的账号下建立副本。
+### 第11周提交（二）：项目文件优化
 
-### 2. 下载自己的副本
+另一次提交集中整理 AI-Scientist-v2 项目文件，目录中包含运行入口、审阅工具、配置文件、依赖说明和项目文档等内容。工作重点是完善项目组成与运行、审阅相关材料的组织，便于后续继续验证和维护。
 
-在电脑安装 Git，将下面的 `YOUR_USERNAME` 替换为自己的 GitHub 用户名。若 Fork 时改了仓库名，也要替换对应名称：
+**主要产出**：整理后的项目文件及运行、审阅相关配套材料。
 
-```bash
-git clone https://github.com/YOUR_USERNAME/xidian-ai-security-class-project-new.git
-cd xidian-ai-security-class-project-new
-git remote -v
-```
+## 第12周：模型接入、输入检查与运行兼容性
 
-确认 `origin` 指向**自己的账号**，而不是 `CDJDAA`。合集包含较大的上游示例和演示资源，首次下载可能较慢。
+### 第12周提交（一）：接口适配与预检查
 
-### 3. 创建个人作业分支
+- **模型接口适配与配置定位**：围绕模型接口适配和配置定位开展改进，并提交对应汇报。
+- **输入预检查与无模型试运行**：整理输入预检查及不依赖模型的试运行方式，帮助在正式调用模型前检查流程和输入。
+- **项目文件优化**：提交相关代码和项目材料，配合上述功能改进。
 
-在课程仓库根目录执行，将 `YOUR_STUDENT_ID` 替换为学号；以下以项目 04 为例：
+**主要产出**：模型接口与配置改进报告、输入预检查与无模型试运行报告及配套文件。
 
-```bash
-git switch main
-git switch -c students/YOUR_STUDENT_ID/project-04
-```
+### 第12周提交（二）：请求记录与 Windows 编码兼容
 
-进入所选项目目录，按照该项目 README 安装、配置并运行。其他项目替换编号和目录即可，不要在项目子目录重新初始化 Git。
+- **请求用量与耗时记录**：整理模型请求用量和耗时记录相关改进，便于观察运行开销。
+- **Windows 输出编码兼容**：针对 Windows 环境下的输出编码兼容问题提交改进汇报。
+- **相关代码材料**：提交与请求记录和编码兼容工作配套的项目文件。
 
-首次使用 Git 时，设置自己的姓名和 GitHub 已验证邮箱（或 GitHub 提供的隐私邮箱）：
+**主要产出**：请求用量与耗时记录报告、Windows 输出编码兼容报告及相关代码。
 
-```bash
-git config user.name "自己的姓名或GitHub用户名"
-git config user.email "自己的GitHub邮箱"
-```
+## 第14周：专项测试与阶段进展汇报
 
-### 4. 分次提交并推送到自己的仓库
+- **专项测试与验证范围说明**：提交专项测试和验证范围说明改进汇报，明确本阶段测试工作的覆盖内容。
+- **论文和项目进度汇报**：制作论文和项目进度汇报 PPT，归纳阶段进展。
 
-每完成一个功能或修复一个问题，回到课程仓库根目录执行：
+**主要产出**：专项测试与验证范围说明报告、论文和项目进度汇报 PPT。
 
-```bash
-git add "projects/project-04-Intelligence Gathering"
-git diff --cached
-git commit -m "项目04：说明本次具体改动"
-git push -u origin students/YOUR_STUDENT_ID/project-04
-```
+## 论文阅读与其他项目资料
 
-首次推送后，继续在同一分支修改、commit，再执行 `git push` 即可。提交前检查差异，勿加入密钥、Cookie、个人数据、依赖环境或日志。Git 只记录已提交的修改，不会自动记录每次保存文件。
+- **论文汇报目录**：包含 Agent Smith、AcMAS 和 When Agent Go Rogue 等论文的阅读材料与汇报 PPT，涉及 Agent 安全相关研究。
+- **第二次提交目录**：包含论文阅读笔记、研究资料及 Agent 安全相关内容，用于支持后续项目研究和汇报。
+- **项目2问题与优化目录**：包含 AI-Scientist-v2 文献检索模块问题排查和 Semantic Scholar 429 限流问题排查材料。
 
-### 5. 向班级仓库创建 PR
+## 提交时间线
 
-在自己的 Fork 中选择作业分支，点击 **Contribute → Open pull request**；也可从班级仓库的 **Pull requests → New pull request → compare across forks** 进入。
-
-确认比较方向：
-
-| 字段 | 应选择的内容 |
+| 时间 | 主要工作 |
 | --- | --- |
-| base repository（目标仓库） | `CDJDAA/xidian-ai-security-class-project-new` |
-| base（目标分支） | `main` |
-| head repository（来源仓库） | 自己账号下的 Fork |
-| compare（来源分支） | `students/自己的学号/project-04` |
-
-PR 标题为 `[项目编号] 学号 - 姓名`，按自动显示的作业模板填写。**第一次有实际改动并推送后，就创建草稿 PR（Draft pull request）**，方便教师持续查看进展。完成作业后点击 **Ready for review** 转为待审阅。
-
-只要继续向这个 PR 对应的个人分支推送，PR 就会自动更新，无需每次重新创建。只有 Fork、没有实际改动时，无法创建有差异的作业 PR。
-
-## 教师如何查看修改
-
-进入班级仓库的 [Pull requests](https://github.com/CDJDAA/xidian-ai-security-class-project-new/pulls)，选择同学的 PR：
-
-- **Commits**：查看每次提交的内容、提交者和时间。
-- **Files changed**：查看相对于基础版本的逐行改动，并添加审阅意见。
-- **Conversation**：查看作业说明、讨论和反馈。
-
-**只 Fork 或只向个人仓库推送，不会自动出现在班级仓库的作业列表或 main 提交记录中。必须向班级仓库创建 PR，才能集中审阅。** 同学分支保存在各自的 Fork 中，不会自动出现在班级仓库的分支列表里。
-
-班级仓库 [main 历史](https://github.com/CDJDAA/xidian-ai-security-class-project-new/commits/main/) 只反映课程基础版本及已合并的改动。教师无需合并作业 PR 即可查看和评分，是否合并由教师决定。
-
-## 作业提交要求
-
-- 每个作业分支对应一份 PR，持续提交，不要最后一次性上传全部改动。
-- 交付代码及报告：任务目标、环境版本、修改说明、复现步骤、验证结果和已知问题。
-- 实际未运行或验证的部分应明确注明；截图与报告去除个人信息。
-- 不提交 API Key、Cookie、浏览器登录状态、虚拟环境或运行日志；大型模型和数据提供获取说明。
-- 保留原作者版权与许可证，注明二次开发内容。
-- 评阅期间不要强制推送、删除作业分支或重写提交历史，便于追溯修改。
-- 截止时由教师记录各 PR 的最终提交编号（Commit SHA），固定评阅版本。
-
-## 来源、许可与整理状态
-
-前三个项目的使用 README 记录整理时的上游提交编号，项目 04 来自本地教学版；保留原作者版权，不用课程说明替代上游许可。
-
-- AI-Researcher 本次下载根目录没有独立 LICENSE 文件，使用与分发前需核实上游授权。
-- AI-Scientist-v2 和 DeepTutor 保留各自 LICENSE。
-- Intelligence Gathering 基于 MediaCrawler 二次开发，遵循项目内的非商业学习许可证；每位同学独立配置自己的 API。
-
-AI-Researcher 有 182 个文件名为兼容 Windows 做了字符替换，当前目录未保留名称对照文件，可对照原始压缩包检查名称。文件内容未因此修改；按原名访问资源的代码可能需要适配。原始压缩包和上游 Git 元数据保存在本机课程目录旁的“课程项目下载备份”，不会随课程源码自动发布。
-
-Intelligence Gathering 以源码副本加入，已排除本地密钥、虚拟环境、生成数据、知识库、日志和旧发布目录；原始本地项目保留。本仓库发布课程源码与使用说明，尚未统一安装依赖或完成四个项目的运行验收。上传前已将发现的上游示例硬编码密钥改为环境变量读取或占位符，运行时请自行配置凭据。
+| 2026-10-25 至 2026-10-26 | 文献检索模块与 Semantic Scholar 限流问题排查，多 Agent 安全论文汇报 |
+| 2026-11-01 至 2026-11-02 | 模型响应、代码提取及模型配置问题排查 |
+| 2026-11-06 至 2026-11-08 | 论文汇报、AI-Scientist-v2 实验流程分析与改进重点整理 |
+| 2026-11-16 | AI-Scientist-v2 改进汇报 |
+| 2026-11-22 | 项目文件优化及分批提交的优化材料 |
+| 2026-11-30 | 新增改进汇报 |
+| 2026-12-14 | 新增改进、论文和项目进度汇报 |
